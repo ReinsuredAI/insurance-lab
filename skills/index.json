@@ -1,0 +1,156 @@
+{
+  "dataset_version": "1.0.1",
+  "schema_version": "1.0",
+  "runtime": "Python >=3.9, standard library",
+  "tasks": [
+    {
+      "id": "check-submission",
+      "audience": [
+        "Insurer",
+        "Broker"
+      ],
+      "terms": [
+        "Submission intake",
+        "statement of values",
+        "schedule completeness",
+        "turnover conflict"
+      ],
+      "question": "Is the submission complete enough to review?",
+      "abstain": "pricing, risk acceptance or binding",
+      "instructions": "skills/check-submission/SKILL.md",
+      "example": "skills/check-submission/orchard-intake.input.json",
+      "expected": "skills/check-submission/orchard-intake.json",
+      "presets": [
+        "orchard-intake",
+        "orchard-intake-corrected",
+        "orchard-intake-missing-only"
+      ],
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-submission",
+        "--preset",
+        "orchard-intake",
+        "--version",
+        "1.0.1"
+      ]
+    },
+    {
+      "id": "compare-renewal-quotes",
+      "audience": [
+        "Broker",
+        "Insurer"
+      ],
+      "terms": [
+        "Renewal comparison",
+        "expiring terms",
+        "BI sublimit",
+        "waiting period"
+      ],
+      "question": "What changed at renewal?",
+      "abstain": "purchase advice or unsupported currency conversion",
+      "instructions": "skills/compare-renewal-quotes/SKILL.md",
+      "example": "skills/compare-renewal-quotes/orchard-renewal.input.json",
+      "expected": "skills/compare-renewal-quotes/orchard-renewal.json",
+      "presets": [
+        "orchard-renewal",
+        "orchard-renewal-corrected",
+        "orchard-renewal-zero",
+        "orchard-renewal-equal",
+        "orchard-renewal-currency",
+        "orchard-renewal-period"
+      ],
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "compare-renewal-quotes",
+        "--preset",
+        "orchard-renewal",
+        "--version",
+        "1.0.1"
+      ]
+    },
+    {
+      "id": "reconcile-premium-bordereau",
+      "audience": [
+        "MGA",
+        "Insurer"
+      ],
+      "terms": [
+        "Premium bordereau",
+        "duplicate transaction",
+        "signed cancellation",
+        "delegated reporting",
+        "premium statement",
+        "bordereaux",
+        "premium reconciliation"
+      ],
+      "question": "Why does the premium statement fail to reconcile?",
+      "abstain": "claims bordereaux, cash allocation or posting",
+      "instructions": "skills/reconcile-premium-bordereau/SKILL.md",
+      "example": "skills/reconcile-premium-bordereau/orchard-premium.input.json",
+      "expected": "skills/reconcile-premium-bordereau/orchard-premium.json",
+      "presets": [
+        "orchard-premium",
+        "orchard-premium-corrected",
+        "orchard-premium-reordered",
+        "orchard-premium-conflict",
+        "orchard-premium-currencies"
+      ],
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-premium-bordereau",
+        "--preset",
+        "orchard-premium",
+        "--version",
+        "1.0.1"
+      ]
+    },
+    {
+      "id": "compare-occurrence-xol",
+      "audience": [
+        "Reinsurer",
+        "Insurer"
+      ],
+      "terms": [
+        "Occurrence XoL",
+        "per-event excess",
+        "retention",
+        "attachment",
+        "event grouping"
+      ],
+      "question": "When does a lower attachment change retained losses?",
+      "abstain": "quota share, annual aggregates or common cause determination",
+      "instructions": "skills/compare-occurrence-xol/SKILL.md",
+      "example": "skills/compare-occurrence-xol/twelve-losses.input.json",
+      "expected": "skills/compare-occurrence-xol/twelve-losses.json",
+      "presets": [
+        "twelve-losses",
+        "twelve-losses-faulty",
+        "twelve-losses-corrected"
+      ],
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "compare-occurrence-xol",
+        "--preset",
+        "twelve-losses",
+        "--version",
+        "1.0.1"
+      ]
+    }
+  ]
+}

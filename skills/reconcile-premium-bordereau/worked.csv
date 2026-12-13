@@ -1,0 +1,52 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,1,Row,A
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,1,Transaction,T1
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,1,Policy,P1
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,1,Premium,"£1,000"
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,2,Row,B
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,2,Transaction,T2
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,2,Policy,P2
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,2,Premium,£600
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,3,Row,C
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,3,Transaction,T2
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,3,Policy,P2
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,3,Premium,£600
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,4,Row,D
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,4,Transaction,T3
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,4,Policy,Missing
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,4,Premium,£300
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,5,Row,E
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,5,Transaction,T4
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,5,Policy,P1
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Signed statement,5,Premium,−£100
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,1,Row,A
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,1,Disposition,Accepted
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,1,Premium,"£1,000"
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,1,Reason,Unique transaction
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,1,Sources,A
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,2,Row,B
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,2,Disposition,Accepted
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,2,Premium,£600
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,2,Reason,First label for identical records
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,2,Sources,B · C
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,3,Row,C
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,3,Disposition,Duplicate
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,3,Premium,£600
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,3,Reason,Duplicate of B
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,3,Sources,B · C
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,4,Row,D
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,4,Disposition,Held
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,4,Premium,£300
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,4,Reason,Missing policy
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,4,Sources,D
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,5,Row,E
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,5,Disposition,Accepted
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,5,Premium,−£100
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,5,Reason,Cancellation
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Row decisions,5,Sources,E
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Balance by currency,1,Currency,GBP
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Balance by currency,1,Received,"£2,400"
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Balance by currency,1,Accepted,"£1,500"
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Balance by currency,1,Held,£300
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Balance by currency,1,Duplicate,£600
+reconcile-premium-bordereau,1.0.1,orchard-premium,needs clarification,Balance by currency,1,Difference,£900

@@ -1,0 +1,110 @@
+{
+  "assumptions": "F1 and the active broker record use annual GBP turnover for the same period and definition. Each location needs a schedule entry.",
+  "checks": {
+    "active_record": "B1",
+    "missing_count": 1,
+    "open_issues": 2,
+    "turnover_matches": false
+  },
+  "dataset_version": "1.0.1",
+  "exercise_version": "1.0.1",
+  "findings": [
+    {
+      "issue": "Missing location",
+      "missing_count": 1,
+      "question": "Please supply the 1 missing schedule entry.",
+      "sources": [
+        "F1.locations",
+        "S1"
+      ]
+    },
+    {
+      "currency": "GBP",
+      "issue": "Turnover conflict",
+      "question": "Which annual turnover is correct, £4,000,000 or £4,500,000?",
+      "sources": [
+        "F1.turnover_minor",
+        "B1.turnover_minor"
+      ],
+      "values_minor": [
+        400000000,
+        450000000
+      ]
+    }
+  ],
+  "headline": "2 open checklist issues",
+  "input": {
+    "B1": {
+      "turnover_minor": 450000000
+    },
+    "F1": {
+      "locations": 2,
+      "turnover_minor": 400000000
+    },
+    "S1": [
+      "A"
+    ],
+    "currency": "GBP"
+  },
+  "limitations": "Checklist completeness does not establish insurability or authority to quote.",
+  "preset": "orchard-intake",
+  "schema_version": "1.0",
+  "source_tables": [
+    {
+      "columns": [
+        "Source",
+        "Field",
+        "Value"
+      ],
+      "rows": [
+        [
+          "F1",
+          "Declared locations",
+          "2"
+        ],
+        [
+          "S1",
+          "Scheduled locations",
+          "A"
+        ],
+        [
+          "F1",
+          "Annual turnover",
+          "£4,000,000"
+        ],
+        [
+          "B1",
+          "Annual turnover",
+          "£4,500,000"
+        ]
+      ],
+      "title": "Orchard Foods records"
+    }
+  ],
+  "state": "needs clarification",
+  "synthetic": true,
+  "tables": [
+    {
+      "columns": [
+        "Finding",
+        "Sources",
+        "Clarification"
+      ],
+      "rows": [
+        [
+          "Missing location",
+          "F1.locations · S1",
+          "Please supply the 1 missing schedule entry."
+        ],
+        [
+          "Turnover conflict",
+          "F1.turnover_minor · B1.turnover_minor",
+          "Which annual turnover is correct, £4,000,000 or £4,500,000?"
+        ]
+      ],
+      "title": "Checklist"
+    }
+  ],
+  "task": "check-submission",
+  "variation": "F1, S1 and B1 as received."
+}

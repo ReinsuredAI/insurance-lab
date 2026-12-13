@@ -1,0 +1,24 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Orchard Foods quotes,1,Term,Premium
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Orchard Foods quotes,1,E1 · 12 months · GBP,"£40,000"
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Orchard Foods quotes,1,Q1 · 12 months · GBP,"£36,000"
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Orchard Foods quotes,2,Term,Business interruption sublimit
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Orchard Foods quotes,2,E1 · 12 months · GBP,"£500,000"
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Orchard Foods quotes,2,Q1 · 12 months · GBP,"£300,000"
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Orchard Foods quotes,3,Term,Waiting period
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Orchard Foods quotes,3,E1 · 12 months · GBP,24 hours
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Orchard Foods quotes,3,Q1 · 12 months · GBP,Unstated
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,1,Term,Premium
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,1,Sources,E1 → Q1
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,1,Difference,"−£4,000"
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,1,Change (%),−10%
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,2,Term,Business interruption sublimit
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,2,Sources,E1 → Q1
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,2,Difference,"−£200,000"
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,2,Change (%),−40%
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,3,Term,Waiting period
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,3,Sources,E1 → Q1
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,3,Difference,Q1 does not state this term
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Change from expiring terms,3,Change (%),Q1 does not state this term
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Unsent questions,1,Draft for the broker,"Why has the business interruption sublimit fallen to £300,000?"
+compare-renewal-quotes,1.0.1,orchard-renewal,needs clarification,Unsent questions,2,Draft for the broker,Please confirm the Q1 waiting period.

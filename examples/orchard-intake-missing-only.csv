@@ -1,0 +1,19 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,1,Source,F1
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,1,Field,Declared locations
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,1,Value,2
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,2,Source,S1
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,2,Field,Scheduled locations
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,2,Value,A
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,3,Source,F1
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,3,Field,Annual turnover
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,3,Value,"£4,000,000"
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,4,Source,B1
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,4,Field,Annual turnover
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,4,Value,"£4,500,000"
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,5,Source,B2
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,5,Field,Annual turnover
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Orchard Foods records,5,Value,"£4,000,000"
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Checklist,1,Finding,Missing location
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Checklist,1,Sources,F1.locations · S1
+check-submission,1.0.1,orchard-intake-missing-only,needs clarification,Checklist,1,Clarification,Please supply the 1 missing schedule entry.

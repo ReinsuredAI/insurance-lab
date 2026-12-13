@@ -1,0 +1,22 @@
+{
+  "cancellation": {
+    "ceded_minor": -4000,
+    "commission_minor": -1000,
+    "net_minor": -3000,
+    "retained_minor": -6000
+  },
+  "currency": "GBP",
+  "loss_run": {
+    "incurred_minor": 225000
+  },
+  "placement": {
+    "gap_bps": 500
+  },
+  "premium": {
+    "ceded_minor": 400000,
+    "commission_minor": 100000,
+    "net_minor": 300000,
+    "retained_minor": 600000
+  },
+  "synthetic": true
+}

@@ -1,0 +1,162 @@
+{
+  "assumptions": "Compare like periods and currencies. Percentage change uses the expiring amount as its denominator.",
+  "checks": {
+    "questions": [
+      "Please supply comparable terms for premium.",
+      "Please supply comparable terms for business interruption sublimit.",
+      "Please confirm the Q1 waiting period."
+    ],
+    "unresolved": 3
+  },
+  "dataset_version": "1.0.1",
+  "exercise_version": "1.0.1",
+  "findings": [
+    {
+      "change": null,
+      "expiring": 4000000,
+      "expiring_currency": "GBP",
+      "percent": null,
+      "percent_reason": "Unlike periods or currencies",
+      "reason": "Unlike periods or currencies",
+      "renewal": 3600000,
+      "renewal_currency": "GBP",
+      "sources": [
+        "E1.premium_minor",
+        "Q1.premium_minor"
+      ],
+      "term": "premium_minor",
+      "unit": "minor"
+    },
+    {
+      "change": null,
+      "expiring": 50000000,
+      "expiring_currency": "GBP",
+      "percent": null,
+      "percent_reason": "Unlike periods or currencies",
+      "reason": "Unlike periods or currencies",
+      "renewal": 30000000,
+      "renewal_currency": "GBP",
+      "sources": [
+        "E1.sublimit_minor",
+        "Q1.sublimit_minor"
+      ],
+      "term": "sublimit_minor",
+      "unit": "minor"
+    },
+    {
+      "change": null,
+      "expiring": 24,
+      "expiring_currency": null,
+      "percent": null,
+      "percent_reason": "Q1 does not state this term",
+      "reason": "Q1 does not state this term",
+      "renewal": null,
+      "renewal_currency": null,
+      "sources": [
+        "E1.waiting_hours",
+        "Q1.waiting_hours"
+      ],
+      "term": "waiting_hours",
+      "unit": "hours"
+    }
+  ],
+  "headline": "0 comparable terms · 3 unresolved",
+  "input": {
+    "E1": {
+      "currency": "GBP",
+      "months": 12,
+      "premium_minor": 4000000,
+      "sublimit_minor": 50000000,
+      "waiting_hours": 24
+    },
+    "Q1": {
+      "currency": "GBP",
+      "months": 6,
+      "premium_minor": 3600000,
+      "sublimit_minor": 30000000,
+      "waiting_hours": null
+    }
+  },
+  "limitations": "A lower premium does not establish suitability. An omitted term remains unknown.",
+  "preset": "orchard-renewal-period",
+  "schema_version": "1.0",
+  "source_tables": [
+    {
+      "columns": [
+        "Term",
+        "E1 · 12 months · GBP",
+        "Q1 · 6 months · GBP"
+      ],
+      "rows": [
+        [
+          "Premium",
+          "£40,000",
+          "£36,000"
+        ],
+        [
+          "Business interruption sublimit",
+          "£500,000",
+          "£300,000"
+        ],
+        [
+          "Waiting period",
+          "24 hours",
+          "Unstated"
+        ]
+      ],
+      "title": "Orchard Foods quotes"
+    }
+  ],
+  "state": "needs clarification",
+  "synthetic": true,
+  "tables": [
+    {
+      "columns": [
+        "Term",
+        "Sources",
+        "Difference",
+        "Change (%)"
+      ],
+      "rows": [
+        [
+          "Premium",
+          "E1 → Q1",
+          "Unlike periods or currencies",
+          "Unlike periods or currencies"
+        ],
+        [
+          "Business interruption sublimit",
+          "E1 → Q1",
+          "Unlike periods or currencies",
+          "Unlike periods or currencies"
+        ],
+        [
+          "Waiting period",
+          "E1 → Q1",
+          "Q1 does not state this term",
+          "Q1 does not state this term"
+        ]
+      ],
+      "title": "Change from expiring terms"
+    },
+    {
+      "columns": [
+        "Draft for the broker"
+      ],
+      "rows": [
+        [
+          "Please supply comparable terms for premium."
+        ],
+        [
+          "Please supply comparable terms for business interruption sublimit."
+        ],
+        [
+          "Please confirm the Q1 waiting period."
+        ]
+      ],
+      "title": "Unsent questions"
+    }
+  ],
+  "task": "compare-renewal-quotes",
+  "variation": "Q1 covers six months. No annual comparison is assumed."
+}

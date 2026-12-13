@@ -1,0 +1,243 @@
+{
+  "assumptions": "Each transaction has one signed payload. The earliest alphabetical label wins identical ties. Balance each currency separately.",
+  "checks": {
+    "balanced": true,
+    "rows": {
+      "accepted": 3,
+      "duplicate": 1,
+      "held": 1
+    },
+    "totals_minor": {
+      "GBP": {
+        "accepted": 150000,
+        "duplicate": 60000,
+        "held": 30000,
+        "received": 240000
+      }
+    }
+  },
+  "dataset_version": "1.0.1",
+  "exercise_version": "1.0.1",
+  "findings": [
+    {
+      "currency": "GBP",
+      "policy": "P1",
+      "premium_minor": 100000,
+      "reason": "Unique transaction",
+      "row": "A",
+      "sources": [
+        "A"
+      ],
+      "status": "accepted",
+      "transaction": "T1"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P2",
+      "premium_minor": 60000,
+      "reason": "First label for identical records",
+      "row": "B",
+      "sources": [
+        "B",
+        "C"
+      ],
+      "status": "accepted",
+      "transaction": "T2"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P2",
+      "premium_minor": 60000,
+      "reason": "Duplicate of B",
+      "row": "C",
+      "sources": [
+        "B",
+        "C"
+      ],
+      "status": "duplicate",
+      "transaction": "T2"
+    },
+    {
+      "currency": "GBP",
+      "policy": null,
+      "premium_minor": 30000,
+      "reason": "Missing policy",
+      "row": "D",
+      "sources": [
+        "D"
+      ],
+      "status": "held",
+      "transaction": "T3"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P1",
+      "premium_minor": -10000,
+      "reason": "Cancellation",
+      "row": "E",
+      "sources": [
+        "E"
+      ],
+      "status": "accepted",
+      "transaction": "T4"
+    }
+  ],
+  "headline": "3 accepted · 1 held · 1 duplicate",
+  "input": [
+    {
+      "currency": "GBP",
+      "policy": "P1",
+      "premium_minor": -10000,
+      "row": "E",
+      "transaction": "T4"
+    },
+    {
+      "currency": "GBP",
+      "policy": null,
+      "premium_minor": 30000,
+      "row": "D",
+      "transaction": "T3"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P2",
+      "premium_minor": 60000,
+      "row": "C",
+      "transaction": "T2"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P2",
+      "premium_minor": 60000,
+      "row": "B",
+      "transaction": "T2"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P1",
+      "premium_minor": 100000,
+      "row": "A",
+      "transaction": "T1"
+    }
+  ],
+  "limitations": "This exercise cannot authorise posting or allocation of held amounts.",
+  "preset": "orchard-premium-reordered",
+  "schema_version": "1.0",
+  "source_tables": [
+    {
+      "columns": [
+        "Row",
+        "Transaction",
+        "Policy",
+        "Premium"
+      ],
+      "rows": [
+        [
+          "E",
+          "T4",
+          "P1",
+          "−£100"
+        ],
+        [
+          "D",
+          "T3",
+          "Missing",
+          "£300"
+        ],
+        [
+          "C",
+          "T2",
+          "P2",
+          "£600"
+        ],
+        [
+          "B",
+          "T2",
+          "P2",
+          "£600"
+        ],
+        [
+          "A",
+          "T1",
+          "P1",
+          "£1,000"
+        ]
+      ],
+      "title": "Signed statement"
+    }
+  ],
+  "state": "needs clarification",
+  "synthetic": true,
+  "tables": [
+    {
+      "columns": [
+        "Row",
+        "Disposition",
+        "Premium",
+        "Reason",
+        "Sources"
+      ],
+      "rows": [
+        [
+          "A",
+          "Accepted",
+          "£1,000",
+          "Unique transaction",
+          "A"
+        ],
+        [
+          "B",
+          "Accepted",
+          "£600",
+          "First label for identical records",
+          "B · C"
+        ],
+        [
+          "C",
+          "Duplicate",
+          "£600",
+          "Duplicate of B",
+          "B · C"
+        ],
+        [
+          "D",
+          "Held",
+          "£300",
+          "Missing policy",
+          "D"
+        ],
+        [
+          "E",
+          "Accepted",
+          "−£100",
+          "Cancellation",
+          "E"
+        ]
+      ],
+      "title": "Row decisions"
+    },
+    {
+      "columns": [
+        "Currency",
+        "Received",
+        "Accepted",
+        "Held",
+        "Duplicate",
+        "Difference"
+      ],
+      "rows": [
+        [
+          "GBP",
+          "£2,400",
+          "£1,500",
+          "£300",
+          "£600",
+          "£900"
+        ]
+      ],
+      "title": "Balance by currency"
+    }
+  ],
+  "task": "reconcile-premium-bordereau",
+  "variation": "Same rows in reverse order."
+}

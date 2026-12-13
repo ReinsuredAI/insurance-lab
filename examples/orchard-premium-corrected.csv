@@ -1,0 +1,43 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,1,Row,A
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,1,Transaction,T1
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,1,Policy,P1
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,1,Premium,"£1,000"
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,2,Row,B
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,2,Transaction,T2
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,2,Policy,P2
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,2,Premium,£600
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,3,Row,D
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,3,Transaction,T3
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,3,Policy,P3
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,3,Premium,£300
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,4,Row,E
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,4,Transaction,T4
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,4,Policy,P1
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Signed statement,4,Premium,−£100
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,1,Row,A
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,1,Disposition,Accepted
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,1,Premium,"£1,000"
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,1,Reason,Unique transaction
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,1,Sources,A
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,2,Row,B
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,2,Disposition,Accepted
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,2,Premium,£600
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,2,Reason,Unique transaction
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,2,Sources,B
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,3,Row,D
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,3,Disposition,Accepted
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,3,Premium,£300
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,3,Reason,Unique transaction
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,3,Sources,D
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,4,Row,E
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,4,Disposition,Accepted
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,4,Premium,−£100
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,4,Reason,Cancellation
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Row decisions,4,Sources,E
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Balance by currency,1,Currency,GBP
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Balance by currency,1,Received,"£1,800"
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Balance by currency,1,Accepted,"£1,800"
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Balance by currency,1,Held,£0
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Balance by currency,1,Duplicate,£0
+reconcile-premium-bordereau,1.0.1,orchard-premium-corrected,complete,Balance by currency,1,Difference,£0

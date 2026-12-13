@@ -1,0 +1,93 @@
+{
+  "assumptions": "F1 and the active broker record use annual GBP turnover for the same period and definition. Each location needs a schedule entry.",
+  "checks": {
+    "active_record": "B2",
+    "missing_count": 0,
+    "open_issues": 0,
+    "turnover_matches": true
+  },
+  "dataset_version": "1.0.1",
+  "exercise_version": "1.0.1",
+  "findings": [],
+  "headline": "0 open checklist issues",
+  "input": {
+    "B1": {
+      "turnover_minor": 450000000
+    },
+    "B2": {
+      "date": "2026-12-12",
+      "supersedes": "B1",
+      "turnover_minor": 400000000
+    },
+    "F1": {
+      "locations": 2,
+      "turnover_minor": 400000000
+    },
+    "S1": [
+      "A",
+      "B"
+    ],
+    "currency": "GBP"
+  },
+  "limitations": "Checklist completeness does not establish insurability or authority to quote.",
+  "preset": "orchard-intake-corrected",
+  "schema_version": "1.0",
+  "source_tables": [
+    {
+      "columns": [
+        "Source",
+        "Field",
+        "Value"
+      ],
+      "rows": [
+        [
+          "F1",
+          "Declared locations",
+          "2"
+        ],
+        [
+          "S1",
+          "Scheduled locations",
+          "A, B"
+        ],
+        [
+          "F1",
+          "Annual turnover",
+          "£4,000,000"
+        ],
+        [
+          "B1",
+          "Annual turnover",
+          "£4,500,000"
+        ],
+        [
+          "B2",
+          "Annual turnover",
+          "£4,000,000"
+        ]
+      ],
+      "title": "Orchard Foods records"
+    }
+  ],
+  "state": "complete",
+  "synthetic": true,
+  "tables": [
+    {
+      "columns": [
+        "Finding",
+        "Sources",
+        "Clarification"
+      ],
+      "rows": [
+        [
+          "Complete",
+          "F1 · S1 · B2",
+          "Both checks match."
+        ]
+      ],
+      "title": "Checklist"
+    }
+  ],
+  "task": "check-submission",
+  "variation": "S1 adds location B. On 2026-12-12 B2 supersedes B1 to correct the turnover transcription. B1 is retained."
+}

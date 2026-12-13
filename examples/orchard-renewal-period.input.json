@@ -1,0 +1,24 @@
+{
+  "assumptions": "Compare like periods and currencies. Percentage change uses the expiring amount as its denominator.",
+  "dataset_version": "1.0.1",
+  "input": {
+    "E1": {
+      "currency": "GBP",
+      "months": 12,
+      "premium_minor": 4000000,
+      "sublimit_minor": 50000000,
+      "waiting_hours": 24
+    },
+    "Q1": {
+      "currency": "GBP",
+      "months": 6,
+      "premium_minor": 3600000,
+      "sublimit_minor": 30000000,
+      "waiting_hours": null
+    }
+  },
+  "preset": "orchard-renewal-period",
+  "synthetic": true,
+  "task": "compare-renewal-quotes",
+  "variation": "Q1 covers six months. No annual comparison is assumed."
+}

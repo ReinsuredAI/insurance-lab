@@ -1,0 +1,27 @@
+{
+  "assumptions": "F1 and the active broker record use annual GBP turnover for the same period and definition. Each location needs a schedule entry.",
+  "dataset_version": "1.0.1",
+  "input": {
+    "B1": {
+      "turnover_minor": 450000000
+    },
+    "B2": {
+      "date": "2026-12-12",
+      "supersedes": "B1",
+      "turnover_minor": 400000000
+    },
+    "F1": {
+      "locations": 2,
+      "turnover_minor": 400000000
+    },
+    "S1": [
+      "A",
+      "B"
+    ],
+    "currency": "GBP"
+  },
+  "preset": "orchard-intake-corrected",
+  "synthetic": true,
+  "task": "check-submission",
+  "variation": "S1 adds location B. On 2026-12-12 B2 supersedes B1 to correct the turnover transcription. B1 is retained."
+}

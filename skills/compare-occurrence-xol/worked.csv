@@ -1,0 +1,238 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,1,Loss ID,L01
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,1,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,2,Loss ID,L02
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,2,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,3,Loss ID,L03
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,3,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,4,Loss ID,L04
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,4,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,5,Loss ID,L05
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,5,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,6,Loss ID,L06
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,6,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,7,Loss ID,L07
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,7,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,8,Loss ID,L08
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,8,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,9,Loss ID,L09
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,9,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,10,Loss ID,L10
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,10,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,11,Loss ID,L11
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,11,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,12,Loss ID,L12
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Loss register · GBP,12,Eligible loss,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,1,Grouping,One event
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,1,Event,1
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,1,Loss IDs,"L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,2,Grouping,Two equal events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,2,Event,1
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,2,Loss IDs,"L01, L02, L03, L04, L05, L06"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,3,Grouping,Two equal events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,3,Event,2
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,3,Loss IDs,"L07, L08, L09, L10, L11, L12"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,4,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,4,Event,1
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,4,Loss IDs,L01
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,5,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,5,Event,2
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,5,Loss IDs,L02
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,6,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,6,Event,3
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,6,Loss IDs,L03
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,7,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,7,Event,4
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,7,Loss IDs,L04
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,8,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,8,Event,5
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,8,Loss IDs,L05
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,9,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,9,Event,6
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,9,Loss IDs,L06
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,10,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,10,Event,7
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,10,Loss IDs,L07
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,11,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,11,Event,8
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,11,Loss IDs,L08
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,12,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,12,Event,9
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,12,Loss IDs,L09
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,13,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,13,Event,10
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,13,Loss IDs,L10
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,14,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,14,Event,11
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,14,Loss IDs,L11
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,15,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,15,Event,12
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternative events,15,Loss IDs,L12
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,1,Grouping,One event
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,1,Ceded at £600k,"£500,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,1,Retained at £600k,"£700,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,1,Ceded at £400k,"£500,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,1,Retained at £400k,"£700,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,1,Reduction,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,2,Grouping,Two equal events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,2,Ceded at £600k,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,2,Retained at £600k,"£1,200,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,2,Ceded at £400k,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,2,Retained at £400k,"£800,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,2,Reduction,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,3,Grouping,Twelve independent events
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,3,Ceded at £600k,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,3,Retained at £600k,"£1,200,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,3,Ceded at £400k,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,3,Retained at £400k,"£1,200,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Alternatives · never add rows,3,Reduction,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,One event · event trace,1,Event,1
+compare-occurrence-xol,1.0.1,twelve-losses,complete,One event · event trace,1,Gross,"£1,200,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,One event · event trace,1,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,One event · event trace,1,Positive excess,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,One event · event trace,1,Ceded,"£500,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,One event · event trace,2,Event,1
+compare-occurrence-xol,1.0.1,twelve-losses,complete,One event · event trace,2,Gross,"£1,200,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,One event · event trace,2,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,One event · event trace,2,Positive excess,"£800,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,One event · event trace,2,Ceded,"£500,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,1,Event,1
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,1,Gross,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,1,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,1,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,1,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,2,Event,2
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,2,Gross,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,2,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,2,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,2,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,3,Event,1
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,3,Gross,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,3,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,3,Positive excess,"£200,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,3,Ceded,"£200,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,4,Event,2
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,4,Gross,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,4,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,4,Positive excess,"£200,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Two equal events · event trace,4,Ceded,"£200,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,1,Event,1
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,1,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,1,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,1,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,1,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,2,Event,2
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,2,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,2,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,2,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,2,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,3,Event,3
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,3,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,3,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,3,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,3,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,4,Event,4
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,4,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,4,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,4,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,4,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,5,Event,5
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,5,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,5,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,5,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,5,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,6,Event,6
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,6,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,6,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,6,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,6,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,7,Event,7
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,7,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,7,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,7,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,7,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,8,Event,8
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,8,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,8,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,8,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,8,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,9,Event,9
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,9,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,9,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,9,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,9,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,10,Event,10
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,10,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,10,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,10,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,10,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,11,Event,11
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,11,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,11,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,11,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,11,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,12,Event,12
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,12,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,12,Attachment,"£600,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,12,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,12,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,13,Event,1
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,13,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,13,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,13,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,13,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,14,Event,2
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,14,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,14,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,14,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,14,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,15,Event,3
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,15,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,15,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,15,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,15,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,16,Event,4
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,16,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,16,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,16,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,16,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,17,Event,5
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,17,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,17,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,17,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,17,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,18,Event,6
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,18,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,18,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,18,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,18,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,19,Event,7
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,19,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,19,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,19,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,19,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,20,Event,8
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,20,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,20,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,20,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,20,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,21,Event,9
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,21,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,21,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,21,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,21,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,22,Event,10
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,22,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,22,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,22,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,22,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,23,Event,11
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,23,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,23,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,23,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,23,Ceded,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,24,Event,12
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,24,Gross,"£100,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,24,Attachment,"£400,000"
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,24,Positive excess,£0
+compare-occurrence-xol,1.0.1,twelve-losses,complete,Twelve independent events · event trace,24,Ceded,£0

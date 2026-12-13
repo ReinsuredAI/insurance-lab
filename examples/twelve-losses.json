@@ -1,0 +1,952 @@
+{
+  "assumptions": "Twelve eligible fictional cyber losses. Each event has a fresh £500,000 limit and 100% share. No annual constraints, expenses or other cover.",
+  "checks": {
+    "blocked": [],
+    "retention_falls": [
+      "Two equal events"
+    ]
+  },
+  "dataset_version": "1.0.1",
+  "exercise_version": "1.0.1",
+  "findings": [
+    {
+      "calculations": [
+        {
+          "attachment_minor": 60000000,
+          "ceded_minor": 50000000,
+          "gross_minor": 120000000,
+          "retained_minor": 70000000,
+          "trace": [
+            {
+              "ceded_minor": 50000000,
+              "event": 1,
+              "excess_minor": 60000000,
+              "gross_minor": 120000000,
+              "sources": [
+                "L01",
+                "L02",
+                "L03",
+                "L04",
+                "L05",
+                "L06",
+                "L07",
+                "L08",
+                "L09",
+                "L10",
+                "L11",
+                "L12"
+              ]
+            }
+          ]
+        },
+        {
+          "attachment_minor": 40000000,
+          "ceded_minor": 50000000,
+          "gross_minor": 120000000,
+          "retained_minor": 70000000,
+          "trace": [
+            {
+              "ceded_minor": 50000000,
+              "event": 1,
+              "excess_minor": 80000000,
+              "gross_minor": 120000000,
+              "sources": [
+                "L01",
+                "L02",
+                "L03",
+                "L04",
+                "L05",
+                "L06",
+                "L07",
+                "L08",
+                "L09",
+                "L10",
+                "L11",
+                "L12"
+              ]
+            }
+          ]
+        }
+      ],
+      "currency": "GBP",
+      "exact_membership": true,
+      "grouping": "One event",
+      "reason": null,
+      "sources": [
+        "events.One event",
+        "losses_minor",
+        "limit_minor",
+        "attachments_minor",
+        "share_percent"
+      ]
+    },
+    {
+      "calculations": [
+        {
+          "attachment_minor": 60000000,
+          "ceded_minor": 0,
+          "gross_minor": 120000000,
+          "retained_minor": 120000000,
+          "trace": [
+            {
+              "ceded_minor": 0,
+              "event": 1,
+              "excess_minor": 0,
+              "gross_minor": 60000000,
+              "sources": [
+                "L01",
+                "L02",
+                "L03",
+                "L04",
+                "L05",
+                "L06"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 2,
+              "excess_minor": 0,
+              "gross_minor": 60000000,
+              "sources": [
+                "L07",
+                "L08",
+                "L09",
+                "L10",
+                "L11",
+                "L12"
+              ]
+            }
+          ]
+        },
+        {
+          "attachment_minor": 40000000,
+          "ceded_minor": 40000000,
+          "gross_minor": 120000000,
+          "retained_minor": 80000000,
+          "trace": [
+            {
+              "ceded_minor": 20000000,
+              "event": 1,
+              "excess_minor": 20000000,
+              "gross_minor": 60000000,
+              "sources": [
+                "L01",
+                "L02",
+                "L03",
+                "L04",
+                "L05",
+                "L06"
+              ]
+            },
+            {
+              "ceded_minor": 20000000,
+              "event": 2,
+              "excess_minor": 20000000,
+              "gross_minor": 60000000,
+              "sources": [
+                "L07",
+                "L08",
+                "L09",
+                "L10",
+                "L11",
+                "L12"
+              ]
+            }
+          ]
+        }
+      ],
+      "currency": "GBP",
+      "exact_membership": true,
+      "grouping": "Two equal events",
+      "reason": null,
+      "sources": [
+        "events.Two equal events",
+        "losses_minor",
+        "limit_minor",
+        "attachments_minor",
+        "share_percent"
+      ]
+    },
+    {
+      "calculations": [
+        {
+          "attachment_minor": 60000000,
+          "ceded_minor": 0,
+          "gross_minor": 120000000,
+          "retained_minor": 120000000,
+          "trace": [
+            {
+              "ceded_minor": 0,
+              "event": 1,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L01"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 2,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L02"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 3,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L03"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 4,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L04"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 5,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L05"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 6,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L06"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 7,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L07"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 8,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L08"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 9,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L09"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 10,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L10"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 11,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L11"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 12,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L12"
+              ]
+            }
+          ]
+        },
+        {
+          "attachment_minor": 40000000,
+          "ceded_minor": 0,
+          "gross_minor": 120000000,
+          "retained_minor": 120000000,
+          "trace": [
+            {
+              "ceded_minor": 0,
+              "event": 1,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L01"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 2,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L02"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 3,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L03"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 4,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L04"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 5,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L05"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 6,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L06"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 7,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L07"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 8,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L08"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 9,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L09"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 10,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L10"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 11,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L11"
+              ]
+            },
+            {
+              "ceded_minor": 0,
+              "event": 12,
+              "excess_minor": 0,
+              "gross_minor": 10000000,
+              "sources": [
+                "L12"
+              ]
+            }
+          ]
+        }
+      ],
+      "currency": "GBP",
+      "exact_membership": true,
+      "grouping": "Twelve independent events",
+      "reason": null,
+      "sources": [
+        "events.Twelve independent events",
+        "losses_minor",
+        "limit_minor",
+        "attachments_minor",
+        "share_percent"
+      ]
+    }
+  ],
+  "headline": "Retention falls for Two equal events",
+  "input": {
+    "attachments_minor": [
+      60000000,
+      40000000
+    ],
+    "currency": "GBP",
+    "events": {
+      "One event": [
+        [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11",
+          "L12"
+        ]
+      ],
+      "Twelve independent events": [
+        [
+          "L01"
+        ],
+        [
+          "L02"
+        ],
+        [
+          "L03"
+        ],
+        [
+          "L04"
+        ],
+        [
+          "L05"
+        ],
+        [
+          "L06"
+        ],
+        [
+          "L07"
+        ],
+        [
+          "L08"
+        ],
+        [
+          "L09"
+        ],
+        [
+          "L10"
+        ],
+        [
+          "L11"
+        ],
+        [
+          "L12"
+        ]
+      ],
+      "Two equal events": [
+        [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L05",
+          "L06"
+        ],
+        [
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11",
+          "L12"
+        ]
+      ]
+    },
+    "limit_minor": 50000000,
+    "losses_minor": {
+      "L01": 10000000,
+      "L02": 10000000,
+      "L03": 10000000,
+      "L04": 10000000,
+      "L05": 10000000,
+      "L06": 10000000,
+      "L07": 10000000,
+      "L08": 10000000,
+      "L09": 10000000,
+      "L10": 10000000,
+      "L11": 10000000,
+      "L12": 10000000
+    },
+    "share_percent": 100
+  },
+  "limitations": "Each grouping is an alternative. Never sum the scenarios or infer common cause, coverage or entitlement.",
+  "preset": "twelve-losses",
+  "schema_version": "1.0",
+  "source_tables": [
+    {
+      "columns": [
+        "Loss ID",
+        "Eligible loss"
+      ],
+      "rows": [
+        [
+          "L01",
+          "£100,000"
+        ],
+        [
+          "L02",
+          "£100,000"
+        ],
+        [
+          "L03",
+          "£100,000"
+        ],
+        [
+          "L04",
+          "£100,000"
+        ],
+        [
+          "L05",
+          "£100,000"
+        ],
+        [
+          "L06",
+          "£100,000"
+        ],
+        [
+          "L07",
+          "£100,000"
+        ],
+        [
+          "L08",
+          "£100,000"
+        ],
+        [
+          "L09",
+          "£100,000"
+        ],
+        [
+          "L10",
+          "£100,000"
+        ],
+        [
+          "L11",
+          "£100,000"
+        ],
+        [
+          "L12",
+          "£100,000"
+        ]
+      ],
+      "title": "Loss register · GBP"
+    },
+    {
+      "columns": [
+        "Grouping",
+        "Event",
+        "Loss IDs"
+      ],
+      "rows": [
+        [
+          "One event",
+          "1",
+          "L01, L02, L03, L04, L05, L06, L07, L08, L09, L10, L11, L12"
+        ],
+        [
+          "Two equal events",
+          "1",
+          "L01, L02, L03, L04, L05, L06"
+        ],
+        [
+          "Two equal events",
+          "2",
+          "L07, L08, L09, L10, L11, L12"
+        ],
+        [
+          "Twelve independent events",
+          "1",
+          "L01"
+        ],
+        [
+          "Twelve independent events",
+          "2",
+          "L02"
+        ],
+        [
+          "Twelve independent events",
+          "3",
+          "L03"
+        ],
+        [
+          "Twelve independent events",
+          "4",
+          "L04"
+        ],
+        [
+          "Twelve independent events",
+          "5",
+          "L05"
+        ],
+        [
+          "Twelve independent events",
+          "6",
+          "L06"
+        ],
+        [
+          "Twelve independent events",
+          "7",
+          "L07"
+        ],
+        [
+          "Twelve independent events",
+          "8",
+          "L08"
+        ],
+        [
+          "Twelve independent events",
+          "9",
+          "L09"
+        ],
+        [
+          "Twelve independent events",
+          "10",
+          "L10"
+        ],
+        [
+          "Twelve independent events",
+          "11",
+          "L11"
+        ],
+        [
+          "Twelve independent events",
+          "12",
+          "L12"
+        ]
+      ],
+      "title": "Alternative events"
+    }
+  ],
+  "state": "complete",
+  "synthetic": true,
+  "tables": [
+    {
+      "columns": [
+        "Grouping",
+        "Ceded at £600k",
+        "Retained at £600k",
+        "Ceded at £400k",
+        "Retained at £400k",
+        "Reduction"
+      ],
+      "rows": [
+        [
+          "One event",
+          "£500,000",
+          "£700,000",
+          "£500,000",
+          "£700,000",
+          "£0"
+        ],
+        [
+          "Two equal events",
+          "£0",
+          "£1,200,000",
+          "£400,000",
+          "£800,000",
+          "£400,000"
+        ],
+        [
+          "Twelve independent events",
+          "£0",
+          "£1,200,000",
+          "£0",
+          "£1,200,000",
+          "£0"
+        ]
+      ],
+      "title": "Alternatives · never add rows"
+    },
+    {
+      "columns": [
+        "Event",
+        "Gross",
+        "Attachment",
+        "Positive excess",
+        "Ceded"
+      ],
+      "rows": [
+        [
+          "1",
+          "£1,200,000",
+          "£600,000",
+          "£600,000",
+          "£500,000"
+        ],
+        [
+          "1",
+          "£1,200,000",
+          "£400,000",
+          "£800,000",
+          "£500,000"
+        ]
+      ],
+      "title": "One event · event trace"
+    },
+    {
+      "columns": [
+        "Event",
+        "Gross",
+        "Attachment",
+        "Positive excess",
+        "Ceded"
+      ],
+      "rows": [
+        [
+          "1",
+          "£600,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "2",
+          "£600,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "1",
+          "£600,000",
+          "£400,000",
+          "£200,000",
+          "£200,000"
+        ],
+        [
+          "2",
+          "£600,000",
+          "£400,000",
+          "£200,000",
+          "£200,000"
+        ]
+      ],
+      "title": "Two equal events · event trace"
+    },
+    {
+      "columns": [
+        "Event",
+        "Gross",
+        "Attachment",
+        "Positive excess",
+        "Ceded"
+      ],
+      "rows": [
+        [
+          "1",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "2",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "3",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "4",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "5",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "6",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "7",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "8",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "9",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "10",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "11",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "12",
+          "£100,000",
+          "£600,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "1",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "2",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "3",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "4",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "5",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "6",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "7",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "8",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "9",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "10",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "11",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ],
+        [
+          "12",
+          "£100,000",
+          "£400,000",
+          "£0",
+          "£0"
+        ]
+      ],
+      "title": "Twelve independent events · event trace"
+    }
+  ],
+  "task": "compare-occurrence-xol",
+  "variation": "Three alternative groupings."
+}

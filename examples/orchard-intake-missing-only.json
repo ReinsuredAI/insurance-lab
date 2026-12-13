@@ -1,0 +1,102 @@
+{
+  "assumptions": "F1 and the active broker record use annual GBP turnover for the same period and definition. Each location needs a schedule entry.",
+  "checks": {
+    "active_record": "B2",
+    "missing_count": 1,
+    "open_issues": 1,
+    "turnover_matches": true
+  },
+  "dataset_version": "1.0.1",
+  "exercise_version": "1.0.1",
+  "findings": [
+    {
+      "issue": "Missing location",
+      "missing_count": 1,
+      "question": "Please supply the 1 missing schedule entry.",
+      "sources": [
+        "F1.locations",
+        "S1"
+      ]
+    }
+  ],
+  "headline": "1 open checklist issues",
+  "input": {
+    "B1": {
+      "turnover_minor": 450000000
+    },
+    "B2": {
+      "date": "2026-12-12",
+      "supersedes": "B1",
+      "turnover_minor": 400000000
+    },
+    "F1": {
+      "locations": 2,
+      "turnover_minor": 400000000
+    },
+    "S1": [
+      "A"
+    ],
+    "currency": "GBP"
+  },
+  "limitations": "Checklist completeness does not establish insurability or authority to quote.",
+  "preset": "orchard-intake-missing-only",
+  "schema_version": "1.0",
+  "source_tables": [
+    {
+      "columns": [
+        "Source",
+        "Field",
+        "Value"
+      ],
+      "rows": [
+        [
+          "F1",
+          "Declared locations",
+          "2"
+        ],
+        [
+          "S1",
+          "Scheduled locations",
+          "A"
+        ],
+        [
+          "F1",
+          "Annual turnover",
+          "£4,000,000"
+        ],
+        [
+          "B1",
+          "Annual turnover",
+          "£4,500,000"
+        ],
+        [
+          "B2",
+          "Annual turnover",
+          "£4,000,000"
+        ]
+      ],
+      "title": "Orchard Foods records"
+    }
+  ],
+  "state": "needs clarification",
+  "synthetic": true,
+  "tables": [
+    {
+      "columns": [
+        "Finding",
+        "Sources",
+        "Clarification"
+      ],
+      "rows": [
+        [
+          "Missing location",
+          "F1.locations · S1",
+          "Please supply the 1 missing schedule entry."
+        ]
+      ],
+      "title": "Checklist"
+    }
+  ],
+  "task": "check-submission",
+  "variation": "B2 corrects the turnover on 2026-12-12. S1 still lacks one entry."
+}

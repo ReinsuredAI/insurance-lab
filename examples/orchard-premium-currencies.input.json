@@ -1,0 +1,45 @@
+{
+  "assumptions": "Each transaction has one signed payload. The earliest alphabetical label wins identical ties. Balance each currency separately.",
+  "dataset_version": "1.0.1",
+  "input": [
+    {
+      "currency": "GBP",
+      "policy": "P1",
+      "premium_minor": 100000,
+      "row": "A",
+      "transaction": "T1"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P2",
+      "premium_minor": 60000,
+      "row": "B",
+      "transaction": "T2"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P2",
+      "premium_minor": 60000,
+      "row": "C",
+      "transaction": "T2"
+    },
+    {
+      "currency": "EUR",
+      "policy": null,
+      "premium_minor": 30000,
+      "row": "D",
+      "transaction": "T3"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P1",
+      "premium_minor": -10000,
+      "row": "E",
+      "transaction": "T4"
+    }
+  ],
+  "preset": "orchard-premium-currencies",
+  "synthetic": true,
+  "task": "reconcile-premium-bordereau",
+  "variation": "D reports EUR. The balances stay separate."
+}

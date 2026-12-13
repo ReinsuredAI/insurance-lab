@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Orchard Foods quotes,1,Term,Premium
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Orchard Foods quotes,1,E1 · 12 months · GBP,"£40,000"
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Orchard Foods quotes,1,Q1 · 12 months · GBP,"£40,000"
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Orchard Foods quotes,2,Term,Business interruption sublimit
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Orchard Foods quotes,2,E1 · 12 months · GBP,"£500,000"
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Orchard Foods quotes,2,Q1 · 12 months · GBP,"£500,000"
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Orchard Foods quotes,3,Term,Waiting period
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Orchard Foods quotes,3,E1 · 12 months · GBP,24 hours
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Orchard Foods quotes,3,Q1 · 12 months · GBP,24 hours
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,1,Term,Premium
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,1,Sources,E1 → Q1
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,1,Difference,£0
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,1,Change (%),0%
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,2,Term,Business interruption sublimit
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,2,Sources,E1 → Q1
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,2,Difference,£0
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,2,Change (%),0%
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,3,Term,Waiting period
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,3,Sources,E1 → Q1
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,3,Difference,0 hours
+compare-renewal-quotes,1.0.1,orchard-renewal-equal,complete,Change from expiring terms,3,Change (%),0%

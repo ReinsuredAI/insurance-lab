@@ -1,0 +1,105 @@
+{
+  "assumptions": "Twelve eligible fictional cyber losses. Each event has a fresh £500,000 limit and 100% share. No annual constraints, expenses or other cover.",
+  "dataset_version": "1.0.1",
+  "input": {
+    "attachments_minor": [
+      60000000,
+      40000000
+    ],
+    "currency": "GBP",
+    "events": {
+      "One event": [
+        [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L05",
+          "L06",
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11",
+          "L12"
+        ]
+      ],
+      "Twelve independent events": [
+        [
+          "L01"
+        ],
+        [
+          "L02"
+        ],
+        [
+          "L03"
+        ],
+        [
+          "L04"
+        ],
+        [
+          "L05"
+        ],
+        [
+          "L06"
+        ],
+        [
+          "L07"
+        ],
+        [
+          "L08"
+        ],
+        [
+          "L09"
+        ],
+        [
+          "L10"
+        ],
+        [
+          "L11"
+        ],
+        [
+          "L12"
+        ]
+      ],
+      "Two equal events": [
+        [
+          "L01",
+          "L02",
+          "L03",
+          "L04",
+          "L05",
+          "L06"
+        ],
+        [
+          "L07",
+          "L08",
+          "L09",
+          "L10",
+          "L11",
+          "L12"
+        ]
+      ]
+    },
+    "limit_minor": 50000000,
+    "losses_minor": {
+      "L01": 10000000,
+      "L02": 10000000,
+      "L03": 10000000,
+      "L04": 10000000,
+      "L05": 10000000,
+      "L06": 10000000,
+      "L07": 10000000,
+      "L08": 10000000,
+      "L09": 10000000,
+      "L10": 10000000,
+      "L11": 10000000,
+      "L12": 10000000
+    },
+    "share_percent": 100
+  },
+  "preset": "twelve-losses-corrected",
+  "synthetic": true,
+  "task": "compare-occurrence-xol",
+  "variation": "Restored L12 in place of the repeated L11 after checking the loss register."
+}

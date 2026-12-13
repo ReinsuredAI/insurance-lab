@@ -1,0 +1,154 @@
+{
+  "assumptions": "Compare like periods and currencies. Percentage change uses the expiring amount as its denominator.",
+  "checks": {
+    "questions": [
+      "Why has the business interruption sublimit fallen to £300,000?"
+    ],
+    "unresolved": 0
+  },
+  "dataset_version": "1.0.1",
+  "exercise_version": "1.0.1",
+  "findings": [
+    {
+      "change": -400000,
+      "expiring": 4000000,
+      "expiring_currency": "GBP",
+      "percent": "-10",
+      "percent_reason": null,
+      "reason": null,
+      "renewal": 3600000,
+      "renewal_currency": "GBP",
+      "sources": [
+        "E1.premium_minor",
+        "Q1.premium_minor"
+      ],
+      "term": "premium_minor",
+      "unit": "minor"
+    },
+    {
+      "change": -20000000,
+      "expiring": 50000000,
+      "expiring_currency": "GBP",
+      "percent": "-40",
+      "percent_reason": null,
+      "reason": null,
+      "renewal": 30000000,
+      "renewal_currency": "GBP",
+      "sources": [
+        "E1.sublimit_minor",
+        "Q1.sublimit_minor"
+      ],
+      "term": "sublimit_minor",
+      "unit": "minor"
+    },
+    {
+      "change": 0,
+      "expiring": 24,
+      "expiring_currency": null,
+      "percent": "0",
+      "percent_reason": null,
+      "reason": null,
+      "renewal": 24,
+      "renewal_currency": null,
+      "sources": [
+        "E1.waiting_hours",
+        "Q1.waiting_hours"
+      ],
+      "term": "waiting_hours",
+      "unit": "hours"
+    }
+  ],
+  "headline": "3 comparable terms · 0 unresolved",
+  "input": {
+    "E1": {
+      "currency": "GBP",
+      "months": 12,
+      "premium_minor": 4000000,
+      "sublimit_minor": 50000000,
+      "waiting_hours": 24
+    },
+    "Q1": {
+      "currency": "GBP",
+      "months": 12,
+      "premium_minor": 3600000,
+      "sublimit_minor": 30000000,
+      "waiting_hours": 24
+    }
+  },
+  "limitations": "A lower premium does not establish suitability. An omitted term remains unknown.",
+  "preset": "orchard-renewal-corrected",
+  "schema_version": "1.0",
+  "source_tables": [
+    {
+      "columns": [
+        "Term",
+        "E1 · 12 months · GBP",
+        "Q1 · 12 months · GBP"
+      ],
+      "rows": [
+        [
+          "Premium",
+          "£40,000",
+          "£36,000"
+        ],
+        [
+          "Business interruption sublimit",
+          "£500,000",
+          "£300,000"
+        ],
+        [
+          "Waiting period",
+          "24 hours",
+          "24 hours"
+        ]
+      ],
+      "title": "Orchard Foods quotes"
+    }
+  ],
+  "state": "complete",
+  "synthetic": true,
+  "tables": [
+    {
+      "columns": [
+        "Term",
+        "Sources",
+        "Difference",
+        "Change (%)"
+      ],
+      "rows": [
+        [
+          "Premium",
+          "E1 → Q1",
+          "−£4,000",
+          "−10%"
+        ],
+        [
+          "Business interruption sublimit",
+          "E1 → Q1",
+          "−£200,000",
+          "−40%"
+        ],
+        [
+          "Waiting period",
+          "E1 → Q1",
+          "0 hours",
+          "0%"
+        ]
+      ],
+      "title": "Change from expiring terms"
+    },
+    {
+      "columns": [
+        "Draft for the broker"
+      ],
+      "rows": [
+        [
+          "Why has the business interruption sublimit fallen to £300,000?"
+        ]
+      ],
+      "title": "Unsent questions"
+    }
+  ],
+  "task": "compare-renewal-quotes",
+  "variation": "Q1 now confirms 24 hours."
+}

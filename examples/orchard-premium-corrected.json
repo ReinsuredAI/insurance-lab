@@ -1,0 +1,207 @@
+{
+  "assumptions": "Each transaction has one signed payload. The earliest alphabetical label wins identical ties. Balance each currency separately.",
+  "checks": {
+    "balanced": true,
+    "rows": {
+      "accepted": 4
+    },
+    "totals_minor": {
+      "GBP": {
+        "accepted": 180000,
+        "duplicate": 0,
+        "held": 0,
+        "received": 180000
+      }
+    }
+  },
+  "dataset_version": "1.0.1",
+  "exercise_version": "1.0.1",
+  "findings": [
+    {
+      "currency": "GBP",
+      "policy": "P1",
+      "premium_minor": 100000,
+      "reason": "Unique transaction",
+      "row": "A",
+      "sources": [
+        "A"
+      ],
+      "status": "accepted",
+      "transaction": "T1"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P2",
+      "premium_minor": 60000,
+      "reason": "Unique transaction",
+      "row": "B",
+      "sources": [
+        "B"
+      ],
+      "status": "accepted",
+      "transaction": "T2"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P3",
+      "premium_minor": 30000,
+      "reason": "Unique transaction",
+      "row": "D",
+      "sources": [
+        "D"
+      ],
+      "status": "accepted",
+      "transaction": "T3"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P1",
+      "premium_minor": -10000,
+      "reason": "Cancellation",
+      "row": "E",
+      "sources": [
+        "E"
+      ],
+      "status": "accepted",
+      "transaction": "T4"
+    }
+  ],
+  "headline": "4 accepted · 0 held · 0 duplicate",
+  "input": [
+    {
+      "currency": "GBP",
+      "policy": "P1",
+      "premium_minor": 100000,
+      "row": "A",
+      "transaction": "T1"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P2",
+      "premium_minor": 60000,
+      "row": "B",
+      "transaction": "T2"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P3",
+      "premium_minor": 30000,
+      "row": "D",
+      "transaction": "T3"
+    },
+    {
+      "currency": "GBP",
+      "policy": "P1",
+      "premium_minor": -10000,
+      "row": "E",
+      "transaction": "T4"
+    }
+  ],
+  "limitations": "This exercise cannot authorise posting or allocation of held amounts.",
+  "preset": "orchard-premium-corrected",
+  "schema_version": "1.0",
+  "source_tables": [
+    {
+      "columns": [
+        "Row",
+        "Transaction",
+        "Policy",
+        "Premium"
+      ],
+      "rows": [
+        [
+          "A",
+          "T1",
+          "P1",
+          "£1,000"
+        ],
+        [
+          "B",
+          "T2",
+          "P2",
+          "£600"
+        ],
+        [
+          "D",
+          "T3",
+          "P3",
+          "£300"
+        ],
+        [
+          "E",
+          "T4",
+          "P1",
+          "−£100"
+        ]
+      ],
+      "title": "Signed statement"
+    }
+  ],
+  "state": "complete",
+  "synthetic": true,
+  "tables": [
+    {
+      "columns": [
+        "Row",
+        "Disposition",
+        "Premium",
+        "Reason",
+        "Sources"
+      ],
+      "rows": [
+        [
+          "A",
+          "Accepted",
+          "£1,000",
+          "Unique transaction",
+          "A"
+        ],
+        [
+          "B",
+          "Accepted",
+          "£600",
+          "Unique transaction",
+          "B"
+        ],
+        [
+          "D",
+          "Accepted",
+          "£300",
+          "Unique transaction",
+          "D"
+        ],
+        [
+          "E",
+          "Accepted",
+          "−£100",
+          "Cancellation",
+          "E"
+        ]
+      ],
+      "title": "Row decisions"
+    },
+    {
+      "columns": [
+        "Currency",
+        "Received",
+        "Accepted",
+        "Held",
+        "Duplicate",
+        "Difference"
+      ],
+      "rows": [
+        [
+          "GBP",
+          "£1,800",
+          "£1,800",
+          "£0",
+          "£0",
+          "£0"
+        ]
+      ],
+      "title": "Balance by currency"
+    }
+  ],
+  "task": "reconcile-premium-bordereau",
+  "variation": "C was removed as a duplicate and D now identifies P3."
+}
