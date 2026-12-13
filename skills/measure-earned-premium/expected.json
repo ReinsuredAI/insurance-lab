@@ -1,0 +1,316 @@
+{
+  "earned-premium": {
+    "assumptions": "Time is earned uniformly over a fixed 365-day term. Do not apply this illustration to seasonal earning patterns.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unexpired_days",
+        "formula": "term_days - earned_days",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 265
+      },
+      {
+        "field": "unearned",
+        "formula": "pro(written, unexpired_days, term_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 2650000
+      }
+    ],
+    "headline": "unearned = £26,500",
+    "input": {
+      "earned_days": 100,
+      "term_days": 365,
+      "written": 3650000
+    },
+    "input_units": {
+      "earned_days": "count",
+      "term_days": "count",
+      "written": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "earned-premium",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "written",
+            "£36,500"
+          ],
+          [
+            "R2",
+            "term days",
+            "365"
+          ],
+          [
+            "R3",
+            "earned days",
+            "100"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unexpired days",
+            "term_days - earned_days",
+            "265",
+            "R2, R3"
+          ],
+          [
+            "unearned",
+            "pro(written, unexpired_days, term_days)",
+            "£26,500",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-earned-premium",
+    "variation": "Original case"
+  },
+  "earned-premium-changed": {
+    "assumptions": "Time is earned uniformly over a fixed 365-day term. Do not apply this illustration to seasonal earning patterns.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unexpired_days",
+        "formula": "term_days - earned_days",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "field": "unearned",
+        "formula": "pro(written, unexpired_days, term_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "unearned = £0",
+    "input": {
+      "earned_days": 365,
+      "term_days": 365,
+      "written": 3650000
+    },
+    "input_units": {
+      "earned_days": "count",
+      "term_days": "count",
+      "written": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "earned-premium-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "written",
+            "£36,500"
+          ],
+          [
+            "R2",
+            "term days",
+            "365"
+          ],
+          [
+            "R3",
+            "earned days",
+            "365"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unexpired days",
+            "term_days - earned_days",
+            "0",
+            "R2, R3"
+          ],
+          [
+            "unearned",
+            "pro(written, unexpired_days, term_days)",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-earned-premium",
+    "variation": "Change earned days only"
+  },
+  "earned-premium-missing": {
+    "assumptions": "Time is earned uniformly over a fixed 365-day term. Do not apply this illustration to seasonal earning patterns.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "earned_days"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unexpired_days",
+        "formula": "term_days - earned_days",
+        "reason": "Confirm earned days in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "unearned",
+        "formula": "pro(written, unexpired_days, term_days)",
+        "reason": "Confirm earned days in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm earned days in R3 before calculating.",
+    "input": {
+      "earned_days": null,
+      "term_days": 365,
+      "written": 3650000
+    },
+    "input_units": {
+      "earned_days": "count",
+      "term_days": "count",
+      "written": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "earned-premium-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "written",
+            "£36,500"
+          ],
+          [
+            "R2",
+            "term days",
+            "365"
+          ],
+          [
+            "R3",
+            "earned days",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unexpired days",
+            "term_days - earned_days",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "unearned",
+            "pro(written, unexpired_days, term_days)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-earned-premium",
+    "variation": "Withhold earned days"
+  }
+}

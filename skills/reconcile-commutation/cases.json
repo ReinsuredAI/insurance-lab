@@ -1,0 +1,62 @@
+{
+  "commutation": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "discount_pct": 1000,
+      "offer": 47500000,
+      "offset": 2500000,
+      "outstanding": 40000000,
+      "paid_due": 12500000
+    },
+    "input_units": {
+      "discount_pct": "basis points",
+      "offer": "GBP minor",
+      "offset": "GBP minor",
+      "outstanding": "GBP minor",
+      "paid_due": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-commutation",
+    "variation": "Original case"
+  },
+  "commutation-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "discount_pct": 1000,
+      "offer": 46000000,
+      "offset": 2500000,
+      "outstanding": 40000000,
+      "paid_due": 12500000
+    },
+    "input_units": {
+      "discount_pct": "basis points",
+      "offer": "GBP minor",
+      "offset": "GBP minor",
+      "outstanding": "GBP minor",
+      "paid_due": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-commutation",
+    "variation": "Change offer only"
+  },
+  "commutation-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "discount_pct": 1000,
+      "offer": null,
+      "offset": 2500000,
+      "outstanding": 40000000,
+      "paid_due": 12500000
+    },
+    "input_units": {
+      "discount_pct": "basis points",
+      "offer": "GBP minor",
+      "offset": "GBP minor",
+      "outstanding": "GBP minor",
+      "paid_due": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-commutation",
+    "variation": "Withhold offer"
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "collateral-gap": {
+    "assumptions": "The specimen haircut applies only to the specified securities. No legal eligibility, regulatory capital or credit opinion is given.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "eligible_securities",
+        "formula": "securities - part(securities, haircut_pct)",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 110000000
+      },
+      {
+        "field": "eligible",
+        "formula": "cash + eligible_securities",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 140000000
+      },
+      {
+        "field": "gap",
+        "formula": "max(0, required - eligible)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 10000000
+      }
+    ],
+    "headline": "gap = £100,000",
+    "input": {
+      "cash": 30000000,
+      "haircut_pct": 1200,
+      "required": 150000000,
+      "securities": 125000000
+    },
+    "input_units": {
+      "cash": "GBP minor",
+      "haircut_pct": "basis points",
+      "required": "GBP minor",
+      "securities": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "collateral-gap",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "required",
+            "£1,500,000"
+          ],
+          [
+            "R2",
+            "cash",
+            "£300,000"
+          ],
+          [
+            "R3",
+            "securities",
+            "£1,250,000"
+          ],
+          [
+            "R4",
+            "haircut pct",
+            "12%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "eligible securities",
+            "securities - part(securities, haircut_pct)",
+            "£1,100,000",
+            "R3, R4"
+          ],
+          [
+            "eligible",
+            "cash + eligible_securities",
+            "£1,400,000",
+            "R2, R3, R4"
+          ],
+          [
+            "gap",
+            "max(0, required - eligible)",
+            "£100,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-collateral-gap",
+    "variation": "Original case"
+  },
+  "collateral-gap-changed": {
+    "assumptions": "The specimen haircut applies only to the specified securities. No legal eligibility, regulatory capital or credit opinion is given.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "eligible_securities",
+        "formula": "securities - part(securities, haircut_pct)",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 120000000
+      },
+      {
+        "field": "eligible",
+        "formula": "cash + eligible_securities",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 150000000
+      },
+      {
+        "field": "gap",
+        "formula": "max(0, required - eligible)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "gap = £0",
+    "input": {
+      "cash": 30000000,
+      "haircut_pct": 400,
+      "required": 150000000,
+      "securities": 125000000
+    },
+    "input_units": {
+      "cash": "GBP minor",
+      "haircut_pct": "basis points",
+      "required": "GBP minor",
+      "securities": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "collateral-gap-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "required",
+            "£1,500,000"
+          ],
+          [
+            "R2",
+            "cash",
+            "£300,000"
+          ],
+          [
+            "R3",
+            "securities",
+            "£1,250,000"
+          ],
+          [
+            "R4",
+            "haircut pct",
+            "4%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "eligible securities",
+            "securities - part(securities, haircut_pct)",
+            "£1,200,000",
+            "R3, R4"
+          ],
+          [
+            "eligible",
+            "cash + eligible_securities",
+            "£1,500,000",
+            "R2, R3, R4"
+          ],
+          [
+            "gap",
+            "max(0, required - eligible)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-collateral-gap",
+    "variation": "Change haircut pct only"
+  },
+  "collateral-gap-missing": {
+    "assumptions": "The specimen haircut applies only to the specified securities. No legal eligibility, regulatory capital or credit opinion is given.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "haircut_pct"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "eligible_securities",
+        "formula": "securities - part(securities, haircut_pct)",
+        "reason": "Confirm haircut pct in R4 before calculating.",
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "eligible",
+        "formula": "cash + eligible_securities",
+        "reason": "Confirm haircut pct in R4 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "gap",
+        "formula": "max(0, required - eligible)",
+        "reason": "Confirm haircut pct in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm haircut pct in R4 before calculating.",
+    "input": {
+      "cash": 30000000,
+      "haircut_pct": null,
+      "required": 150000000,
+      "securities": 125000000
+    },
+    "input_units": {
+      "cash": "GBP minor",
+      "haircut_pct": "basis points",
+      "required": "GBP minor",
+      "securities": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "collateral-gap-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "required",
+            "£1,500,000"
+          ],
+          [
+            "R2",
+            "cash",
+            "£300,000"
+          ],
+          [
+            "R3",
+            "securities",
+            "£1,250,000"
+          ],
+          [
+            "R4",
+            "haircut pct",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "eligible securities",
+            "securities - part(securities, haircut_pct)",
+            "Withheld",
+            "R3, R4"
+          ],
+          [
+            "eligible",
+            "cash + eligible_securities",
+            "Withheld",
+            "R2, R3, R4"
+          ],
+          [
+            "gap",
+            "max(0, required - eligible)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-collateral-gap",
+    "variation": "Withhold haircut pct"
+  }
+}

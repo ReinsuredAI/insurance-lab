@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+measure-hours-window,1.0.1,hours-window,complete,Fictional source records,1,Source,R1
+measure-hours-window,1.0.1,hours-window,complete,Fictional source records,1,Field,first
+measure-hours-window,1.0.1,hours-window,complete,Fictional source records,1,Value,"£400,000"
+measure-hours-window,1.0.1,hours-window,complete,Fictional source records,2,Source,R2
+measure-hours-window,1.0.1,hours-window,complete,Fictional source records,2,Field,middle
+measure-hours-window,1.0.1,hours-window,complete,Fictional source records,2,Value,"£600,000"
+measure-hours-window,1.0.1,hours-window,complete,Fictional source records,3,Source,R3
+measure-hours-window,1.0.1,hours-window,complete,Fictional source records,3,Field,last
+measure-hours-window,1.0.1,hours-window,complete,Fictional source records,3,Value,"£750,000"
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,1,Step,early
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,1,Rule,first + middle
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,1,Result,"£1,000,000"
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,1,Evidence,"R1, R2"
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,2,Step,late
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,2,Rule,middle + last
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,2,Result,"£1,350,000"
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,2,Evidence,"R2, R3"
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,3,Step,largest
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,3,Rule,"max(early, late)"
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,3,Result,"£1,350,000"
+measure-hours-window,1.0.1,hours-window,complete,Calculation trace,3,Evidence,"R1, R2, R3"

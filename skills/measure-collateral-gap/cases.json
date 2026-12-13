@@ -1,0 +1,56 @@
+{
+  "collateral-gap": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cash": 30000000,
+      "haircut_pct": 1200,
+      "required": 150000000,
+      "securities": 125000000
+    },
+    "input_units": {
+      "cash": "GBP minor",
+      "haircut_pct": "basis points",
+      "required": "GBP minor",
+      "securities": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-collateral-gap",
+    "variation": "Original case"
+  },
+  "collateral-gap-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cash": 30000000,
+      "haircut_pct": 400,
+      "required": 150000000,
+      "securities": 125000000
+    },
+    "input_units": {
+      "cash": "GBP minor",
+      "haircut_pct": "basis points",
+      "required": "GBP minor",
+      "securities": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-collateral-gap",
+    "variation": "Change haircut pct only"
+  },
+  "collateral-gap-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cash": 30000000,
+      "haircut_pct": null,
+      "required": 150000000,
+      "securities": 125000000
+    },
+    "input_units": {
+      "cash": "GBP minor",
+      "haircut_pct": "basis points",
+      "required": "GBP minor",
+      "securities": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-collateral-gap",
+    "variation": "Withhold haircut pct"
+  }
+}

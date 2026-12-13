@@ -1,0 +1,391 @@
+{
+  "policy-interval": {
+    "assumptions": "Hours use the same reference epoch and fixed offsets east of UTC. Verify daylight saving and signed times separately.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "expiry_utc",
+        "formula": "expiry_hour - old_offset",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 35
+      },
+      {
+        "field": "start_utc",
+        "formula": "inception_hour - new_offset",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 38
+      },
+      {
+        "field": "gap_hours",
+        "formula": "max(0, start_utc - expiry_utc)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 3
+      }
+    ],
+    "headline": "gap hours = 3",
+    "input": {
+      "expiry_hour": 36,
+      "inception_hour": 40,
+      "new_offset": 2,
+      "old_offset": 1
+    },
+    "input_units": {
+      "expiry_hour": "count",
+      "inception_hour": "count",
+      "new_offset": "count",
+      "old_offset": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "policy-interval",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "expiry hour",
+            "36"
+          ],
+          [
+            "R2",
+            "old offset",
+            "1"
+          ],
+          [
+            "R3",
+            "inception hour",
+            "40"
+          ],
+          [
+            "R4",
+            "new offset",
+            "2"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "expiry utc",
+            "expiry_hour - old_offset",
+            "35",
+            "R1, R2"
+          ],
+          [
+            "start utc",
+            "inception_hour - new_offset",
+            "38",
+            "R3, R4"
+          ],
+          [
+            "gap hours",
+            "max(0, start_utc - expiry_utc)",
+            "3",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-policy-interval",
+    "variation": "Original case"
+  },
+  "policy-interval-changed": {
+    "assumptions": "Hours use the same reference epoch and fixed offsets east of UTC. Verify daylight saving and signed times separately.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "expiry_utc",
+        "formula": "expiry_hour - old_offset",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 35
+      },
+      {
+        "field": "start_utc",
+        "formula": "inception_hour - new_offset",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 35
+      },
+      {
+        "field": "gap_hours",
+        "formula": "max(0, start_utc - expiry_utc)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "gap hours = 0",
+    "input": {
+      "expiry_hour": 36,
+      "inception_hour": 37,
+      "new_offset": 2,
+      "old_offset": 1
+    },
+    "input_units": {
+      "expiry_hour": "count",
+      "inception_hour": "count",
+      "new_offset": "count",
+      "old_offset": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "policy-interval-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "expiry hour",
+            "36"
+          ],
+          [
+            "R2",
+            "old offset",
+            "1"
+          ],
+          [
+            "R3",
+            "inception hour",
+            "37"
+          ],
+          [
+            "R4",
+            "new offset",
+            "2"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "expiry utc",
+            "expiry_hour - old_offset",
+            "35",
+            "R1, R2"
+          ],
+          [
+            "start utc",
+            "inception_hour - new_offset",
+            "35",
+            "R3, R4"
+          ],
+          [
+            "gap hours",
+            "max(0, start_utc - expiry_utc)",
+            "0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-policy-interval",
+    "variation": "Change inception hour only"
+  },
+  "policy-interval-missing": {
+    "assumptions": "Hours use the same reference epoch and fixed offsets east of UTC. Verify daylight saving and signed times separately.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "inception_hour"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "expiry_utc",
+        "formula": "expiry_hour - old_offset",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 35
+      },
+      {
+        "field": "start_utc",
+        "formula": "inception_hour - new_offset",
+        "reason": "Confirm inception hour in R3 before calculating.",
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "gap_hours",
+        "formula": "max(0, start_utc - expiry_utc)",
+        "reason": "Confirm inception hour in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm inception hour in R3 before calculating.",
+    "input": {
+      "expiry_hour": 36,
+      "inception_hour": null,
+      "new_offset": 2,
+      "old_offset": 1
+    },
+    "input_units": {
+      "expiry_hour": "count",
+      "inception_hour": "count",
+      "new_offset": "count",
+      "old_offset": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "policy-interval-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "expiry hour",
+            "36"
+          ],
+          [
+            "R2",
+            "old offset",
+            "1"
+          ],
+          [
+            "R3",
+            "inception hour",
+            "Missing"
+          ],
+          [
+            "R4",
+            "new offset",
+            "2"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "expiry utc",
+            "expiry_hour - old_offset",
+            "35",
+            "R1, R2"
+          ],
+          [
+            "start utc",
+            "inception_hour - new_offset",
+            "Withheld",
+            "R3, R4"
+          ],
+          [
+            "gap hours",
+            "max(0, start_utc - expiry_utc)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-policy-interval",
+    "variation": "Withhold inception hour"
+  }
+}

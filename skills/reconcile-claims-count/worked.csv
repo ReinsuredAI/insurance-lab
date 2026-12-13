@@ -1,0 +1,28 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,1,Source,R1
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,1,Field,opening
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,1,Value,70
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,2,Source,R2
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,2,Field,new
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,2,Value,18
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,3,Source,R3
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,3,Field,reopened
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,3,Value,4
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,4,Source,R4
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,4,Field,closed
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,4,Value,20
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,5,Source,R5
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,5,Field,reported
+reconcile-claims-count,1.0.1,claims-count,complete,Fictional source records,5,Value,75
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,1,Step,active
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,1,Rule,opening + new + reopened
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,1,Result,92
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,1,Evidence,"R1, R2, R3"
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,2,Step,expected
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,2,Rule,active - closed
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,2,Result,72
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,2,Evidence,"R1, R2, R3, R4"
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,3,Step,unexplained
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,3,Rule,reported - expected
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,3,Result,3
+reconcile-claims-count,1.0.1,claims-count,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4, R5"

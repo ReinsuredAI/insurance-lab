@@ -1,30 +1,10 @@
 {
   "dataset_version": "1.0.1",
-  "schema_version": "1.0",
   "runtime": "Python >=3.9, standard library",
+  "schema_version": "1.0",
   "tasks": [
     {
-      "id": "check-submission",
-      "audience": [
-        "Insurer",
-        "Broker"
-      ],
-      "terms": [
-        "Submission intake",
-        "statement of values",
-        "schedule completeness",
-        "turnover conflict"
-      ],
-      "question": "Is the submission complete enough to review?",
       "abstain": "pricing, risk acceptance or binding",
-      "instructions": "skills/check-submission/SKILL.md",
-      "example": "skills/check-submission/orchard-intake.input.json",
-      "expected": "skills/check-submission/orchard-intake.json",
-      "presets": [
-        "orchard-intake",
-        "orchard-intake-corrected",
-        "orchard-intake-missing-only"
-      ],
       "argv": [
         "python3",
         "-I",
@@ -36,33 +16,40 @@
         "orchard-intake",
         "--version",
         "1.0.1"
+      ],
+      "audience": [
+        "Insurer",
+        "Broker"
+      ],
+      "example": "skills/check-submission/orchard-intake.input.json",
+      "expected": "skills/check-submission/orchard-intake.json",
+      "id": "check-submission",
+      "instructions": "skills/check-submission/SKILL.md",
+      "presets": [
+        "orchard-intake",
+        "orchard-intake-corrected",
+        "orchard-intake-missing-only"
+      ],
+      "question": "Is the submission complete enough to review?",
+      "terms": [
+        "Submission intake",
+        "statement of values",
+        "schedule completeness",
+        "turnover conflict",
+        "Orchard Foods submission",
+        "broker pack",
+        "location schedule",
+        "site checklist",
+        "declared locations",
+        "broker correction",
+        "submission checklist",
+        "risk schedule",
+        "location records",
+        "commercial submission"
       ]
     },
     {
-      "id": "compare-renewal-quotes",
-      "audience": [
-        "Broker",
-        "Insurer"
-      ],
-      "terms": [
-        "Renewal comparison",
-        "expiring terms",
-        "BI sublimit",
-        "waiting period"
-      ],
-      "question": "What changed at renewal?",
       "abstain": "purchase advice or unsupported currency conversion",
-      "instructions": "skills/compare-renewal-quotes/SKILL.md",
-      "example": "skills/compare-renewal-quotes/orchard-renewal.input.json",
-      "expected": "skills/compare-renewal-quotes/orchard-renewal.json",
-      "presets": [
-        "orchard-renewal",
-        "orchard-renewal-corrected",
-        "orchard-renewal-zero",
-        "orchard-renewal-equal",
-        "orchard-renewal-currency",
-        "orchard-renewal-period"
-      ],
       "argv": [
         "python3",
         "-I",
@@ -74,35 +61,40 @@
         "orchard-renewal",
         "--version",
         "1.0.1"
+      ],
+      "audience": [
+        "Broker",
+        "Insurer"
+      ],
+      "example": "skills/compare-renewal-quotes/orchard-renewal.input.json",
+      "expected": "skills/compare-renewal-quotes/orchard-renewal.json",
+      "id": "compare-renewal-quotes",
+      "instructions": "skills/compare-renewal-quotes/SKILL.md",
+      "presets": [
+        "orchard-renewal",
+        "orchard-renewal-corrected",
+        "orchard-renewal-zero",
+        "orchard-renewal-equal",
+        "orchard-renewal-currency",
+        "orchard-renewal-period"
+      ],
+      "question": "What changed at renewal?",
+      "terms": [
+        "Renewal comparison",
+        "expiring terms",
+        "BI sublimit",
+        "waiting period",
+        "Orchard Foods quotes",
+        "renewal quote",
+        "expiring quote",
+        "expiring premium",
+        "renewal premium",
+        "annual business interruption",
+        "term comparison"
       ]
     },
     {
-      "id": "reconcile-premium-bordereau",
-      "audience": [
-        "MGA",
-        "Insurer"
-      ],
-      "terms": [
-        "Premium bordereau",
-        "duplicate transaction",
-        "signed cancellation",
-        "delegated reporting",
-        "premium statement",
-        "bordereaux",
-        "premium reconciliation"
-      ],
-      "question": "Why does the premium statement fail to reconcile?",
       "abstain": "claims bordereaux, cash allocation or posting",
-      "instructions": "skills/reconcile-premium-bordereau/SKILL.md",
-      "example": "skills/reconcile-premium-bordereau/orchard-premium.input.json",
-      "expected": "skills/reconcile-premium-bordereau/orchard-premium.json",
-      "presets": [
-        "orchard-premium",
-        "orchard-premium-corrected",
-        "orchard-premium-reordered",
-        "orchard-premium-conflict",
-        "orchard-premium-currencies"
-      ],
       "argv": [
         "python3",
         "-I",
@@ -114,31 +106,42 @@
         "orchard-premium",
         "--version",
         "1.0.1"
+      ],
+      "audience": [
+        "MGA",
+        "Insurer"
+      ],
+      "example": "skills/reconcile-premium-bordereau/orchard-premium.input.json",
+      "expected": "skills/reconcile-premium-bordereau/orchard-premium.json",
+      "id": "reconcile-premium-bordereau",
+      "instructions": "skills/reconcile-premium-bordereau/SKILL.md",
+      "presets": [
+        "orchard-premium",
+        "orchard-premium-corrected",
+        "orchard-premium-reordered",
+        "orchard-premium-conflict",
+        "orchard-premium-currencies"
+      ],
+      "question": "Why does the premium statement fail to reconcile?",
+      "terms": [
+        "Premium bordereau",
+        "duplicate transaction",
+        "signed cancellation",
+        "delegated reporting",
+        "premium statement",
+        "bordereaux",
+        "premium reconciliation",
+        "MGA premium bordereau",
+        "bordereau rows",
+        "duplicate row",
+        "received premium",
+        "premium statement",
+        "signed premium",
+        "transaction reference"
       ]
     },
     {
-      "id": "compare-occurrence-xol",
-      "audience": [
-        "Reinsurer",
-        "Insurer"
-      ],
-      "terms": [
-        "Occurrence XoL",
-        "per-event excess",
-        "retention",
-        "attachment",
-        "event grouping"
-      ],
-      "question": "When does a lower attachment change retained losses?",
       "abstain": "quota share, annual aggregates or common cause determination",
-      "instructions": "skills/compare-occurrence-xol/SKILL.md",
-      "example": "skills/compare-occurrence-xol/twelve-losses.input.json",
-      "expected": "skills/compare-occurrence-xol/twelve-losses.json",
-      "presets": [
-        "twelve-losses",
-        "twelve-losses-faulty",
-        "twelve-losses-corrected"
-      ],
       "argv": [
         "python3",
         "-I",
@@ -150,6 +153,3800 @@
         "twelve-losses",
         "--version",
         "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer",
+        "Insurer"
+      ],
+      "example": "skills/compare-occurrence-xol/twelve-losses.input.json",
+      "expected": "skills/compare-occurrence-xol/twelve-losses.json",
+      "id": "compare-occurrence-xol",
+      "instructions": "skills/compare-occurrence-xol/SKILL.md",
+      "presets": [
+        "twelve-losses",
+        "twelve-losses-faulty",
+        "twelve-losses-corrected"
+      ],
+      "question": "When does a lower attachment change retained losses?",
+      "terms": [
+        "Occurrence XoL",
+        "per-event excess",
+        "retention",
+        "attachment",
+        "event grouping",
+        "twelve independent losses",
+        "single occurrence",
+        "two equal events",
+        "twelve cyber losses",
+        "event membership"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-loss-run",
+        "--preset",
+        "loss-run",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/check-loss-run/cases.json",
+      "expected": "skills/check-loss-run/expected.json",
+      "id": "check-loss-run",
+      "instructions": "skills/check-loss-run/SKILL.md",
+      "presets": [
+        "loss-run",
+        "loss-run-changed",
+        "loss-run-missing"
+      ],
+      "question": "Do paid claims plus outstanding reserves agree with the incurred loss total?",
+      "terms": [
+        "Loss run incurred bridge",
+        "check loss run",
+        "Do paid claims plus outstanding reserves agree with the incurred loss total?",
+        "claim listing",
+        "paid plus outstanding",
+        "case reserves",
+        "paid a",
+        "reserve a",
+        "paid b",
+        "reserve b",
+        "reported"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "audit-property-values",
+        "--preset",
+        "property-values",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/audit-property-values/cases.json",
+      "expected": "skills/audit-property-values/expected.json",
+      "id": "audit-property-values",
+      "instructions": "skills/audit-property-values/SKILL.md",
+      "presets": [
+        "property-values",
+        "property-values-changed",
+        "property-values-missing"
+      ],
+      "question": "How far does the declared total fall short of the statement of values?",
+      "terms": [
+        "Property schedule totals",
+        "audit property values",
+        "How far does the declared total fall short of the statement of values?",
+        "SOV reconciliation",
+        "TIV roll-up",
+        "asset register",
+        "buildings",
+        "stock",
+        "equipment",
+        "declared"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-coinsurance-penalty",
+        "--preset",
+        "coinsurance-penalty",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/measure-coinsurance-penalty/cases.json",
+      "expected": "skills/measure-coinsurance-penalty/expected.json",
+      "id": "measure-coinsurance-penalty",
+      "instructions": "skills/measure-coinsurance-penalty/SKILL.md",
+      "presets": [
+        "coinsurance-penalty",
+        "coinsurance-penalty-changed",
+        "coinsurance-penalty-missing"
+      ],
+      "question": "How much of a partial loss is removed by the example coinsurance condition?",
+      "terms": [
+        "Underinsurance penalty",
+        "measure coinsurance penalty",
+        "How much of a partial loss is removed by the example coinsurance condition?",
+        "average clause",
+        "insurance to value",
+        "required insurance",
+        "replacement",
+        "required share",
+        "insured",
+        "loss"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-bi-indemnity",
+        "--preset",
+        "bi-indemnity",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/calculate-bi-indemnity/cases.json",
+      "expected": "skills/calculate-bi-indemnity/expected.json",
+      "id": "calculate-bi-indemnity",
+      "instructions": "skills/calculate-bi-indemnity/SKILL.md",
+      "presets": [
+        "bi-indemnity",
+        "bi-indemnity-changed",
+        "bi-indemnity-missing"
+      ],
+      "question": "What gross profit loss remains after saved costs and extra expense?",
+      "terms": [
+        "Business interruption shortfall",
+        "calculate bi indemnity",
+        "What gross profit loss remains after saved costs and extra expense?",
+        "BI margin",
+        "saved expenses",
+        "trading interruption",
+        "standard sales",
+        "actual sales",
+        "margin",
+        "savings",
+        "expense"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "review-waiting-period",
+        "--preset",
+        "waiting-period",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/review-waiting-period/cases.json",
+      "expected": "skills/review-waiting-period/expected.json",
+      "id": "review-waiting-period",
+      "instructions": "skills/review-waiting-period/SKILL.md",
+      "presets": [
+        "waiting-period",
+        "waiting-period-changed",
+        "waiting-period-missing"
+      ],
+      "question": "How much daily interruption loss falls after the time deductible?",
+      "terms": [
+        "Waiting period erosion",
+        "review waiting period",
+        "How much daily interruption loss falls after the time deductible?",
+        "time excess",
+        "downtime days",
+        "interruption delay",
+        "outage days",
+        "waiting days",
+        "daily loss"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "apply-franchise-threshold",
+        "--preset",
+        "franchise-threshold",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/apply-franchise-threshold/cases.json",
+      "expected": "skills/apply-franchise-threshold/expected.json",
+      "id": "apply-franchise-threshold",
+      "instructions": "skills/apply-franchise-threshold/SKILL.md",
+      "presets": [
+        "franchise-threshold",
+        "franchise-threshold-changed",
+        "franchise-threshold-missing"
+      ],
+      "question": "Does a franchise pay the full illustrative loss or nothing at the boundary?",
+      "terms": [
+        "Franchise deductible",
+        "apply franchise threshold",
+        "Does a franchise pay the full illustrative loss or nothing at the boundary?",
+        "tipping deductible",
+        "full loss trigger",
+        "loss",
+        "franchise"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-deductible-corridor",
+        "--preset",
+        "deductible-corridor",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/check-deductible-corridor/cases.json",
+      "expected": "skills/check-deductible-corridor/expected.json",
+      "id": "check-deductible-corridor",
+      "instructions": "skills/check-deductible-corridor/SKILL.md",
+      "presets": [
+        "deductible-corridor",
+        "deductible-corridor-changed",
+        "deductible-corridor-missing"
+      ],
+      "question": "What deductible applies when the percentage has a floor and ceiling?",
+      "terms": [
+        "Percentage deductible corridor",
+        "check deductible corridor",
+        "What deductible applies when the percentage has a floor and ceiling?",
+        "minimum and maximum excess",
+        "variable deductible",
+        "insured value",
+        "rate pct",
+        "minimum",
+        "maximum"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-flood-sublimit",
+        "--preset",
+        "flood-sublimit",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/check-flood-sublimit/cases.json",
+      "expected": "skills/check-flood-sublimit/expected.json",
+      "id": "check-flood-sublimit",
+      "instructions": "skills/check-flood-sublimit/SKILL.md",
+      "presets": [
+        "flood-sublimit",
+        "flood-sublimit-changed",
+        "flood-sublimit-missing"
+      ],
+      "question": "What part of the new flood loss fits inside the unused annual sublimit?",
+      "terms": [
+        "Flood sublimit erosion",
+        "check flood sublimit",
+        "What part of the new flood loss fits inside the unused annual sublimit?",
+        "depleted peril limit",
+        "flood aggregate",
+        "prior flood claims",
+        "annual cap",
+        "prior flood",
+        "new loss",
+        "event excess"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-site-accumulation",
+        "--preset",
+        "site-accumulation",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/measure-site-accumulation/cases.json",
+      "expected": "skills/measure-site-accumulation/expected.json",
+      "id": "measure-site-accumulation",
+      "instructions": "skills/measure-site-accumulation/SKILL.md",
+      "presets": [
+        "site-accumulation",
+        "site-accumulation-changed",
+        "site-accumulation-missing"
+      ],
+      "question": "How far above the warehouse zone cap would the new risk take the portfolio?",
+      "terms": [
+        "Location accumulation",
+        "measure site accumulation",
+        "How far above the warehouse zone cap would the new risk take the portfolio?",
+        "zone concentration",
+        "warehouse replacement",
+        "current zone",
+        "expiring site",
+        "replacement site",
+        "zone cap"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-risk-authority",
+        "--preset",
+        "risk-authority",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/check-risk-authority/cases.json",
+      "expected": "skills/check-risk-authority/expected.json",
+      "id": "check-risk-authority",
+      "instructions": "skills/check-risk-authority/SKILL.md",
+      "presets": [
+        "risk-authority",
+        "risk-authority-changed",
+        "risk-authority-missing"
+      ],
+      "question": "How much of the proposed line exceeds the underwriter's net authority?",
+      "terms": [
+        "Underwriter referral threshold",
+        "check risk authority",
+        "How much of the proposed line exceeds the underwriter's net authority?",
+        "net underwriting line",
+        "facultative credit",
+        "gross limit",
+        "line pct",
+        "facultative credit",
+        "authority"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-premium-audit",
+        "--preset",
+        "premium-audit",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/reconcile-premium-audit/cases.json",
+      "expected": "skills/reconcile-premium-audit/expected.json",
+      "id": "reconcile-premium-audit",
+      "instructions": "skills/reconcile-premium-audit/SKILL.md",
+      "presets": [
+        "premium-audit",
+        "premium-audit-changed",
+        "premium-audit-missing"
+      ],
+      "question": "Does audited payroll trigger additional premium after the minimum premium floor?",
+      "terms": [
+        "Audited payroll premium",
+        "reconcile premium audit",
+        "Does audited payroll trigger additional premium after the minimum premium floor?",
+        "wage declaration",
+        "premium true-up",
+        "payroll",
+        "per mille",
+        "minimum",
+        "deposit"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "derive-exposure-rate",
+        "--preset",
+        "exposure-rate",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/derive-exposure-rate/cases.json",
+      "expected": "skills/derive-exposure-rate/expected.json",
+      "id": "derive-exposure-rate",
+      "instructions": "skills/derive-exposure-rate/SKILL.md",
+      "presets": [
+        "exposure-rate",
+        "exposure-rate-changed",
+        "exposure-rate-missing"
+      ],
+      "question": "What is the net rate per thousand of insured value after removing the policy fee?",
+      "terms": [
+        "Exposure rate per thousand",
+        "derive exposure rate",
+        "What is the net rate per thousand of insured value after removing the policy fee?",
+        "exposure pricing",
+        "risk premium",
+        "insurance rate",
+        "invoice",
+        "fee",
+        "declared"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-earned-premium",
+        "--preset",
+        "earned-premium",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/measure-earned-premium/cases.json",
+      "expected": "skills/measure-earned-premium/expected.json",
+      "id": "measure-earned-premium",
+      "instructions": "skills/measure-earned-premium/SKILL.md",
+      "presets": [
+        "earned-premium",
+        "earned-premium-changed",
+        "earned-premium-missing"
+      ],
+      "question": "What portion of the written premium remains unearned at the valuation date?",
+      "terms": [
+        "Unearned premium reserve",
+        "measure earned premium",
+        "What portion of the written premium remains unearned at the valuation date?",
+        "unexpired policy premium",
+        "UPR",
+        "unearned portion",
+        "unexpired part",
+        "premium reserve",
+        "written",
+        "term days",
+        "earned days"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-short-rate-return",
+        "--preset",
+        "short-rate-return",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/calculate-short-rate-return/cases.json",
+      "expected": "skills/calculate-short-rate-return/expected.json",
+      "id": "calculate-short-rate-return",
+      "instructions": "skills/calculate-short-rate-return/SKILL.md",
+      "presets": [
+        "short-rate-return",
+        "short-rate-return-changed",
+        "short-rate-return-missing"
+      ],
+      "question": "What return premium remains after a short-rate deduction on unearned premium?",
+      "terms": [
+        "Short-rate cancellation",
+        "calculate short rate return",
+        "What return premium remains after a short-rate deduction on unearned premium?",
+        "short-period return",
+        "retained cancellation charge",
+        "short rate charge",
+        "retained premium",
+        "written",
+        "months left",
+        "term months",
+        "charge pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "bridge-case-reserve",
+        "--preset",
+        "case-reserve",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/bridge-case-reserve/cases.json",
+      "expected": "skills/bridge-case-reserve/expected.json",
+      "id": "bridge-case-reserve",
+      "instructions": "skills/bridge-case-reserve/SKILL.md",
+      "presets": [
+        "case-reserve",
+        "case-reserve-changed",
+        "case-reserve-missing"
+      ],
+      "question": "How much did the outstanding reserve change after payments and a revised ultimate estimate?",
+      "terms": [
+        "Case reserve movement",
+        "bridge case reserve",
+        "How much did the outstanding reserve change after payments and a revised ultimate estimate?",
+        "reserve release",
+        "revised ultimate",
+        "opening outstanding",
+        "paid to date",
+        "revised ultimate"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-salvage",
+        "--preset",
+        "salvage",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/reconcile-salvage/cases.json",
+      "expected": "skills/reconcile-salvage/expected.json",
+      "id": "reconcile-salvage",
+      "instructions": "skills/reconcile-salvage/SKILL.md",
+      "presets": [
+        "salvage",
+        "salvage-changed",
+        "salvage-missing"
+      ],
+      "question": "How much gross claim cost remains after net salvage and subrogation receipts?",
+      "terms": [
+        "Salvage recovery waterfall",
+        "reconcile salvage",
+        "How much gross claim cost remains after net salvage and subrogation receipts?",
+        "net disposal proceeds",
+        "subrogation recoveries",
+        "claim paid",
+        "salvage sale",
+        "disposal cost",
+        "subrogation"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "audit-claim-expenses",
+        "--preset",
+        "claim-expenses",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/audit-claim-expenses/cases.json",
+      "expected": "skills/audit-claim-expenses/expected.json",
+      "id": "audit-claim-expenses",
+      "instructions": "skills/audit-claim-expenses/SKILL.md",
+      "presets": [
+        "claim-expenses",
+        "claim-expenses-changed",
+        "claim-expenses-missing"
+      ],
+      "question": "What indemnity capacity remains if defence expenses erode the claim limit?",
+      "terms": [
+        "Defence costs inside limits",
+        "audit claim expenses",
+        "What indemnity capacity remains if defence expenses erode the claim limit?",
+        "costs inclusive",
+        "indemnity erosion",
+        "limit",
+        "defence",
+        "prior indemnity",
+        "liability"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-reporting-delay",
+        "--preset",
+        "reporting-delay",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/measure-reporting-delay/cases.json",
+      "expected": "skills/measure-reporting-delay/expected.json",
+      "id": "measure-reporting-delay",
+      "instructions": "skills/measure-reporting-delay/SKILL.md",
+      "presets": [
+        "reporting-delay",
+        "reporting-delay-changed",
+        "reporting-delay-missing"
+      ],
+      "question": "By how many days does first notification exceed the internal reporting target?",
+      "terms": [
+        "Claim notification lag",
+        "measure reporting delay",
+        "By how many days does first notification exceed the internal reporting target?",
+        "notification target",
+        "reporting latency",
+        "loss day",
+        "received day",
+        "target days"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-frequency-severity",
+        "--preset",
+        "frequency-severity",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/calculate-frequency-severity/cases.json",
+      "expected": "skills/calculate-frequency-severity/expected.json",
+      "id": "calculate-frequency-severity",
+      "instructions": "skills/calculate-frequency-severity/SKILL.md",
+      "presets": [
+        "frequency-severity",
+        "frequency-severity-changed",
+        "frequency-severity-missing"
+      ],
+      "question": "What is the observed claim cost per insured year for this exposure cohort?",
+      "terms": [
+        "Claim frequency and severity",
+        "calculate frequency severity",
+        "What is the observed claim cost per insured year for this exposure cohort?",
+        "average claim size",
+        "loss cost per exposure",
+        "insured years",
+        "claim count",
+        "incurred"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-combined-ratio",
+        "--preset",
+        "combined-ratio",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/measure-combined-ratio/cases.json",
+      "expected": "skills/measure-combined-ratio/expected.json",
+      "id": "measure-combined-ratio",
+      "instructions": "skills/measure-combined-ratio/SKILL.md",
+      "presets": [
+        "combined-ratio",
+        "combined-ratio-changed",
+        "combined-ratio-missing"
+      ],
+      "question": "What combined ratio results from losses and separately measured acquisition and operating costs?",
+      "terms": [
+        "Combined ratio bridge",
+        "measure combined ratio",
+        "What combined ratio results from losses and separately measured acquisition and operating costs?",
+        "loss and expense ratios",
+        "underwriting margin",
+        "earned",
+        "incurred",
+        "expenses",
+        "acquisition"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "audit-premium-installments",
+        "--preset",
+        "premium-installments",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/audit-premium-installments/cases.json",
+      "expected": "skills/audit-premium-installments/expected.json",
+      "id": "audit-premium-installments",
+      "instructions": "skills/audit-premium-installments/SKILL.md",
+      "presets": [
+        "premium-installments",
+        "premium-installments-changed",
+        "premium-installments-missing"
+      ],
+      "question": "How much invoiced premium is past due after credits and unapplied future instalments?",
+      "terms": [
+        "Instalment arrears",
+        "audit premium installments",
+        "How much invoiced premium is past due after credits and unapplied future instalments?",
+        "premiums overdue",
+        "overdue invoices",
+        "invoiced",
+        "not due",
+        "receipts",
+        "credit"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-property-indexation",
+        "--preset",
+        "property-indexation",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/check-property-indexation/cases.json",
+      "expected": "skills/check-property-indexation/expected.json",
+      "id": "check-property-indexation",
+      "instructions": "skills/check-property-indexation/SKILL.md",
+      "presets": [
+        "property-indexation",
+        "property-indexation-changed",
+        "property-indexation-missing"
+      ],
+      "question": "How much does the building limit move between the base and current index?",
+      "terms": [
+        "Index-linked reinstatement value",
+        "check property indexation",
+        "How much does the building limit move between the base and current index?",
+        "building cost index",
+        "uplift factor",
+        "original limit",
+        "start index",
+        "end index"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-claims-development",
+        "--preset",
+        "claims-development",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/measure-claims-development/cases.json",
+      "expected": "skills/measure-claims-development/expected.json",
+      "id": "measure-claims-development",
+      "instructions": "skills/measure-claims-development/SKILL.md",
+      "presets": [
+        "claims-development",
+        "claims-development-changed",
+        "claims-development-missing"
+      ],
+      "question": "What increase over the current loss is implied by the selected age-to-age factor?",
+      "terms": [
+        "Loss development factor",
+        "measure claims development",
+        "What increase over the current loss is implied by the selected age-to-age factor?",
+        "age to age",
+        "LDF",
+        "loss projection",
+        "prior early",
+        "prior late",
+        "current early"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-claims-count",
+        "--preset",
+        "claims-count",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Insurer"
+      ],
+      "example": "skills/reconcile-claims-count/cases.json",
+      "expected": "skills/reconcile-claims-count/expected.json",
+      "id": "reconcile-claims-count",
+      "instructions": "skills/reconcile-claims-count/SKILL.md",
+      "presets": [
+        "claims-count",
+        "claims-count-changed",
+        "claims-count-missing"
+      ],
+      "question": "How many claim files are unexplained by new notices, closures and reopenings?",
+      "terms": [
+        "Open claim inventory",
+        "reconcile claims count",
+        "How many claim files are unexplained by new notices, closures and reopenings?",
+        "closure counts",
+        "reopened file bridge",
+        "opening",
+        "new",
+        "reopened",
+        "closed",
+        "reported"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-signed-lines",
+        "--preset",
+        "signed-lines",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/reconcile-signed-lines/cases.json",
+      "expected": "skills/reconcile-signed-lines/expected.json",
+      "id": "reconcile-signed-lines",
+      "instructions": "skills/reconcile-signed-lines/SKILL.md",
+      "presets": [
+        "signed-lines",
+        "signed-lines-changed",
+        "signed-lines-missing"
+      ],
+      "question": "How much of the order remains unplaced after final signed lines?",
+      "terms": [
+        "Signed placement share",
+        "reconcile signed lines",
+        "How much of the order remains unplaced after final signed lines?",
+        "signed order",
+        "line shortfall",
+        "order",
+        "lead",
+        "follow a",
+        "follow b"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "scale-written-lines",
+        "--preset",
+        "written-lines",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/scale-written-lines/cases.json",
+      "expected": "skills/scale-written-lines/expected.json",
+      "id": "scale-written-lines",
+      "instructions": "skills/scale-written-lines/SKILL.md",
+      "presets": [
+        "written-lines",
+        "written-lines-changed",
+        "written-lines-missing"
+      ],
+      "question": "What share does follower A retain after protecting the lead and signing down the written lines?",
+      "terms": [
+        "Oversubscription signing down",
+        "scale written lines",
+        "What share does follower A retain after protecting the lead and signing down the written lines?",
+        "protected lead",
+        "follower reduction",
+        "oversubscribed order",
+        "protected",
+        "follow a",
+        "follow b"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-blended-premium",
+        "--preset",
+        "blended-premium",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/calculate-blended-premium/cases.json",
+      "expected": "skills/calculate-blended-premium/expected.json",
+      "id": "calculate-blended-premium",
+      "instructions": "skills/calculate-blended-premium/SKILL.md",
+      "presets": [
+        "blended-premium",
+        "blended-premium-changed",
+        "blended-premium-missing"
+      ],
+      "question": "What premium follows from different full-layer quotes at the signed participation of each market?",
+      "terms": [
+        "Layer blended premium",
+        "calculate blended premium",
+        "What premium follows from different full-layer quotes at the signed participation of each market?",
+        "weighted market price",
+        "composite quotation",
+        "quote a",
+        "share a",
+        "quote b",
+        "share b"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "find-layer-gap",
+        "--preset",
+        "layer-gap",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/find-layer-gap/cases.json",
+      "expected": "skills/find-layer-gap/expected.json",
+      "id": "find-layer-gap",
+      "instructions": "skills/find-layer-gap/SKILL.md",
+      "presets": [
+        "layer-gap",
+        "layer-gap-changed",
+        "layer-gap-missing"
+      ],
+      "question": "How much uninsured vertical space lies between two adjacent layers?",
+      "terms": [
+        "Tower continuity",
+        "find layer gap",
+        "How much uninsured vertical space lies between two adjacent layers?",
+        "vertical hole",
+        "layer discontinuity",
+        "uninsured band",
+        "lower attach",
+        "lower limit",
+        "upper attach"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-tower-overlap",
+        "--preset",
+        "tower-overlap",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/measure-tower-overlap/cases.json",
+      "expected": "skills/measure-tower-overlap/expected.json",
+      "id": "measure-tower-overlap",
+      "instructions": "skills/measure-tower-overlap/SKILL.md",
+      "presets": [
+        "tower-overlap",
+        "tower-overlap-changed",
+        "tower-overlap-missing"
+      ],
+      "question": "How much vertical capacity has been counted twice between two quoted layers?",
+      "terms": [
+        "Overlapping layer limits",
+        "measure tower overlap",
+        "How much vertical capacity has been counted twice between two quoted layers?",
+        "double counting",
+        "shared vertical capacity",
+        "tower intersection",
+        "overlapping layers",
+        "two layers",
+        "layer duplication",
+        "a attach",
+        "a limit",
+        "b attach",
+        "b limit"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "audit-quote-validity",
+        "--preset",
+        "quote-validity",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/audit-quote-validity/cases.json",
+      "expected": "skills/audit-quote-validity/expected.json",
+      "id": "audit-quote-validity",
+      "instructions": "skills/audit-quote-validity/SKILL.md",
+      "presets": [
+        "quote-validity",
+        "quote-validity-changed",
+        "quote-validity-missing"
+      ],
+      "question": "How many days does the requested binding date exceed the shorter of the quote and capacity hold?",
+      "terms": [
+        "Quote validity window",
+        "audit quote validity",
+        "How many days does the requested binding date exceed the shorter of the quote and capacity hold?",
+        "market quote expiry",
+        "bind date",
+        "extension request",
+        "quoted day",
+        "validity days",
+        "hold through",
+        "bind day"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "track-subjectivities",
+        "--preset",
+        "subjectivities",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/track-subjectivities/cases.json",
+      "expected": "skills/track-subjectivities/expected.json",
+      "id": "track-subjectivities",
+      "instructions": "skills/track-subjectivities/SKILL.md",
+      "presets": [
+        "subjectivities",
+        "subjectivities-changed",
+        "subjectivities-missing"
+      ],
+      "question": "How many mandatory items still need clearance after overlapping approvals and waivers?",
+      "terms": [
+        "Pre-bind subjectivities",
+        "track subjectivities",
+        "How many mandatory items still need clearance after overlapping approvals and waivers?",
+        "outstanding conditions",
+        "formal waiver",
+        "mandatory",
+        "accepted",
+        "waivers",
+        "both"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-retroactive-date",
+        "--preset",
+        "retroactive-date",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/check-retroactive-date/cases.json",
+      "expected": "skills/check-retroactive-date/expected.json",
+      "id": "check-retroactive-date",
+      "instructions": "skills/check-retroactive-date/SKILL.md",
+      "presets": [
+        "retroactive-date",
+        "retroactive-date-changed",
+        "retroactive-date-missing"
+      ],
+      "question": "How many previously included historical days fall outside the revised retroactive period?",
+      "terms": [
+        "Retroactive date gap",
+        "check retroactive date",
+        "How many previously included historical days fall outside the revised retroactive period?",
+        "prior acts",
+        "retrospective continuity",
+        "old retro day",
+        "new retro day",
+        "inception day"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "compare-deductible-options",
+        "--preset",
+        "deductible-options",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/compare-deductible-options/cases.json",
+      "expected": "skills/compare-deductible-options/expected.json",
+      "id": "compare-deductible-options",
+      "instructions": "skills/compare-deductible-options/SKILL.md",
+      "presets": [
+        "deductible-options",
+        "deductible-options-changed",
+        "deductible-options-missing"
+      ],
+      "question": "How many identical losses exhaust the annual premium saving from a higher deductible?",
+      "terms": [
+        "Deductible break-even",
+        "compare deductible options",
+        "How many identical losses exhaust the annual premium saving from a higher deductible?",
+        "retention trade-off",
+        "premium savings",
+        "old premium",
+        "new premium",
+        "old deductible",
+        "new deductible"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "normalise-rating-base",
+        "--preset",
+        "rating-base",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/normalise-rating-base/cases.json",
+      "expected": "skills/normalise-rating-base/expected.json",
+      "id": "normalise-rating-base",
+      "instructions": "skills/normalise-rating-base/SKILL.md",
+      "presets": [
+        "rating-base",
+        "rating-base-changed",
+        "rating-base-missing"
+      ],
+      "question": "How far above or below the expiring price is the new quote at constant turnover?",
+      "terms": [
+        "Quote exposure normalisation",
+        "normalise rating base",
+        "How far above or below the expiring price is the new quote at constant turnover?",
+        "constant turnover",
+        "turnover constant",
+        "like for like renewal",
+        "exposure adjusted price",
+        "quote",
+        "expiring turnover",
+        "renewal turnover",
+        "expiring cost"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "compare-brokerage-bases",
+        "--preset",
+        "brokerage-bases",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/compare-brokerage-bases/cases.json",
+      "expected": "skills/compare-brokerage-bases/expected.json",
+      "id": "compare-brokerage-bases",
+      "instructions": "skills/compare-brokerage-bases/SKILL.md",
+      "presets": [
+        "brokerage-bases",
+        "brokerage-bases-changed",
+        "brokerage-bases-missing"
+      ],
+      "question": "How much does the illustrative fee arrangement change the total client outlay?",
+      "terms": [
+        "Fee versus brokerage",
+        "compare brokerage bases",
+        "How much does the illustrative fee arrangement change the total client outlay?",
+        "cash fee",
+        "embedded commission",
+        "gross",
+        "embedded pct",
+        "fee"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "gross-up-net-quote",
+        "--preset",
+        "up-net-quote",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/gross-up-net-quote/cases.json",
+      "expected": "skills/gross-up-net-quote/expected.json",
+      "id": "gross-up-net-quote",
+      "instructions": "skills/gross-up-net-quote/SKILL.md",
+      "presets": [
+        "up-net-quote",
+        "up-net-quote-changed",
+        "up-net-quote-missing"
+      ],
+      "question": "What gross premium leaves the specified market net after brokerage?",
+      "terms": [
+        "Net-to-gross quote conversion",
+        "gross up net quote",
+        "What gross premium leaves the specified market net after brokerage?",
+        "market net",
+        "gross equivalent",
+        "market net",
+        "brokerage pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-certificate-limit",
+        "--preset",
+        "certificate-limit",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/check-certificate-limit/cases.json",
+      "expected": "skills/check-certificate-limit/expected.json",
+      "id": "check-certificate-limit",
+      "instructions": "skills/check-certificate-limit/SKILL.md",
+      "presets": [
+        "certificate-limit",
+        "certificate-limit-changed",
+        "certificate-limit-missing"
+      ],
+      "question": "By how much does the certificate request exceed evidenced policy capacity?",
+      "terms": [
+        "Certificate limit discrepancy",
+        "check certificate limit",
+        "By how much does the certificate request exceed evidenced policy capacity?",
+        "evidence of insurance",
+        "endorsed cap",
+        "requested",
+        "policy limit",
+        "endorsement cap"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-policy-interval",
+        "--preset",
+        "policy-interval",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/check-policy-interval/cases.json",
+      "expected": "skills/check-policy-interval/expected.json",
+      "id": "check-policy-interval",
+      "instructions": "skills/check-policy-interval/SKILL.md",
+      "presets": [
+        "policy-interval",
+        "policy-interval-changed",
+        "policy-interval-missing"
+      ],
+      "question": "How many hours separate expiry from inception after applying the stated time offsets?",
+      "terms": [
+        "Inception continuity",
+        "check policy interval",
+        "How many hours separate expiry from inception after applying the stated time offsets?",
+        "time zone gap",
+        "start and end times",
+        "expiry hour",
+        "old offset",
+        "inception hour",
+        "new offset"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "audit-endorsement-price",
+        "--preset",
+        "endorsement-price",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/audit-endorsement-price/cases.json",
+      "expected": "skills/audit-endorsement-price/expected.json",
+      "id": "audit-endorsement-price",
+      "instructions": "skills/audit-endorsement-price/SKILL.md",
+      "presets": [
+        "endorsement-price",
+        "endorsement-price-changed",
+        "endorsement-price-missing"
+      ],
+      "question": "What additional premium follows a midyear increase in the insured limit?",
+      "terms": [
+        "Midterm endorsement premium",
+        "audit endorsement price",
+        "What additional premium follows a midyear increase in the insured limit?",
+        "additional premium",
+        "midterm limit increase",
+        "pro rata adjustment",
+        "extra premium",
+        "limit increase",
+        "old limit",
+        "new limit",
+        "annual per mille",
+        "remaining days",
+        "period days"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-market-concentration",
+        "--preset",
+        "market-concentration",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/check-market-concentration/cases.json",
+      "expected": "skills/check-market-concentration/expected.json",
+      "id": "check-market-concentration",
+      "instructions": "skills/check-market-concentration/SKILL.md",
+      "presets": [
+        "market-concentration",
+        "market-concentration-changed",
+        "market-concentration-missing"
+      ],
+      "question": "What share of the placement sits with two markets in one parent group?",
+      "terms": [
+        "Market group concentration",
+        "check market concentration",
+        "What share of the placement sits with two markets in one parent group?",
+        "related carriers",
+        "common parent",
+        "market security mix",
+        "affiliate a",
+        "affiliate b",
+        "other capacity"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "bridge-foreign-quote",
+        "--preset",
+        "foreign-quote",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/bridge-foreign-quote/cases.json",
+      "expected": "skills/bridge-foreign-quote/expected.json",
+      "id": "bridge-foreign-quote",
+      "instructions": "skills/bridge-foreign-quote/SKILL.md",
+      "presets": [
+        "foreign-quote",
+        "foreign-quote-changed",
+        "foreign-quote-missing"
+      ],
+      "question": "What part of the converted quote movement comes from the exchange rate alone?",
+      "terms": [
+        "Agreed exchange rate bridge",
+        "bridge foreign quote",
+        "What part of the converted quote movement comes from the exchange rate alone?",
+        "currency conversion",
+        "FX impact",
+        "foreign units",
+        "old pence",
+        "new pence"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "compare-aggregate-headroom",
+        "--preset",
+        "aggregate-headroom",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/compare-aggregate-headroom/cases.json",
+      "expected": "skills/compare-aggregate-headroom/expected.json",
+      "id": "compare-aggregate-headroom",
+      "instructions": "skills/compare-aggregate-headroom/SKILL.md",
+      "presets": [
+        "aggregate-headroom",
+        "aggregate-headroom-changed",
+        "aggregate-headroom-missing"
+      ],
+      "question": "How much of the requested project allocation exceeds unused shared capacity?",
+      "terms": [
+        "Shared aggregate headroom",
+        "compare aggregate headroom",
+        "How much of the requested project allocation exceeds unused shared capacity?",
+        "allocated projects",
+        "blanket commitments",
+        "aggregate",
+        "committed a",
+        "committed b",
+        "requested"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-premium-finance",
+        "--preset",
+        "premium-finance",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/reconcile-premium-finance/cases.json",
+      "expected": "skills/reconcile-premium-finance/expected.json",
+      "id": "reconcile-premium-finance",
+      "instructions": "skills/reconcile-premium-finance/SKILL.md",
+      "presets": [
+        "premium-finance",
+        "premium-finance-changed",
+        "premium-finance-missing"
+      ],
+      "question": "How much will the payment plan cost above the cash invoice?",
+      "terms": [
+        "Premium finance cost",
+        "reconcile premium finance",
+        "How much will the payment plan cost above the cash invoice?",
+        "instalment surcharge",
+        "payment plan",
+        "cash price",
+        "deposit",
+        "payments",
+        "instalment",
+        "setup fee"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-tail-period",
+        "--preset",
+        "tail-period",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/check-tail-period/cases.json",
+      "expected": "skills/check-tail-period/expected.json",
+      "id": "check-tail-period",
+      "instructions": "skills/check-tail-period/SKILL.md",
+      "presets": [
+        "tail-period",
+        "tail-period-changed",
+        "tail-period-missing"
+      ],
+      "question": "How late is notice under the specimen discovery and extended reporting deadlines?",
+      "terms": [
+        "Extended reporting deadline",
+        "check tail period",
+        "How late is notice under the specimen discovery and extended reporting deadlines?",
+        "extended reporting period",
+        "run-off notice",
+        "expiry day",
+        "extension days",
+        "discovery day",
+        "report within",
+        "notice day"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-client-invoice",
+        "--preset",
+        "client-invoice",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/reconcile-client-invoice/cases.json",
+      "expected": "skills/reconcile-client-invoice/expected.json",
+      "id": "reconcile-client-invoice",
+      "instructions": "skills/reconcile-client-invoice/SKILL.md",
+      "presets": [
+        "client-invoice",
+        "client-invoice-changed",
+        "client-invoice-missing"
+      ],
+      "question": "What is the unexplained difference between the broker invoice and its agreed components?",
+      "terms": [
+        "Client invoice build-up",
+        "reconcile client invoice",
+        "What is the unexplained difference between the broker invoice and its agreed components?",
+        "invoice variance",
+        "credit note",
+        "premium",
+        "charge pct",
+        "fee",
+        "credit",
+        "billed"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-named-insureds",
+        "--preset",
+        "named-insureds",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/check-named-insureds/cases.json",
+      "expected": "skills/check-named-insureds/expected.json",
+      "id": "check-named-insureds",
+      "instructions": "skills/check-named-insureds/SKILL.md",
+      "presets": [
+        "named-insureds",
+        "named-insureds-changed",
+        "named-insureds-missing"
+      ],
+      "question": "How many requested subsidiaries are missing from the revised schedule after removing duplicate rows?",
+      "terms": [
+        "Named entity schedule",
+        "check named insureds",
+        "How many requested subsidiaries are missing from the revised schedule after removing duplicate rows?",
+        "subsidiary list",
+        "unmatched entities",
+        "requested",
+        "listed rows",
+        "duplicate rows",
+        "out of scope"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-order-uplift",
+        "--preset",
+        "order-uplift",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/calculate-order-uplift/cases.json",
+      "expected": "skills/calculate-order-uplift/expected.json",
+      "id": "calculate-order-uplift",
+      "instructions": "skills/calculate-order-uplift/SKILL.md",
+      "presets": [
+        "order-uplift",
+        "order-uplift-changed",
+        "order-uplift-missing"
+      ],
+      "question": "How much extra nominal capacity is required when a client increases its placement order?",
+      "terms": [
+        "Order expansion capacity",
+        "calculate order uplift",
+        "How much extra nominal capacity is required when a client increases its placement order?",
+        "extra market capacity",
+        "expanded order",
+        "increased participation",
+        "programme",
+        "old order",
+        "new order",
+        "available extra"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "compare-sublimit-basis",
+        "--preset",
+        "sublimit-basis",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Broker"
+      ],
+      "example": "skills/compare-sublimit-basis/cases.json",
+      "expected": "skills/compare-sublimit-basis/expected.json",
+      "id": "compare-sublimit-basis",
+      "instructions": "skills/compare-sublimit-basis/SKILL.md",
+      "presets": [
+        "sublimit-basis",
+        "sublimit-basis-changed",
+        "sublimit-basis-missing"
+      ],
+      "question": "How much more of a two-site loss fits under the quoted blanket wording?",
+      "terms": [
+        "Per-location versus blanket sublimits",
+        "compare sublimit basis",
+        "How much more of a two-site loss fits under the quoted blanket wording?",
+        "pooled limits",
+        "location caps",
+        "site a",
+        "site b",
+        "per site",
+        "blanket"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-binder-capacity",
+        "--preset",
+        "binder-capacity",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/check-binder-capacity/cases.json",
+      "expected": "skills/check-binder-capacity/expected.json",
+      "id": "check-binder-capacity",
+      "instructions": "skills/check-binder-capacity/SKILL.md",
+      "presets": [
+        "binder-capacity",
+        "binder-capacity-changed",
+        "binder-capacity-missing"
+      ],
+      "question": "How much annual written premium capacity would remain after this batch?",
+      "terms": [
+        "Binder capacity utilisation",
+        "check binder capacity",
+        "How much annual written premium capacity would remain after this batch?",
+        "annual writings",
+        "facility utilisation",
+        "cap",
+        "prior written",
+        "new business",
+        "cancellations"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "test-delegated-line",
+        "--preset",
+        "delegated-line",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/test-delegated-line/cases.json",
+      "expected": "skills/test-delegated-line/expected.json",
+      "id": "test-delegated-line",
+      "instructions": "skills/test-delegated-line/SKILL.md",
+      "presets": [
+        "delegated-line",
+        "delegated-line-changed",
+        "delegated-line-missing"
+      ],
+      "question": "How much of a gross written risk exceeds the lesser of the binder line and risk-class restriction?",
+      "terms": [
+        "Delegated line compliance",
+        "test delegated line",
+        "How much of a gross written risk exceeds the lesser of the binder line and risk-class restriction?",
+        "delegated authority exception",
+        "class restriction",
+        "binder max",
+        "class max",
+        "gross",
+        "line pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "audit-binder-dates",
+        "--preset",
+        "binder-dates",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/audit-binder-dates/cases.json",
+      "expected": "skills/audit-binder-dates/expected.json",
+      "id": "audit-binder-dates",
+      "instructions": "skills/audit-binder-dates/SKILL.md",
+      "presets": [
+        "binder-dates",
+        "binder-dates-changed",
+        "binder-dates-missing"
+      ],
+      "question": "How many policy days extend past the permitted run-off horizon?",
+      "terms": [
+        "Binder expiry run-off",
+        "audit binder dates",
+        "How many policy days extend past the permitted run-off horizon?",
+        "policy end date",
+        "binder tail",
+        "binder end",
+        "runoff days",
+        "policy start",
+        "duration days"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "match-policy-register",
+        "--preset",
+        "policy-register",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/match-policy-register/cases.json",
+      "expected": "skills/match-policy-register/expected.json",
+      "id": "match-policy-register",
+      "instructions": "skills/match-policy-register/SKILL.md",
+      "presets": [
+        "policy-register",
+        "policy-register-changed",
+        "policy-register-missing"
+      ],
+      "question": "How many active policies lack a matching risk bordereau record?",
+      "terms": [
+        "Policy register completeness",
+        "match policy register",
+        "How many active policies lack a matching risk bordereau record?",
+        "live risk count",
+        "policy root",
+        "active",
+        "risk rows",
+        "endorsements",
+        "cancellations",
+        "duplicate roots"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "audit-endorsement-sequence",
+        "--preset",
+        "endorsement-sequence",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/audit-endorsement-sequence/cases.json",
+      "expected": "skills/audit-endorsement-sequence/expected.json",
+      "id": "audit-endorsement-sequence",
+      "instructions": "skills/audit-endorsement-sequence/SKILL.md",
+      "presets": [
+        "endorsement-sequence",
+        "endorsement-sequence-changed",
+        "endorsement-sequence-missing"
+      ],
+      "question": "How many sequence positions are missing between the first and last endorsement numbers?",
+      "terms": [
+        "Endorsement sequence holes",
+        "audit endorsement sequence",
+        "How many sequence positions are missing between the first and last endorsement numbers?",
+        "revision gaps",
+        "missing sequence numbers",
+        "first",
+        "last",
+        "rows",
+        "duplicates"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-cancellation-reversal",
+        "--preset",
+        "cancellation-reversal",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/check-cancellation-reversal/cases.json",
+      "expected": "skills/check-cancellation-reversal/expected.json",
+      "id": "check-cancellation-reversal",
+      "instructions": "skills/check-cancellation-reversal/SKILL.md",
+      "presets": [
+        "cancellation-reversal",
+        "cancellation-reversal-changed",
+        "cancellation-reversal-missing"
+      ],
+      "question": "What residual premium remains after a cancellation and its reinstatement?",
+      "terms": [
+        "Cancellation reversal pair",
+        "check cancellation reversal",
+        "What residual premium remains after a cancellation and its reinstatement?",
+        "cancelled premium reinstatement",
+        "returned premium residual",
+        "original",
+        "cancellation",
+        "reinstatement"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "allocate-panel-rounding",
+        "--preset",
+        "panel-rounding",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/allocate-panel-rounding/cases.json",
+      "expected": "skills/allocate-panel-rounding/expected.json",
+      "id": "allocate-panel-rounding",
+      "instructions": "skills/allocate-panel-rounding/SKILL.md",
+      "presets": [
+        "panel-rounding",
+        "panel-rounding-changed",
+        "panel-rounding-missing"
+      ],
+      "question": "What rounding residual remains for the designated balancing market?",
+      "terms": [
+        "Capacity panel rounding residual",
+        "allocate panel rounding",
+        "What rounding residual remains for the designated balancing market?",
+        "penny imbalance",
+        "allocation rounding",
+        "premium",
+        "share a",
+        "share b",
+        "share c"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-carrier-remittance",
+        "--preset",
+        "carrier-remittance",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/reconcile-carrier-remittance/cases.json",
+      "expected": "skills/reconcile-carrier-remittance/expected.json",
+      "id": "reconcile-carrier-remittance",
+      "instructions": "skills/reconcile-carrier-remittance/SKILL.md",
+      "presets": [
+        "carrier-remittance",
+        "carrier-remittance-changed",
+        "carrier-remittance-missing"
+      ],
+      "question": "What amount should be explained between gross premium and the carrier statement?",
+      "terms": [
+        "Carrier net remittance",
+        "reconcile carrier remittance",
+        "What amount should be explained between gross premium and the carrier statement?",
+        "net to carrier",
+        "remitted amount",
+        "gross",
+        "cancellations",
+        "commission pct",
+        "fee",
+        "reported net"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-tiered-commission",
+        "--preset",
+        "tiered-commission",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/calculate-tiered-commission/cases.json",
+      "expected": "skills/calculate-tiered-commission/expected.json",
+      "id": "calculate-tiered-commission",
+      "instructions": "skills/calculate-tiered-commission/SKILL.md",
+      "presets": [
+        "tiered-commission",
+        "tiered-commission-changed",
+        "tiered-commission-missing"
+      ],
+      "question": "How much commission accrues when only premium above the breakpoint earns the higher rate?",
+      "terms": [
+        "Marginal commission tiers",
+        "calculate tiered commission",
+        "How much commission accrues when only premium above the breakpoint earns the higher rate?",
+        "commission bands",
+        "incremental brokerage",
+        "premium",
+        "breakpoint",
+        "lower pct",
+        "upper pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-profit-share",
+        "--preset",
+        "profit-share",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/calculate-profit-share/cases.json",
+      "expected": "skills/calculate-profit-share/expected.json",
+      "id": "calculate-profit-share",
+      "instructions": "skills/calculate-profit-share/SKILL.md",
+      "presets": [
+        "profit-share",
+        "profit-share-changed",
+        "profit-share-missing"
+      ],
+      "question": "What illustrative profit share remains after expenses, claims and prior deficit?",
+      "terms": [
+        "Binder profit commission",
+        "calculate profit share",
+        "What illustrative profit share remains after expenses, claims and prior deficit?",
+        "deficit carry forward",
+        "profit participation",
+        "earned",
+        "claims",
+        "expenses",
+        "deficit",
+        "participation"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "audit-commission-clawback",
+        "--preset",
+        "commission-clawback",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/audit-commission-clawback/cases.json",
+      "expected": "skills/audit-commission-clawback/expected.json",
+      "id": "audit-commission-clawback",
+      "instructions": "skills/audit-commission-clawback/SKILL.md",
+      "presets": [
+        "commission-clawback",
+        "commission-clawback-changed",
+        "commission-clawback-missing"
+      ],
+      "question": "What part of the original commission would reverse on a partial cancellation?",
+      "terms": [
+        "Commission clawback",
+        "audit commission clawback",
+        "What part of the original commission would reverse on a partial cancellation?",
+        "refundable brokerage",
+        "protected charge",
+        "initial premium",
+        "original commission",
+        "return premium",
+        "protected fee"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "match-premium-cash",
+        "--preset",
+        "premium-cash",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/match-premium-cash/cases.json",
+      "expected": "skills/match-premium-cash/expected.json",
+      "id": "match-premium-cash",
+      "instructions": "skills/match-premium-cash/SKILL.md",
+      "presets": [
+        "premium-cash",
+        "premium-cash-changed",
+        "premium-cash-missing"
+      ],
+      "question": "How much cash remains unidentified after matching exact premium references and refunds?",
+      "terms": [
+        "Cash allocation exceptions",
+        "match premium cash",
+        "How much cash remains unidentified after matching exact premium references and refunds?",
+        "unapplied receipt",
+        "unmatched premium reference",
+        "opening cash",
+        "received",
+        "allocated",
+        "returned"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "age-delegated-debt",
+        "--preset",
+        "delegated-debt",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/age-delegated-debt/cases.json",
+      "expected": "skills/age-delegated-debt/expected.json",
+      "id": "age-delegated-debt",
+      "instructions": "skills/age-delegated-debt/SKILL.md",
+      "presets": [
+        "delegated-debt",
+        "delegated-debt-changed",
+        "delegated-debt-missing"
+      ],
+      "question": "What outstanding premium lies strictly beyond the thirty-day collection bucket?",
+      "terms": [
+        "Aged premium bucket",
+        "age delegated debt",
+        "What outstanding premium lies strictly beyond the thirty-day collection bucket?",
+        "debt ageing",
+        "aged receivables",
+        "balance a",
+        "age a",
+        "balance b",
+        "age b",
+        "cutoff"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-reporting-cadence",
+        "--preset",
+        "reporting-cadence",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/check-reporting-cadence/cases.json",
+      "expected": "skills/check-reporting-cadence/expected.json",
+      "id": "check-reporting-cadence",
+      "instructions": "skills/check-reporting-cadence/SKILL.md",
+      "presets": [
+        "reporting-cadence",
+        "reporting-cadence-changed",
+        "reporting-cadence-missing"
+      ],
+      "question": "How many reporting periods still lack an accepted file or valid nil return?",
+      "terms": [
+        "Bordereau reporting cadence",
+        "check reporting cadence",
+        "How many reporting periods still lack an accepted file or valid nil return?",
+        "return count",
+        "replaced bordereaux",
+        "expected periods",
+        "files",
+        "superseded",
+        "rejected",
+        "nil returns"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-attachment-evidence",
+        "--preset",
+        "attachment-evidence",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/check-attachment-evidence/cases.json",
+      "expected": "skills/check-attachment-evidence/expected.json",
+      "id": "check-attachment-evidence",
+      "instructions": "skills/check-attachment-evidence/SKILL.md",
+      "presets": [
+        "attachment-evidence",
+        "attachment-evidence-changed",
+        "attachment-evidence-missing"
+      ],
+      "question": "How many referral decisions lack a complete evidence pair?",
+      "terms": [
+        "Referral evidence coverage",
+        "check attachment evidence",
+        "How many referral decisions lack a complete evidence pair?",
+        "rationale and sign-off",
+        "referral documentation",
+        "referred",
+        "rationale",
+        "signoff",
+        "both"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-territory-mix",
+        "--preset",
+        "territory-mix",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/measure-territory-mix/cases.json",
+      "expected": "skills/measure-territory-mix/expected.json",
+      "id": "measure-territory-mix",
+      "instructions": "skills/measure-territory-mix/SKILL.md",
+      "presets": [
+        "territory-mix",
+        "territory-mix-changed",
+        "territory-mix-missing"
+      ],
+      "question": "How much additional domestic premium would dilute the overseas share to the internal ceiling?",
+      "terms": [
+        "Territorial mix cap",
+        "measure territory mix",
+        "How much additional domestic premium would dilute the overseas share to the internal ceiling?",
+        "country concentration",
+        "domestic dilution",
+        "overseas",
+        "domestic",
+        "ceiling"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-claims-fund",
+        "--preset",
+        "claims-fund",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/reconcile-claims-fund/cases.json",
+      "expected": "skills/reconcile-claims-fund/expected.json",
+      "id": "reconcile-claims-fund",
+      "instructions": "skills/reconcile-claims-fund/SKILL.md",
+      "presets": [
+        "claims-fund",
+        "claims-fund-changed",
+        "claims-fund-missing"
+      ],
+      "question": "What top-up would restore the fictional claims float to its target?",
+      "terms": [
+        "Claims fund replenishment",
+        "reconcile claims fund",
+        "What top-up would restore the fictional claims float to its target?",
+        "claims float",
+        "imprest top-up",
+        "opening",
+        "payments",
+        "recoveries",
+        "cash added",
+        "target"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-claims-mandate",
+        "--preset",
+        "claims-mandate",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/check-claims-mandate/cases.json",
+      "expected": "skills/check-claims-mandate/expected.json",
+      "id": "check-claims-mandate",
+      "instructions": "skills/check-claims-mandate/SKILL.md",
+      "presets": [
+        "claims-mandate",
+        "claims-mandate-changed",
+        "claims-mandate-missing"
+      ],
+      "question": "How many of the separate claim and single-payment mandates are exceeded?",
+      "terms": [
+        "Claims handling mandate",
+        "check claims mandate",
+        "How many of the separate claim and single-payment mandates are exceeded?",
+        "handling authority",
+        "expense inclusive threshold",
+        "indemnity",
+        "expense",
+        "reserve",
+        "mandate",
+        "latest payment",
+        "single cap"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "compare-claim-snapshots",
+        "--preset",
+        "claim-snapshots",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/compare-claim-snapshots/cases.json",
+      "expected": "skills/compare-claim-snapshots/expected.json",
+      "id": "compare-claim-snapshots",
+      "instructions": "skills/compare-claim-snapshots/SKILL.md",
+      "presets": [
+        "claim-snapshots",
+        "claim-snapshots-changed",
+        "claim-snapshots-missing"
+      ],
+      "question": "What portion of the change in incurred claims came from reserve movement rather than payments?",
+      "terms": [
+        "Claims bordereau movement",
+        "compare claim snapshots",
+        "What portion of the change in incurred claims came from reserve movement rather than payments?",
+        "claims movement",
+        "reserve versus cash",
+        "prior paid",
+        "current paid",
+        "prior incurred",
+        "current incurred"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "audit-premium-tax-base",
+        "--preset",
+        "premium-tax-base",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/audit-premium-tax-base/cases.json",
+      "expected": "skills/audit-premium-tax-base/expected.json",
+      "id": "audit-premium-tax-base",
+      "instructions": "skills/audit-premium-tax-base/SKILL.md",
+      "presets": [
+        "premium-tax-base",
+        "premium-tax-base-changed",
+        "premium-tax-base-missing"
+      ],
+      "question": "What charge difference follows from wrongly including exempt premium in the fictional base?",
+      "terms": [
+        "Taxable base exception",
+        "audit premium tax base",
+        "What charge difference follows from wrongly including exempt premium in the fictional base?",
+        "exempt premium",
+        "specimen tax charge",
+        "written",
+        "exempt",
+        "taxable fee",
+        "specimen rate"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-split-periods",
+        "--preset",
+        "split-periods",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/check-split-periods/cases.json",
+      "expected": "skills/check-split-periods/expected.json",
+      "id": "check-split-periods",
+      "instructions": "skills/check-split-periods/SKILL.md",
+      "presets": [
+        "split-periods",
+        "split-periods-changed",
+        "split-periods-missing"
+      ],
+      "question": "How much premium is earned after the monthly reporting cut-off?",
+      "terms": [
+        "Reporting cut-off allocation",
+        "check split periods",
+        "How much premium is earned after the monthly reporting cut-off?",
+        "next reporting period",
+        "earning cut-off",
+        "month end close",
+        "premium",
+        "first day",
+        "last day",
+        "cutoff day"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-data-defects",
+        "--preset",
+        "data-defects",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/measure-data-defects/cases.json",
+      "expected": "skills/measure-data-defects/expected.json",
+      "id": "measure-data-defects",
+      "instructions": "skills/measure-data-defects/SKILL.md",
+      "presets": [
+        "data-defects",
+        "data-defects-changed",
+        "data-defects-missing"
+      ],
+      "question": "What percentage of risk rows fail at least one of two validation checks?",
+      "terms": [
+        "Unique defective rows",
+        "measure data defects",
+        "What percentage of risk rows fail at least one of two validation checks?",
+        "intersection of errors",
+        "affected records",
+        "rows",
+        "invalid postcode",
+        "missing class",
+        "both"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-binder-fees",
+        "--preset",
+        "binder-fees",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/reconcile-binder-fees/cases.json",
+      "expected": "skills/reconcile-binder-fees/expected.json",
+      "id": "reconcile-binder-fees",
+      "instructions": "skills/reconcile-binder-fees/SKILL.md",
+      "presets": [
+        "binder-fees",
+        "binder-fees-changed",
+        "binder-fees-missing"
+      ],
+      "question": "What shortfall to the annual delegated service fee remains after quarterly accruals?",
+      "terms": [
+        "Minimum service fee adjustment",
+        "reconcile binder fees",
+        "What shortfall to the annual delegated service fee remains after quarterly accruals?",
+        "service minimum",
+        "accrued charges",
+        "minimum",
+        "rate pct",
+        "premium",
+        "accrued"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-sample-expansion",
+        "--preset",
+        "sample-expansion",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "MGA"
+      ],
+      "example": "skills/calculate-sample-expansion/cases.json",
+      "expected": "skills/calculate-sample-expansion/expected.json",
+      "id": "calculate-sample-expansion",
+      "instructions": "skills/calculate-sample-expansion/SKILL.md",
+      "presets": [
+        "sample-expansion",
+        "sample-expansion-changed",
+        "sample-expansion-missing"
+      ],
+      "question": "How many more files must be reviewed after the sample breach trigger is reached?",
+      "terms": [
+        "Audit sample escalation",
+        "calculate sample expansion",
+        "How many more files must be reviewed after the sample breach trigger is reached?",
+        "sample size",
+        "review trigger",
+        "population",
+        "reviewed",
+        "defects",
+        "trigger pct",
+        "expanded pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-quota-share",
+        "--preset",
+        "quota-share",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/calculate-quota-share/cases.json",
+      "expected": "skills/calculate-quota-share/expected.json",
+      "id": "calculate-quota-share",
+      "instructions": "skills/calculate-quota-share/SKILL.md",
+      "presets": [
+        "quota-share",
+        "quota-share-changed",
+        "quota-share-missing"
+      ],
+      "question": "What premium stays with the cedent after the cession and non-cedable charge?",
+      "terms": [
+        "Quota share premium cession",
+        "calculate quota share",
+        "What premium stays with the cedent after the cession and non-cedable charge?",
+        "cedent share",
+        "subject premium",
+        "gross",
+        "charge",
+        "share pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-ceding-commission",
+        "--preset",
+        "ceding-commission",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/calculate-ceding-commission/cases.json",
+      "expected": "skills/calculate-ceding-commission/expected.json",
+      "id": "calculate-ceding-commission",
+      "instructions": "skills/calculate-ceding-commission/SKILL.md",
+      "presets": [
+        "ceding-commission",
+        "ceding-commission-changed",
+        "ceding-commission-missing"
+      ],
+      "question": "How much ceded premium remains after a fixed commission on signed premium movements?",
+      "terms": [
+        "Ceding commission net account",
+        "calculate ceding commission",
+        "How much ceded premium remains after a fixed commission on signed premium movements?",
+        "net treaty account",
+        "proportional commission",
+        "ceded written",
+        "ceded return",
+        "commission pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "size-surplus-treaty",
+        "--preset",
+        "surplus-treaty",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/size-surplus-treaty/cases.json",
+      "expected": "skills/size-surplus-treaty/expected.json",
+      "id": "size-surplus-treaty",
+      "instructions": "skills/size-surplus-treaty/SKILL.md",
+      "presets": [
+        "surplus-treaty",
+        "surplus-treaty-changed",
+        "surplus-treaty-missing"
+      ],
+      "question": "What amount of a large risk exceeds the cedent retention plus four surplus lines?",
+      "terms": [
+        "Surplus lines capacity",
+        "size surplus treaty",
+        "What amount of a large risk exceeds the cedent retention plus four surplus lines?",
+        "line capacity",
+        "surplus sum insured",
+        "risk",
+        "retention",
+        "lines"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-surplus-loss",
+        "--preset",
+        "surplus-loss",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/calculate-surplus-loss/cases.json",
+      "expected": "skills/calculate-surplus-loss/expected.json",
+      "id": "calculate-surplus-loss",
+      "instructions": "skills/calculate-surplus-loss/SKILL.md",
+      "presets": [
+        "surplus-loss",
+        "surplus-loss-changed",
+        "surplus-loss-missing"
+      ],
+      "question": "What proportional loss follows the amount actually ceded on the insured risk?",
+      "terms": [
+        "Surplus loss participation",
+        "calculate surplus loss",
+        "What proportional loss follows the amount actually ceded on the insured risk?",
+        "surplus cession",
+        "proportional claim",
+        "insured",
+        "ceded amount",
+        "covered loss"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-facultative-need",
+        "--preset",
+        "facultative-need",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/measure-facultative-need/cases.json",
+      "expected": "skills/measure-facultative-need/expected.json",
+      "id": "measure-facultative-need",
+      "instructions": "skills/measure-facultative-need/SKILL.md",
+      "presets": [
+        "facultative-need",
+        "facultative-need-changed",
+        "facultative-need-missing"
+      ],
+      "question": "How much facultative protection is still needed after automatic capacity and a confirmed special acceptance?",
+      "terms": [
+        "Facultative capacity requirement",
+        "measure facultative need",
+        "How much facultative protection is still needed after automatic capacity and a confirmed special acceptance?",
+        "special acceptance",
+        "additional facultative placement",
+        "gross line",
+        "retention",
+        "automatic",
+        "special"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "apply-risk-excess",
+        "--preset",
+        "risk-excess",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/apply-risk-excess/cases.json",
+      "expected": "skills/apply-risk-excess/expected.json",
+      "id": "apply-risk-excess",
+      "instructions": "skills/apply-risk-excess/SKILL.md",
+      "presets": [
+        "risk-excess",
+        "risk-excess-changed",
+        "risk-excess-missing"
+      ],
+      "question": "How do two insured risks respond to a separate retention on each risk?",
+      "terms": [
+        "Per-risk excess recoveries",
+        "apply risk excess",
+        "How do two insured risks respond to a separate retention on each risk?",
+        "separate risk retention",
+        "risk XL",
+        "risk a",
+        "risk b",
+        "retention",
+        "limit"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "erode-annual-aggregate",
+        "--preset",
+        "annual-aggregate",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/erode-annual-aggregate/cases.json",
+      "expected": "skills/erode-annual-aggregate/expected.json",
+      "id": "erode-annual-aggregate",
+      "instructions": "skills/erode-annual-aggregate/SKILL.md",
+      "presets": [
+        "annual-aggregate",
+        "annual-aggregate-changed",
+        "annual-aggregate-missing"
+      ],
+      "question": "How much of the latest otherwise eligible recovery fails against remaining annual capacity?",
+      "terms": [
+        "Annual aggregate exhaustion",
+        "erode annual aggregate",
+        "How much of the latest otherwise eligible recovery fails against remaining annual capacity?",
+        "exhausted annual limit",
+        "aggregate cap",
+        "annual limit",
+        "paid recoveries",
+        "reserved capacity",
+        "released",
+        "current"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "apply-aggregate-deductible",
+        "--preset",
+        "aggregate-deductible",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/apply-aggregate-deductible/cases.json",
+      "expected": "skills/apply-aggregate-deductible/expected.json",
+      "id": "apply-aggregate-deductible",
+      "instructions": "skills/apply-aggregate-deductible/SKILL.md",
+      "presets": [
+        "aggregate-deductible",
+        "aggregate-deductible-changed",
+        "aggregate-deductible-missing"
+      ],
+      "question": "What incremental excess emerges when this batch crosses the accumulated deductible?",
+      "terms": [
+        "Annual aggregate deductible",
+        "apply aggregate deductible",
+        "What incremental excess emerges when this batch crosses the accumulated deductible?",
+        "cumulative annual deductible",
+        "incremental eligible excess",
+        "prior eligible",
+        "batch",
+        "deductible"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-stop-loss",
+        "--preset",
+        "stop-loss",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/calculate-stop-loss/cases.json",
+      "expected": "skills/calculate-stop-loss/expected.json",
+      "id": "calculate-stop-loss",
+      "instructions": "skills/calculate-stop-loss/SKILL.md",
+      "presets": [
+        "stop-loss",
+        "stop-loss-changed",
+        "stop-loss-missing"
+      ],
+      "question": "What annual recovery lies between the specified attachment and exhaustion loss ratios?",
+      "terms": [
+        "Loss ratio stop loss",
+        "calculate stop loss",
+        "What annual recovery lies between the specified attachment and exhaustion loss ratios?",
+        "annual ratio protection",
+        "attachment and exit",
+        "subject earned",
+        "annual losses",
+        "attach pct",
+        "exit pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-reinstatement-cost",
+        "--preset",
+        "reinstatement-cost",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/calculate-reinstatement-cost/cases.json",
+      "expected": "skills/calculate-reinstatement-cost/expected.json",
+      "id": "calculate-reinstatement-cost",
+      "instructions": "skills/calculate-reinstatement-cost/SKILL.md",
+      "presets": [
+        "reinstatement-cost",
+        "reinstatement-cost-changed",
+        "reinstatement-cost-missing"
+      ],
+      "question": "What additional premium follows a restoration priced pro rata by amount and time?",
+      "terms": [
+        "Reinstatement premium",
+        "calculate reinstatement cost",
+        "What additional premium follows a restoration priced pro rata by amount and time?",
+        "restoration charge",
+        "amount and time",
+        "annual premium",
+        "restored",
+        "limit",
+        "days left",
+        "year days"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "track-reinstatement-balance",
+        "--preset",
+        "reinstatement-balance",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/track-reinstatement-balance/cases.json",
+      "expected": "skills/track-reinstatement-balance/expected.json",
+      "id": "track-reinstatement-balance",
+      "instructions": "skills/track-reinstatement-balance/SKILL.md",
+      "presets": [
+        "reinstatement-balance",
+        "reinstatement-balance-changed",
+        "reinstatement-balance-missing"
+      ],
+      "question": "How much of the exhausted event limit can be restored from the remaining entitlement?",
+      "terms": [
+        "Remaining reinstatement rights",
+        "track reinstatement balance",
+        "How much of the exhausted event limit can be restored from the remaining entitlement?",
+        "restoration entitlement",
+        "remaining reinstatements",
+        "reinstate",
+        "exhausted limit",
+        "base limit",
+        "reinstatements",
+        "used restoration",
+        "exhausted"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "model-inuring-order",
+        "--preset",
+        "inuring-order",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/model-inuring-order/cases.json",
+      "expected": "skills/model-inuring-order/expected.json",
+      "id": "model-inuring-order",
+      "instructions": "skills/model-inuring-order/SKILL.md",
+      "presets": [
+        "inuring-order",
+        "inuring-order-changed",
+        "inuring-order-missing"
+      ],
+      "question": "How much does the excess layer recovery change when a proportional cession responds first?",
+      "terms": [
+        "Inuring order sensitivity",
+        "model inuring order",
+        "How much does the excess layer recovery change when a proportional cession responds first?",
+        "proportional cover first",
+        "net of quota share",
+        "gross loss",
+        "quota pct",
+        "attachment",
+        "limit"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-hours-window",
+        "--preset",
+        "hours-window",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/measure-hours-window/cases.json",
+      "expected": "skills/measure-hours-window/expected.json",
+      "id": "measure-hours-window",
+      "instructions": "skills/measure-hours-window/SKILL.md",
+      "presets": [
+        "hours-window",
+        "hours-window-changed",
+        "hours-window-missing"
+      ],
+      "question": "How much loss lies in the larger of two candidate time windows?",
+      "terms": [
+        "Hours clause sensitivity",
+        "measure hours window",
+        "How much loss lies in the larger of two candidate time windows?",
+        "72 hour event",
+        "rolling window",
+        "first",
+        "middle",
+        "last"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "allocate-subscription-recovery",
+        "--preset",
+        "subscription-recovery",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/allocate-subscription-recovery/cases.json",
+      "expected": "skills/allocate-subscription-recovery/expected.json",
+      "id": "allocate-subscription-recovery",
+      "instructions": "skills/allocate-subscription-recovery/SKILL.md",
+      "presets": [
+        "subscription-recovery",
+        "subscription-recovery-changed",
+        "subscription-recovery-missing"
+      ],
+      "question": "How much of the layer recovery is unallocated after two signed market shares?",
+      "terms": [
+        "Reinsurer subscription shares",
+        "allocate subscription recovery",
+        "How much of the layer recovery is unallocated after two signed market shares?",
+        "signed recovery allocation",
+        "subscription shortfall",
+        "layer recovery",
+        "market a",
+        "market b"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-treaty-cash-call",
+        "--preset",
+        "treaty-cash-call",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/reconcile-treaty-cash-call/cases.json",
+      "expected": "skills/reconcile-treaty-cash-call/expected.json",
+      "id": "reconcile-treaty-cash-call",
+      "instructions": "skills/reconcile-treaty-cash-call/SKILL.md",
+      "presets": [
+        "treaty-cash-call",
+        "treaty-cash-call-changed",
+        "treaty-cash-call-missing"
+      ],
+      "question": "What unadvanced balance qualifies under a full-balance cash call trigger?",
+      "terms": [
+        "Treaty cash call threshold",
+        "reconcile treaty cash call",
+        "What unadvanced balance qualifies under a full-balance cash call trigger?",
+        "cash loss advice",
+        "ceded paid",
+        "paid loss",
+        "cession pct",
+        "advanced",
+        "trigger"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-funds-withheld",
+        "--preset",
+        "funds-withheld",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/reconcile-funds-withheld/cases.json",
+      "expected": "skills/reconcile-funds-withheld/expected.json",
+      "id": "reconcile-funds-withheld",
+      "instructions": "skills/reconcile-funds-withheld/SKILL.md",
+      "presets": [
+        "funds-withheld",
+        "funds-withheld-changed",
+        "funds-withheld-missing"
+      ],
+      "question": "What withheld funds balance remains after new withholding, releases and credited interest?",
+      "terms": [
+        "Funds withheld roll-forward",
+        "reconcile funds withheld",
+        "What withheld funds balance remains after new withholding, releases and credited interest?",
+        "withheld balance",
+        "fund interest",
+        "opening",
+        "additions",
+        "releases",
+        "interest pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "measure-collateral-gap",
+        "--preset",
+        "collateral-gap",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/measure-collateral-gap/cases.json",
+      "expected": "skills/measure-collateral-gap/expected.json",
+      "id": "measure-collateral-gap",
+      "instructions": "skills/measure-collateral-gap/SKILL.md",
+      "presets": [
+        "collateral-gap",
+        "collateral-gap-changed",
+        "collateral-gap-missing"
+      ],
+      "question": "What secured shortfall remains after the assumed haircut on pledged assets?",
+      "terms": [
+        "Collateral haircut coverage",
+        "measure collateral gap",
+        "What secured shortfall remains after the assumed haircut on pledged assets?",
+        "pledged assets",
+        "security requirement",
+        "required",
+        "cash",
+        "securities",
+        "haircut pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-rate-on-line",
+        "--preset",
+        "rate-on-line",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/calculate-rate-on-line/cases.json",
+      "expected": "skills/calculate-rate-on-line/expected.json",
+      "id": "calculate-rate-on-line",
+      "instructions": "skills/calculate-rate-on-line/SKILL.md",
+      "presets": [
+        "rate-on-line",
+        "rate-on-line-changed",
+        "rate-on-line-missing"
+      ],
+      "question": "What gross rate on line follows the annual layer premium and full limit?",
+      "terms": [
+        "Rate on line",
+        "calculate rate on line",
+        "What gross rate on line follows the annual layer premium and full limit?",
+        "ROL",
+        "annual layer cost",
+        "layer premium",
+        "limit"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "adjust-deposit-premium",
+        "--preset",
+        "deposit-premium",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/adjust-deposit-premium/cases.json",
+      "expected": "skills/adjust-deposit-premium/expected.json",
+      "id": "adjust-deposit-premium",
+      "instructions": "skills/adjust-deposit-premium/SKILL.md",
+      "presets": [
+        "deposit-premium",
+        "deposit-premium-changed",
+        "deposit-premium-missing"
+      ],
+      "question": "How much additional treaty premium arises from the final subject premium declaration?",
+      "terms": [
+        "Minimum deposit adjustment",
+        "adjust deposit premium",
+        "How much additional treaty premium arises from the final subject premium declaration?",
+        "provisional deposit",
+        "treaty adjustment",
+        "declared",
+        "excluded",
+        "treaty rate",
+        "minimum",
+        "deposit"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "calculate-sliding-commission",
+        "--preset",
+        "sliding-commission",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/calculate-sliding-commission/cases.json",
+      "expected": "skills/calculate-sliding-commission/expected.json",
+      "id": "calculate-sliding-commission",
+      "instructions": "skills/calculate-sliding-commission/SKILL.md",
+      "presets": [
+        "sliding-commission",
+        "sliding-commission-changed",
+        "sliding-commission-missing"
+      ],
+      "question": "How many percentage points does the adjusted sliding commission move from its provisional rate?",
+      "terms": [
+        "Sliding scale adjustment",
+        "calculate sliding commission",
+        "How many percentage points does the adjusted sliding commission move from its provisional rate?",
+        "commission points",
+        "loss sensitive commission",
+        "loss ratio",
+        "target",
+        "provisional",
+        "floor pct",
+        "cap pct"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-treaty-notice",
+        "--preset",
+        "treaty-notice",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/check-treaty-notice/cases.json",
+      "expected": "skills/check-treaty-notice/expected.json",
+      "id": "check-treaty-notice",
+      "instructions": "skills/check-treaty-notice/SKILL.md",
+      "presets": [
+        "treaty-notice",
+        "treaty-notice-changed",
+        "treaty-notice-missing"
+      ],
+      "question": "How far above the reporting point is the revised expected ultimate loss?",
+      "terms": [
+        "Treaty notice trigger",
+        "check treaty notice",
+        "How far above the reporting point is the revised expected ultimate loss?",
+        "expected ultimate",
+        "internal reporting trigger",
+        "attachment",
+        "notice pct",
+        "paid",
+        "outstanding"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "reconcile-commutation",
+        "--preset",
+        "commutation",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/reconcile-commutation/cases.json",
+      "expected": "skills/reconcile-commutation/expected.json",
+      "id": "reconcile-commutation",
+      "instructions": "skills/reconcile-commutation/SKILL.md",
+      "presets": [
+        "commutation",
+        "commutation-changed",
+        "commutation-missing"
+      ],
+      "question": "What difference remains between a lump sum and the assumed settlement components?",
+      "terms": [
+        "Commutation balance illustration",
+        "reconcile commutation",
+        "What difference remains between a lump sum and the assumed settlement components?",
+        "lump sum balance",
+        "discounted outstanding",
+        "paid due",
+        "outstanding",
+        "discount pct",
+        "offset",
+        "offer"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "check-risk-attaching",
+        "--preset",
+        "risk-attaching",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/check-risk-attaching/cases.json",
+      "expected": "skills/check-risk-attaching/expected.json",
+      "id": "check-risk-attaching",
+      "instructions": "skills/check-risk-attaching/SKILL.md",
+      "presets": [
+        "risk-attaching",
+        "risk-attaching-changed",
+        "risk-attaching-missing"
+      ],
+      "question": "How much loss changes allocation when switching treaty year basis?",
+      "terms": [
+        "Risks attaching versus losses occurring",
+        "check risk attaching",
+        "How much loss changes allocation when switching treaty year basis?",
+        "underwriting year",
+        "loss occurring",
+        "inception basis",
+        "year start",
+        "year end",
+        "risk start",
+        "loss day",
+        "loss"
+      ]
+    },
+    {
+      "abstain": "Real data, decisions or assumptions outside the specified rule",
+      "argv": [
+        "python3",
+        "-I",
+        "-S",
+        "lab.py",
+        "--task",
+        "bridge-recovery-ledger",
+        "--preset",
+        "recovery-ledger",
+        "--version",
+        "1.0.1"
+      ],
+      "audience": [
+        "Reinsurer"
+      ],
+      "example": "skills/bridge-recovery-ledger/cases.json",
+      "expected": "skills/bridge-recovery-ledger/expected.json",
+      "id": "bridge-recovery-ledger",
+      "instructions": "skills/bridge-recovery-ledger/SKILL.md",
+      "presets": [
+        "recovery-ledger",
+        "recovery-ledger-changed",
+        "recovery-ledger-missing"
+      ],
+      "question": "What recovery balance remains after receipts, write-offs and revised estimates?",
+      "terms": [
+        "Recoverable collections bridge",
+        "bridge recovery ledger",
+        "What recovery balance remains after receipts, write-offs and revised estimates?",
+        "receivable roll forward",
+        "outstanding collections",
+        "opening",
+        "new recoverable",
+        "estimate change",
+        "receipts",
+        "write off"
       ]
     }
   ]

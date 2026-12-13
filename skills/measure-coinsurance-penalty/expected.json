@@ -1,0 +1,397 @@
+{
+  "coinsurance-penalty": {
+    "assumptions": "Use the insured to required ratio capped at one, before deductibles. Stop if valuation dates or the contractual formula differ.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "required",
+        "formula": "part(replacement, required_share)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 80000000
+      },
+      {
+        "field": "scaled",
+        "formula": "pro(loss, min(insured, required), required)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 9000000
+      },
+      {
+        "field": "penalty",
+        "formula": "loss - scaled",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 3000000
+      }
+    ],
+    "headline": "penalty = £30,000",
+    "input": {
+      "insured": 60000000,
+      "loss": 12000000,
+      "replacement": 100000000,
+      "required_share": 8000
+    },
+    "input_units": {
+      "insured": "GBP minor",
+      "loss": "GBP minor",
+      "replacement": "GBP minor",
+      "required_share": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "coinsurance-penalty",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "replacement",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "required share",
+            "80%"
+          ],
+          [
+            "R3",
+            "insured",
+            "£600,000"
+          ],
+          [
+            "R4",
+            "loss",
+            "£120,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "required",
+            "part(replacement, required_share)",
+            "£800,000",
+            "R1, R2"
+          ],
+          [
+            "scaled",
+            "pro(loss, min(insured, required), required)",
+            "£90,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "penalty",
+            "loss - scaled",
+            "£30,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-coinsurance-penalty",
+    "variation": "Original case"
+  },
+  "coinsurance-penalty-changed": {
+    "assumptions": "Use the insured to required ratio capped at one, before deductibles. Stop if valuation dates or the contractual formula differ.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "required",
+        "formula": "part(replacement, required_share)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 80000000
+      },
+      {
+        "field": "scaled",
+        "formula": "pro(loss, min(insured, required), required)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 12000000
+      },
+      {
+        "field": "penalty",
+        "formula": "loss - scaled",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "penalty = £0",
+    "input": {
+      "insured": 80000000,
+      "loss": 12000000,
+      "replacement": 100000000,
+      "required_share": 8000
+    },
+    "input_units": {
+      "insured": "GBP minor",
+      "loss": "GBP minor",
+      "replacement": "GBP minor",
+      "required_share": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "coinsurance-penalty-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "replacement",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "required share",
+            "80%"
+          ],
+          [
+            "R3",
+            "insured",
+            "£800,000"
+          ],
+          [
+            "R4",
+            "loss",
+            "£120,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "required",
+            "part(replacement, required_share)",
+            "£800,000",
+            "R1, R2"
+          ],
+          [
+            "scaled",
+            "pro(loss, min(insured, required), required)",
+            "£120,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "penalty",
+            "loss - scaled",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-coinsurance-penalty",
+    "variation": "Change insured only"
+  },
+  "coinsurance-penalty-missing": {
+    "assumptions": "Use the insured to required ratio capped at one, before deductibles. Stop if valuation dates or the contractual formula differ.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "insured"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "required",
+        "formula": "part(replacement, required_share)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 80000000
+      },
+      {
+        "field": "scaled",
+        "formula": "pro(loss, min(insured, required), required)",
+        "reason": "Confirm insured in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "penalty",
+        "formula": "loss - scaled",
+        "reason": "Confirm insured in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm insured in R3 before calculating.",
+    "input": {
+      "insured": null,
+      "loss": 12000000,
+      "replacement": 100000000,
+      "required_share": 8000
+    },
+    "input_units": {
+      "insured": "GBP minor",
+      "loss": "GBP minor",
+      "replacement": "GBP minor",
+      "required_share": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "coinsurance-penalty-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "replacement",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "required share",
+            "80%"
+          ],
+          [
+            "R3",
+            "insured",
+            "Missing"
+          ],
+          [
+            "R4",
+            "loss",
+            "£120,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "required",
+            "part(replacement, required_share)",
+            "£800,000",
+            "R1, R2"
+          ],
+          [
+            "scaled",
+            "pro(loss, min(insured, required), required)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "penalty",
+            "loss - scaled",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-coinsurance-penalty",
+    "variation": "Withhold insured"
+  }
+}

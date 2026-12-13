@@ -1,0 +1,421 @@
+{
+  "commutation": {
+    "assumptions": "Use a single illustrative reduction on outstanding amounts only. Exclude future uncertainty and never recommend a commutation or release.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "discounted",
+        "formula": "outstanding - part(outstanding, discount_pct)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 36000000
+      },
+      {
+        "field": "benchmark",
+        "formula": "paid_due + discounted - offset",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 46000000
+      },
+      {
+        "field": "difference",
+        "formula": "offer - benchmark",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 1500000
+      }
+    ],
+    "headline": "difference = £15,000",
+    "input": {
+      "discount_pct": 1000,
+      "offer": 47500000,
+      "offset": 2500000,
+      "outstanding": 40000000,
+      "paid_due": 12500000
+    },
+    "input_units": {
+      "discount_pct": "basis points",
+      "offer": "GBP minor",
+      "offset": "GBP minor",
+      "outstanding": "GBP minor",
+      "paid_due": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "commutation",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "paid due",
+            "£125,000"
+          ],
+          [
+            "R2",
+            "outstanding",
+            "£400,000"
+          ],
+          [
+            "R3",
+            "discount pct",
+            "10%"
+          ],
+          [
+            "R4",
+            "offset",
+            "£25,000"
+          ],
+          [
+            "R5",
+            "offer",
+            "£475,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "discounted",
+            "outstanding - part(outstanding, discount_pct)",
+            "£360,000",
+            "R2, R3"
+          ],
+          [
+            "benchmark",
+            "paid_due + discounted - offset",
+            "£460,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "difference",
+            "offer - benchmark",
+            "£15,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-commutation",
+    "variation": "Original case"
+  },
+  "commutation-changed": {
+    "assumptions": "Use a single illustrative reduction on outstanding amounts only. Exclude future uncertainty and never recommend a commutation or release.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "discounted",
+        "formula": "outstanding - part(outstanding, discount_pct)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 36000000
+      },
+      {
+        "field": "benchmark",
+        "formula": "paid_due + discounted - offset",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 46000000
+      },
+      {
+        "field": "difference",
+        "formula": "offer - benchmark",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "difference = £0",
+    "input": {
+      "discount_pct": 1000,
+      "offer": 46000000,
+      "offset": 2500000,
+      "outstanding": 40000000,
+      "paid_due": 12500000
+    },
+    "input_units": {
+      "discount_pct": "basis points",
+      "offer": "GBP minor",
+      "offset": "GBP minor",
+      "outstanding": "GBP minor",
+      "paid_due": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "commutation-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "paid due",
+            "£125,000"
+          ],
+          [
+            "R2",
+            "outstanding",
+            "£400,000"
+          ],
+          [
+            "R3",
+            "discount pct",
+            "10%"
+          ],
+          [
+            "R4",
+            "offset",
+            "£25,000"
+          ],
+          [
+            "R5",
+            "offer",
+            "£460,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "discounted",
+            "outstanding - part(outstanding, discount_pct)",
+            "£360,000",
+            "R2, R3"
+          ],
+          [
+            "benchmark",
+            "paid_due + discounted - offset",
+            "£460,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "difference",
+            "offer - benchmark",
+            "£0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-commutation",
+    "variation": "Change offer only"
+  },
+  "commutation-missing": {
+    "assumptions": "Use a single illustrative reduction on outstanding amounts only. Exclude future uncertainty and never recommend a commutation or release.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "offer"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "discounted",
+        "formula": "outstanding - part(outstanding, discount_pct)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 36000000
+      },
+      {
+        "field": "benchmark",
+        "formula": "paid_due + discounted - offset",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 46000000
+      },
+      {
+        "field": "difference",
+        "formula": "offer - benchmark",
+        "reason": "Confirm offer in R5 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm offer in R5 before calculating.",
+    "input": {
+      "discount_pct": 1000,
+      "offer": null,
+      "offset": 2500000,
+      "outstanding": 40000000,
+      "paid_due": 12500000
+    },
+    "input_units": {
+      "discount_pct": "basis points",
+      "offer": "GBP minor",
+      "offset": "GBP minor",
+      "outstanding": "GBP minor",
+      "paid_due": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "commutation-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "paid due",
+            "£125,000"
+          ],
+          [
+            "R2",
+            "outstanding",
+            "£400,000"
+          ],
+          [
+            "R3",
+            "discount pct",
+            "10%"
+          ],
+          [
+            "R4",
+            "offset",
+            "£25,000"
+          ],
+          [
+            "R5",
+            "offer",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "discounted",
+            "outstanding - part(outstanding, discount_pct)",
+            "£360,000",
+            "R2, R3"
+          ],
+          [
+            "benchmark",
+            "paid_due + discounted - offset",
+            "£460,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "difference",
+            "offer - benchmark",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-commutation",
+    "variation": "Withhold offer"
+  }
+}

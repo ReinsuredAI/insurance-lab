@@ -1,0 +1,62 @@
+{
+  "profit-share": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "claims": 22000000,
+      "deficit": 2000000,
+      "earned": 40000000,
+      "expenses": 8000000,
+      "participation": 2500
+    },
+    "input_units": {
+      "claims": "GBP minor",
+      "deficit": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "participation": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-profit-share",
+    "variation": "Original case"
+  },
+  "profit-share-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "claims": 31000000,
+      "deficit": 2000000,
+      "earned": 40000000,
+      "expenses": 8000000,
+      "participation": 2500
+    },
+    "input_units": {
+      "claims": "GBP minor",
+      "deficit": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "participation": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-profit-share",
+    "variation": "Change claims only"
+  },
+  "profit-share-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "claims": null,
+      "deficit": 2000000,
+      "earned": 40000000,
+      "expenses": 8000000,
+      "participation": 2500
+    },
+    "input_units": {
+      "claims": "GBP minor",
+      "deficit": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "participation": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-profit-share",
+    "variation": "Withhold claims"
+  }
+}

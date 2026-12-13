@@ -1,0 +1,475 @@
+{
+  "deposit-premium": {
+    "assumptions": "Remove excluded classes before calculating the adjustable premium. Apply the floor before deducting the deposit. A negative balance is an illustrative credit only.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "subject",
+        "formula": "declared - excluded",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000000
+      },
+      {
+        "field": "calculated",
+        "formula": "part(subject, treaty_rate)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 36000000
+      },
+      {
+        "field": "final",
+        "formula": "max(minimum, calculated)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 36000000
+      },
+      {
+        "field": "balance",
+        "formula": "final - deposit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 10000000
+      }
+    ],
+    "headline": "balance = £100,000",
+    "input": {
+      "declared": 1300000000,
+      "deposit": 26000000,
+      "excluded": 100000000,
+      "minimum": 24000000,
+      "treaty_rate": 300
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "deposit": "GBP minor",
+      "excluded": "GBP minor",
+      "minimum": "GBP minor",
+      "treaty_rate": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "deposit-premium",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "declared",
+            "£13,000,000"
+          ],
+          [
+            "R2",
+            "excluded",
+            "£1,000,000"
+          ],
+          [
+            "R3",
+            "treaty rate",
+            "3%"
+          ],
+          [
+            "R4",
+            "minimum",
+            "£240,000"
+          ],
+          [
+            "R5",
+            "deposit",
+            "£260,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "subject",
+            "declared - excluded",
+            "£12,000,000",
+            "R1, R2"
+          ],
+          [
+            "calculated",
+            "part(subject, treaty_rate)",
+            "£360,000",
+            "R1, R2, R3"
+          ],
+          [
+            "final",
+            "max(minimum, calculated)",
+            "£360,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "balance",
+            "final - deposit",
+            "£100,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "adjust-deposit-premium",
+    "variation": "Original case"
+  },
+  "deposit-premium-changed": {
+    "assumptions": "Remove excluded classes before calculating the adjustable premium. Apply the floor before deducting the deposit. A negative balance is an illustrative credit only.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "subject",
+        "formula": "declared - excluded",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 600000000
+      },
+      {
+        "field": "calculated",
+        "formula": "part(subject, treaty_rate)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 18000000
+      },
+      {
+        "field": "final",
+        "formula": "max(minimum, calculated)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 24000000
+      },
+      {
+        "field": "balance",
+        "formula": "final - deposit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": -2000000
+      }
+    ],
+    "headline": "balance = −£20,000",
+    "input": {
+      "declared": 700000000,
+      "deposit": 26000000,
+      "excluded": 100000000,
+      "minimum": 24000000,
+      "treaty_rate": 300
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "deposit": "GBP minor",
+      "excluded": "GBP minor",
+      "minimum": "GBP minor",
+      "treaty_rate": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "deposit-premium-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "declared",
+            "£7,000,000"
+          ],
+          [
+            "R2",
+            "excluded",
+            "£1,000,000"
+          ],
+          [
+            "R3",
+            "treaty rate",
+            "3%"
+          ],
+          [
+            "R4",
+            "minimum",
+            "£240,000"
+          ],
+          [
+            "R5",
+            "deposit",
+            "£260,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "subject",
+            "declared - excluded",
+            "£6,000,000",
+            "R1, R2"
+          ],
+          [
+            "calculated",
+            "part(subject, treaty_rate)",
+            "£180,000",
+            "R1, R2, R3"
+          ],
+          [
+            "final",
+            "max(minimum, calculated)",
+            "£240,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "balance",
+            "final - deposit",
+            "−£20,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "adjust-deposit-premium",
+    "variation": "Change declared only"
+  },
+  "deposit-premium-missing": {
+    "assumptions": "Remove excluded classes before calculating the adjustable premium. Apply the floor before deducting the deposit. A negative balance is an illustrative credit only.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "declared"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "subject",
+        "formula": "declared - excluded",
+        "reason": "Confirm declared in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "calculated",
+        "formula": "part(subject, treaty_rate)",
+        "reason": "Confirm declared in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "final",
+        "formula": "max(minimum, calculated)",
+        "reason": "Confirm declared in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "balance",
+        "formula": "final - deposit",
+        "reason": "Confirm declared in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm declared in R1 before calculating.",
+    "input": {
+      "declared": null,
+      "deposit": 26000000,
+      "excluded": 100000000,
+      "minimum": 24000000,
+      "treaty_rate": 300
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "deposit": "GBP minor",
+      "excluded": "GBP minor",
+      "minimum": "GBP minor",
+      "treaty_rate": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "deposit-premium-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "declared",
+            "Missing"
+          ],
+          [
+            "R2",
+            "excluded",
+            "£1,000,000"
+          ],
+          [
+            "R3",
+            "treaty rate",
+            "3%"
+          ],
+          [
+            "R4",
+            "minimum",
+            "£240,000"
+          ],
+          [
+            "R5",
+            "deposit",
+            "£260,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "subject",
+            "declared - excluded",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "calculated",
+            "part(subject, treaty_rate)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "final",
+            "max(minimum, calculated)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "balance",
+            "final - deposit",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "adjust-deposit-premium",
+    "variation": "Withhold declared"
+  }
+}

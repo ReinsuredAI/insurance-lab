@@ -1,0 +1,343 @@
+{
+  "subjectivities": {
+    "assumptions": "One condition has both acceptance and a waiver. Count that condition once. Submitted evidence alone never clears a condition. No binding decision follows.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "distinct_clearances",
+        "formula": "accepted + waivers - both",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 6
+      },
+      {
+        "field": "not_cleared",
+        "formula": "max(0, mandatory - distinct_clearances)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 2
+      }
+    ],
+    "headline": "not cleared = 2",
+    "input": {
+      "accepted": 4,
+      "both": 1,
+      "mandatory": 8,
+      "waivers": 3
+    },
+    "input_units": {
+      "accepted": "count",
+      "both": "count",
+      "mandatory": "count",
+      "waivers": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "subjectivities",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "mandatory",
+            "8"
+          ],
+          [
+            "R2",
+            "accepted",
+            "4"
+          ],
+          [
+            "R3",
+            "waivers",
+            "3"
+          ],
+          [
+            "R4",
+            "both",
+            "1"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "distinct clearances",
+            "accepted + waivers - both",
+            "6",
+            "R2, R3, R4"
+          ],
+          [
+            "not cleared",
+            "max(0, mandatory - distinct_clearances)",
+            "2",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "track-subjectivities",
+    "variation": "Original case"
+  },
+  "subjectivities-changed": {
+    "assumptions": "One condition has both acceptance and a waiver. Count that condition once. Submitted evidence alone never clears a condition. No binding decision follows.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "distinct_clearances",
+        "formula": "accepted + waivers - both",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 8
+      },
+      {
+        "field": "not_cleared",
+        "formula": "max(0, mandatory - distinct_clearances)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "not cleared = 0",
+    "input": {
+      "accepted": 4,
+      "both": 1,
+      "mandatory": 8,
+      "waivers": 5
+    },
+    "input_units": {
+      "accepted": "count",
+      "both": "count",
+      "mandatory": "count",
+      "waivers": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "subjectivities-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "mandatory",
+            "8"
+          ],
+          [
+            "R2",
+            "accepted",
+            "4"
+          ],
+          [
+            "R3",
+            "waivers",
+            "5"
+          ],
+          [
+            "R4",
+            "both",
+            "1"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "distinct clearances",
+            "accepted + waivers - both",
+            "8",
+            "R2, R3, R4"
+          ],
+          [
+            "not cleared",
+            "max(0, mandatory - distinct_clearances)",
+            "0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "track-subjectivities",
+    "variation": "Change waivers only"
+  },
+  "subjectivities-missing": {
+    "assumptions": "One condition has both acceptance and a waiver. Count that condition once. Submitted evidence alone never clears a condition. No binding decision follows.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "waivers"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "distinct_clearances",
+        "formula": "accepted + waivers - both",
+        "reason": "Confirm waivers in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "not_cleared",
+        "formula": "max(0, mandatory - distinct_clearances)",
+        "reason": "Confirm waivers in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm waivers in R3 before calculating.",
+    "input": {
+      "accepted": 4,
+      "both": 1,
+      "mandatory": 8,
+      "waivers": null
+    },
+    "input_units": {
+      "accepted": "count",
+      "both": "count",
+      "mandatory": "count",
+      "waivers": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "subjectivities-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "mandatory",
+            "8"
+          ],
+          [
+            "R2",
+            "accepted",
+            "4"
+          ],
+          [
+            "R3",
+            "waivers",
+            "Missing"
+          ],
+          [
+            "R4",
+            "both",
+            "1"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "distinct clearances",
+            "accepted + waivers - both",
+            "Withheld",
+            "R2, R3, R4"
+          ],
+          [
+            "not cleared",
+            "max(0, mandatory - distinct_clearances)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "track-subjectivities",
+    "variation": "Withhold waivers"
+  }
+}

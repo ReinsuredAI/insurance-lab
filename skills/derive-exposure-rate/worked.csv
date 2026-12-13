@@ -1,0 +1,18 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+derive-exposure-rate,1.0.1,exposure-rate,complete,Fictional source records,1,Source,R1
+derive-exposure-rate,1.0.1,exposure-rate,complete,Fictional source records,1,Field,invoice
+derive-exposure-rate,1.0.1,exposure-rate,complete,Fictional source records,1,Value,"£25,400"
+derive-exposure-rate,1.0.1,exposure-rate,complete,Fictional source records,2,Source,R2
+derive-exposure-rate,1.0.1,exposure-rate,complete,Fictional source records,2,Field,fee
+derive-exposure-rate,1.0.1,exposure-rate,complete,Fictional source records,2,Value,£400
+derive-exposure-rate,1.0.1,exposure-rate,complete,Fictional source records,3,Source,R3
+derive-exposure-rate,1.0.1,exposure-rate,complete,Fictional source records,3,Field,declared
+derive-exposure-rate,1.0.1,exposure-rate,complete,Fictional source records,3,Value,"£5,000,000"
+derive-exposure-rate,1.0.1,exposure-rate,complete,Calculation trace,1,Step,risk premium
+derive-exposure-rate,1.0.1,exposure-rate,complete,Calculation trace,1,Rule,invoice - fee
+derive-exposure-rate,1.0.1,exposure-rate,complete,Calculation trace,1,Result,"£25,000"
+derive-exposure-rate,1.0.1,exposure-rate,complete,Calculation trace,1,Evidence,"R1, R2"
+derive-exposure-rate,1.0.1,exposure-rate,complete,Calculation trace,2,Step,per thousand
+derive-exposure-rate,1.0.1,exposure-rate,complete,Calculation trace,2,Rule,"pro(risk_premium, 100000, declared)"
+derive-exposure-rate,1.0.1,exposure-rate,complete,Calculation trace,2,Result,£5
+derive-exposure-rate,1.0.1,exposure-rate,complete,Calculation trace,2,Evidence,"R1, R2, R3"

@@ -1,0 +1,56 @@
+{
+  "signed-lines": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "follow_a": 3000,
+      "follow_b": 2000,
+      "lead": 4500,
+      "order": 10000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "lead": "basis points",
+      "order": "basis points"
+    },
+    "synthetic": true,
+    "task": "reconcile-signed-lines",
+    "variation": "Original case"
+  },
+  "signed-lines-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "follow_a": 3000,
+      "follow_b": 2500,
+      "lead": 4500,
+      "order": 10000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "lead": "basis points",
+      "order": "basis points"
+    },
+    "synthetic": true,
+    "task": "reconcile-signed-lines",
+    "variation": "Change follow b only"
+  },
+  "signed-lines-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "follow_a": 3000,
+      "follow_b": null,
+      "lead": 4500,
+      "order": 10000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "lead": "basis points",
+      "order": "basis points"
+    },
+    "synthetic": true,
+    "task": "reconcile-signed-lines",
+    "variation": "Withhold follow b"
+  }
+}

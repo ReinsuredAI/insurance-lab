@@ -1,0 +1,56 @@
+{
+  "binder-capacity": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cancellations": 7000000,
+      "cap": 500000000,
+      "new_business": 55000000,
+      "prior_written": 460000000
+    },
+    "input_units": {
+      "cancellations": "GBP minor",
+      "cap": "GBP minor",
+      "new_business": "GBP minor",
+      "prior_written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-binder-capacity",
+    "variation": "Original case"
+  },
+  "binder-capacity-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cancellations": 7000000,
+      "cap": 500000000,
+      "new_business": 42000000,
+      "prior_written": 460000000
+    },
+    "input_units": {
+      "cancellations": "GBP minor",
+      "cap": "GBP minor",
+      "new_business": "GBP minor",
+      "prior_written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-binder-capacity",
+    "variation": "Change new business only"
+  },
+  "binder-capacity-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cancellations": 7000000,
+      "cap": 500000000,
+      "new_business": null,
+      "prior_written": 460000000
+    },
+    "input_units": {
+      "cancellations": "GBP minor",
+      "cap": "GBP minor",
+      "new_business": "GBP minor",
+      "prior_written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-binder-capacity",
+    "variation": "Withhold new business"
+  }
+}

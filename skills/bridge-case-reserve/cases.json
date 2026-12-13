@@ -1,0 +1,50 @@
+{
+  "case-reserve": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "opening_outstanding": 12000000,
+      "paid_to_date": 9000000,
+      "revised_ultimate": 18000000
+    },
+    "input_units": {
+      "opening_outstanding": "GBP minor",
+      "paid_to_date": "GBP minor",
+      "revised_ultimate": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "bridge-case-reserve",
+    "variation": "Original case"
+  },
+  "case-reserve-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "opening_outstanding": 12000000,
+      "paid_to_date": 9000000,
+      "revised_ultimate": 21000000
+    },
+    "input_units": {
+      "opening_outstanding": "GBP minor",
+      "paid_to_date": "GBP minor",
+      "revised_ultimate": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "bridge-case-reserve",
+    "variation": "Change revised ultimate only"
+  },
+  "case-reserve-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "opening_outstanding": 12000000,
+      "paid_to_date": 9000000,
+      "revised_ultimate": null
+    },
+    "input_units": {
+      "opening_outstanding": "GBP minor",
+      "paid_to_date": "GBP minor",
+      "revised_ultimate": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "bridge-case-reserve",
+    "variation": "Withhold revised ultimate"
+  }
+}

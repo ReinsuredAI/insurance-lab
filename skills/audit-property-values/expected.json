@@ -1,0 +1,394 @@
+{
+  "property-values": {
+    "assumptions": "One site has three non-overlapping property classes. Compare like valuations only. A matching total does not verify individual asset identities.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "material_damage",
+        "formula": "buildings + stock",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 83000000
+      },
+      {
+        "field": "scheduled",
+        "formula": "material_damage + equipment",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 90000000
+      },
+      {
+        "field": "shortfall",
+        "formula": "max(0, scheduled - declared)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 7000000
+      }
+    ],
+    "headline": "shortfall = £70,000",
+    "input": {
+      "buildings": 65000000,
+      "declared": 83000000,
+      "equipment": 7000000,
+      "stock": 18000000
+    },
+    "input_units": {
+      "buildings": "GBP minor",
+      "declared": "GBP minor",
+      "equipment": "GBP minor",
+      "stock": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "property-values",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "buildings",
+            "£650,000"
+          ],
+          [
+            "R2",
+            "stock",
+            "£180,000"
+          ],
+          [
+            "R3",
+            "equipment",
+            "£70,000"
+          ],
+          [
+            "R4",
+            "declared",
+            "£830,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "material damage",
+            "buildings + stock",
+            "£830,000",
+            "R1, R2"
+          ],
+          [
+            "scheduled",
+            "material_damage + equipment",
+            "£900,000",
+            "R1, R2, R3"
+          ],
+          [
+            "shortfall",
+            "max(0, scheduled - declared)",
+            "£70,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-property-values",
+    "variation": "Original case"
+  },
+  "property-values-changed": {
+    "assumptions": "One site has three non-overlapping property classes. Compare like valuations only. A matching total does not verify individual asset identities.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "material_damage",
+        "formula": "buildings + stock",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 83000000
+      },
+      {
+        "field": "scheduled",
+        "formula": "material_damage + equipment",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 90000000
+      },
+      {
+        "field": "shortfall",
+        "formula": "max(0, scheduled - declared)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "shortfall = £0",
+    "input": {
+      "buildings": 65000000,
+      "declared": 90000000,
+      "equipment": 7000000,
+      "stock": 18000000
+    },
+    "input_units": {
+      "buildings": "GBP minor",
+      "declared": "GBP minor",
+      "equipment": "GBP minor",
+      "stock": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "property-values-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "buildings",
+            "£650,000"
+          ],
+          [
+            "R2",
+            "stock",
+            "£180,000"
+          ],
+          [
+            "R3",
+            "equipment",
+            "£70,000"
+          ],
+          [
+            "R4",
+            "declared",
+            "£900,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "material damage",
+            "buildings + stock",
+            "£830,000",
+            "R1, R2"
+          ],
+          [
+            "scheduled",
+            "material_damage + equipment",
+            "£900,000",
+            "R1, R2, R3"
+          ],
+          [
+            "shortfall",
+            "max(0, scheduled - declared)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-property-values",
+    "variation": "Change declared only"
+  },
+  "property-values-missing": {
+    "assumptions": "One site has three non-overlapping property classes. Compare like valuations only. A matching total does not verify individual asset identities.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "declared"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "material_damage",
+        "formula": "buildings + stock",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 83000000
+      },
+      {
+        "field": "scheduled",
+        "formula": "material_damage + equipment",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 90000000
+      },
+      {
+        "field": "shortfall",
+        "formula": "max(0, scheduled - declared)",
+        "reason": "Confirm declared in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm declared in R4 before calculating.",
+    "input": {
+      "buildings": 65000000,
+      "declared": null,
+      "equipment": 7000000,
+      "stock": 18000000
+    },
+    "input_units": {
+      "buildings": "GBP minor",
+      "declared": "GBP minor",
+      "equipment": "GBP minor",
+      "stock": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "property-values-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "buildings",
+            "£650,000"
+          ],
+          [
+            "R2",
+            "stock",
+            "£180,000"
+          ],
+          [
+            "R3",
+            "equipment",
+            "£70,000"
+          ],
+          [
+            "R4",
+            "declared",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "material damage",
+            "buildings + stock",
+            "£830,000",
+            "R1, R2"
+          ],
+          [
+            "scheduled",
+            "material_damage + equipment",
+            "£900,000",
+            "R1, R2, R3"
+          ],
+          [
+            "shortfall",
+            "max(0, scheduled - declared)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-property-values",
+    "variation": "Withhold declared"
+  }
+}

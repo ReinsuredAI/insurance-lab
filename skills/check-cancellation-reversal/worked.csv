@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Fictional source records,1,Source,R1
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Fictional source records,1,Field,original
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Fictional source records,1,Value,"£12,000"
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Fictional source records,2,Source,R2
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Fictional source records,2,Field,cancellation
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Fictional source records,2,Value,"−£4,200"
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Fictional source records,3,Source,R3
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Fictional source records,3,Field,reinstatement
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Fictional source records,3,Value,"£3,900"
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,1,Step,net change
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,1,Rule,cancellation + reinstatement
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,1,Result,−£300
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,1,Evidence,"R2, R3"
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,2,Step,revised premium
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,2,Rule,original + net_change
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,2,Result,"£11,700"
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,3,Step,unreversed
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,3,Rule,original - revised_premium
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,3,Result,£300
+check-cancellation-reversal,1.0.1,cancellation-reversal,complete,Calculation trace,3,Evidence,"R1, R2, R3"

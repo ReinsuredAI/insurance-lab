@@ -1,0 +1,56 @@
+{
+  "commission-clawback": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "initial_premium": 3000000,
+      "original_commission": 450000,
+      "protected_fee": 30000,
+      "return_premium": 1200000
+    },
+    "input_units": {
+      "initial_premium": "GBP minor",
+      "original_commission": "GBP minor",
+      "protected_fee": "GBP minor",
+      "return_premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-commission-clawback",
+    "variation": "Original case"
+  },
+  "commission-clawback-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "initial_premium": 3000000,
+      "original_commission": 450000,
+      "protected_fee": 30000,
+      "return_premium": 3000000
+    },
+    "input_units": {
+      "initial_premium": "GBP minor",
+      "original_commission": "GBP minor",
+      "protected_fee": "GBP minor",
+      "return_premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-commission-clawback",
+    "variation": "Change return premium only"
+  },
+  "commission-clawback-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "initial_premium": 3000000,
+      "original_commission": 450000,
+      "protected_fee": 30000,
+      "return_premium": null
+    },
+    "input_units": {
+      "initial_premium": "GBP minor",
+      "original_commission": "GBP minor",
+      "protected_fee": "GBP minor",
+      "return_premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-commission-clawback",
+    "variation": "Withhold return premium"
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "quota-share": {
+    "assumptions": "The fixed charge stays with the cedent. Apply the treaty share only to subject premium and reconcile gross to retained plus ceded.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "subject",
+        "formula": "gross - charge",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 10000000
+      },
+      {
+        "field": "ceded",
+        "formula": "part(subject, share_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 4000000
+      },
+      {
+        "field": "retained_premium",
+        "formula": "gross - ceded",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 6500000
+      }
+    ],
+    "headline": "retained premium = £65,000",
+    "input": {
+      "charge": 500000,
+      "gross": 10500000,
+      "share_pct": 4000
+    },
+    "input_units": {
+      "charge": "GBP minor",
+      "gross": "GBP minor",
+      "share_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "quota-share",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross",
+            "£105,000"
+          ],
+          [
+            "R2",
+            "charge",
+            "£5,000"
+          ],
+          [
+            "R3",
+            "share pct",
+            "40%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "subject",
+            "gross - charge",
+            "£100,000",
+            "R1, R2"
+          ],
+          [
+            "ceded",
+            "part(subject, share_pct)",
+            "£40,000",
+            "R1, R2, R3"
+          ],
+          [
+            "retained premium",
+            "gross - ceded",
+            "£65,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-quota-share",
+    "variation": "Original case"
+  },
+  "quota-share-changed": {
+    "assumptions": "The fixed charge stays with the cedent. Apply the treaty share only to subject premium and reconcile gross to retained plus ceded.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "subject",
+        "formula": "gross - charge",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 10000000
+      },
+      {
+        "field": "ceded",
+        "formula": "part(subject, share_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "retained_premium",
+        "formula": "gross - ceded",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 10500000
+      }
+    ],
+    "headline": "retained premium = £105,000",
+    "input": {
+      "charge": 500000,
+      "gross": 10500000,
+      "share_pct": 0
+    },
+    "input_units": {
+      "charge": "GBP minor",
+      "gross": "GBP minor",
+      "share_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "quota-share-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross",
+            "£105,000"
+          ],
+          [
+            "R2",
+            "charge",
+            "£5,000"
+          ],
+          [
+            "R3",
+            "share pct",
+            "0%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "subject",
+            "gross - charge",
+            "£100,000",
+            "R1, R2"
+          ],
+          [
+            "ceded",
+            "part(subject, share_pct)",
+            "£0",
+            "R1, R2, R3"
+          ],
+          [
+            "retained premium",
+            "gross - ceded",
+            "£105,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-quota-share",
+    "variation": "Change share pct only"
+  },
+  "quota-share-missing": {
+    "assumptions": "The fixed charge stays with the cedent. Apply the treaty share only to subject premium and reconcile gross to retained plus ceded.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "share_pct"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "subject",
+        "formula": "gross - charge",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 10000000
+      },
+      {
+        "field": "ceded",
+        "formula": "part(subject, share_pct)",
+        "reason": "Confirm share pct in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "retained_premium",
+        "formula": "gross - ceded",
+        "reason": "Confirm share pct in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm share pct in R3 before calculating.",
+    "input": {
+      "charge": 500000,
+      "gross": 10500000,
+      "share_pct": null
+    },
+    "input_units": {
+      "charge": "GBP minor",
+      "gross": "GBP minor",
+      "share_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "quota-share-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross",
+            "£105,000"
+          ],
+          [
+            "R2",
+            "charge",
+            "£5,000"
+          ],
+          [
+            "R3",
+            "share pct",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "subject",
+            "gross - charge",
+            "£100,000",
+            "R1, R2"
+          ],
+          [
+            "ceded",
+            "part(subject, share_pct)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "retained premium",
+            "gross - ceded",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-quota-share",
+    "variation": "Withhold share pct"
+  }
+}

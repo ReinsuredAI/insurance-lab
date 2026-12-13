@@ -1,0 +1,18 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-property-indexation,1.0.1,property-indexation,complete,Fictional source records,1,Source,R1
+check-property-indexation,1.0.1,property-indexation,complete,Fictional source records,1,Field,original limit
+check-property-indexation,1.0.1,property-indexation,complete,Fictional source records,1,Value,"£800,000"
+check-property-indexation,1.0.1,property-indexation,complete,Fictional source records,2,Source,R2
+check-property-indexation,1.0.1,property-indexation,complete,Fictional source records,2,Field,start index
+check-property-indexation,1.0.1,property-indexation,complete,Fictional source records,2,Value,125
+check-property-indexation,1.0.1,property-indexation,complete,Fictional source records,3,Source,R3
+check-property-indexation,1.0.1,property-indexation,complete,Fictional source records,3,Field,end index
+check-property-indexation,1.0.1,property-indexation,complete,Fictional source records,3,Value,140
+check-property-indexation,1.0.1,property-indexation,complete,Calculation trace,1,Step,indexed limit
+check-property-indexation,1.0.1,property-indexation,complete,Calculation trace,1,Rule,"pro(original_limit, end_index, start_index)"
+check-property-indexation,1.0.1,property-indexation,complete,Calculation trace,1,Result,"£896,000"
+check-property-indexation,1.0.1,property-indexation,complete,Calculation trace,1,Evidence,"R1, R2, R3"
+check-property-indexation,1.0.1,property-indexation,complete,Calculation trace,2,Step,movement
+check-property-indexation,1.0.1,property-indexation,complete,Calculation trace,2,Rule,indexed_limit - original_limit
+check-property-indexation,1.0.1,property-indexation,complete,Calculation trace,2,Result,"£96,000"
+check-property-indexation,1.0.1,property-indexation,complete,Calculation trace,2,Evidence,"R1, R2, R3"

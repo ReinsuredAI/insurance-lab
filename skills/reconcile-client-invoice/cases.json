@@ -1,0 +1,62 @@
+{
+  "client-invoice": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "billed": 7450000,
+      "charge_pct": 500,
+      "credit": 100000,
+      "fee": 150000,
+      "premium": 7000000
+    },
+    "input_units": {
+      "billed": "GBP minor",
+      "charge_pct": "basis points",
+      "credit": "GBP minor",
+      "fee": "GBP minor",
+      "premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-client-invoice",
+    "variation": "Original case"
+  },
+  "client-invoice-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "billed": 7400000,
+      "charge_pct": 500,
+      "credit": 100000,
+      "fee": 150000,
+      "premium": 7000000
+    },
+    "input_units": {
+      "billed": "GBP minor",
+      "charge_pct": "basis points",
+      "credit": "GBP minor",
+      "fee": "GBP minor",
+      "premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-client-invoice",
+    "variation": "Change billed only"
+  },
+  "client-invoice-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "billed": null,
+      "charge_pct": 500,
+      "credit": 100000,
+      "fee": 150000,
+      "premium": 7000000
+    },
+    "input_units": {
+      "billed": "GBP minor",
+      "charge_pct": "basis points",
+      "credit": "GBP minor",
+      "fee": "GBP minor",
+      "premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-client-invoice",
+    "variation": "Withhold billed"
+  }
+}

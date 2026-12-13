@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Fictional source records,1,Source,R1
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Fictional source records,1,Field,foreign units
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Fictional source records,1,Value,"100,000"
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Fictional source records,2,Source,R2
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Fictional source records,2,Field,old pence
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Fictional source records,2,Value,78
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Fictional source records,3,Source,R3
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Fictional source records,3,Field,new pence
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Fictional source records,3,Value,81
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,1,Step,old gbp
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,1,Rule,foreign_units * old_pence
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,1,Result,"£78,000"
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,1,Evidence,"R1, R2"
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,2,Step,new gbp
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,2,Rule,foreign_units * new_pence
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,2,Result,"£81,000"
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,2,Evidence,"R1, R3"
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,3,Step,fx movement
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,3,Rule,new_gbp - old_gbp
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,3,Result,"£3,000"
+bridge-foreign-quote,1.0.1,foreign-quote,complete,Calculation trace,3,Evidence,"R1, R2, R3"

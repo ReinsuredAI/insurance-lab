@@ -1,0 +1,370 @@
+{
+  "claims-development": {
+    "assumptions": "Use one positive historical cohort and apply the unrounded factor once. No tail or reserve recommendation. Keep valuation ages aligned.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "development",
+        "formula": "rate(prior_late, prior_early)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 12500
+      },
+      {
+        "field": "projected",
+        "formula": "pro(current_early, prior_late, prior_early)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 40000000
+      },
+      {
+        "field": "increment",
+        "formula": "projected - current_early",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 8000000
+      }
+    ],
+    "headline": "increment = £80,000",
+    "input": {
+      "current_early": 32000000,
+      "prior_early": 40000000,
+      "prior_late": 50000000
+    },
+    "input_units": {
+      "current_early": "GBP minor",
+      "prior_early": "GBP minor",
+      "prior_late": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-development",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "prior early",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "prior late",
+            "£500,000"
+          ],
+          [
+            "R3",
+            "current early",
+            "£320,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "development",
+            "rate(prior_late, prior_early)",
+            "125%",
+            "R1, R2"
+          ],
+          [
+            "projected",
+            "pro(current_early, prior_late, prior_early)",
+            "£400,000",
+            "R1, R2, R3"
+          ],
+          [
+            "increment",
+            "projected - current_early",
+            "£80,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-claims-development",
+    "variation": "Original case"
+  },
+  "claims-development-changed": {
+    "assumptions": "Use one positive historical cohort and apply the unrounded factor once. No tail or reserve recommendation. Keep valuation ages aligned.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "development",
+        "formula": "rate(prior_late, prior_early)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 12500
+      },
+      {
+        "field": "projected",
+        "formula": "pro(current_early, prior_late, prior_early)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "increment",
+        "formula": "projected - current_early",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "increment = £0",
+    "input": {
+      "current_early": 0,
+      "prior_early": 40000000,
+      "prior_late": 50000000
+    },
+    "input_units": {
+      "current_early": "GBP minor",
+      "prior_early": "GBP minor",
+      "prior_late": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-development-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "prior early",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "prior late",
+            "£500,000"
+          ],
+          [
+            "R3",
+            "current early",
+            "£0"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "development",
+            "rate(prior_late, prior_early)",
+            "125%",
+            "R1, R2"
+          ],
+          [
+            "projected",
+            "pro(current_early, prior_late, prior_early)",
+            "£0",
+            "R1, R2, R3"
+          ],
+          [
+            "increment",
+            "projected - current_early",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-claims-development",
+    "variation": "Change current early only"
+  },
+  "claims-development-missing": {
+    "assumptions": "Use one positive historical cohort and apply the unrounded factor once. No tail or reserve recommendation. Keep valuation ages aligned.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "current_early"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "development",
+        "formula": "rate(prior_late, prior_early)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 12500
+      },
+      {
+        "field": "projected",
+        "formula": "pro(current_early, prior_late, prior_early)",
+        "reason": "Confirm current early in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "increment",
+        "formula": "projected - current_early",
+        "reason": "Confirm current early in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm current early in R3 before calculating.",
+    "input": {
+      "current_early": null,
+      "prior_early": 40000000,
+      "prior_late": 50000000
+    },
+    "input_units": {
+      "current_early": "GBP minor",
+      "prior_early": "GBP minor",
+      "prior_late": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-development-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "prior early",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "prior late",
+            "£500,000"
+          ],
+          [
+            "R3",
+            "current early",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "development",
+            "rate(prior_late, prior_early)",
+            "125%",
+            "R1, R2"
+          ],
+          [
+            "projected",
+            "pro(current_early, prior_late, prior_early)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "increment",
+            "projected - current_early",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-claims-development",
+    "variation": "Withhold current early"
+  }
+}

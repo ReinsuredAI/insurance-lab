@@ -1,0 +1,391 @@
+{
+  "blended-premium": {
+    "assumptions": "Both quotes price 100% of the same layer. Weight once by participation. Stop for differing limits or inconsistent terms.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "cost_a",
+        "formula": "part(quote_a, share_a)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 7200000
+      },
+      {
+        "field": "cost_b",
+        "formula": "part(quote_b, share_b)",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 6000000
+      },
+      {
+        "field": "blended",
+        "formula": "cost_a + cost_b",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 13200000
+      }
+    ],
+    "headline": "blended = £132,000",
+    "input": {
+      "quote_a": 12000000,
+      "quote_b": 15000000,
+      "share_a": 6000,
+      "share_b": 4000
+    },
+    "input_units": {
+      "quote_a": "GBP minor",
+      "quote_b": "GBP minor",
+      "share_a": "basis points",
+      "share_b": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "blended-premium",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "quote a",
+            "£120,000"
+          ],
+          [
+            "R2",
+            "share a",
+            "60%"
+          ],
+          [
+            "R3",
+            "quote b",
+            "£150,000"
+          ],
+          [
+            "R4",
+            "share b",
+            "40%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "cost a",
+            "part(quote_a, share_a)",
+            "£72,000",
+            "R1, R2"
+          ],
+          [
+            "cost b",
+            "part(quote_b, share_b)",
+            "£60,000",
+            "R3, R4"
+          ],
+          [
+            "blended",
+            "cost_a + cost_b",
+            "£132,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-blended-premium",
+    "variation": "Original case"
+  },
+  "blended-premium-changed": {
+    "assumptions": "Both quotes price 100% of the same layer. Weight once by participation. Stop for differing limits or inconsistent terms.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "cost_a",
+        "formula": "part(quote_a, share_a)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 7200000
+      },
+      {
+        "field": "cost_b",
+        "formula": "part(quote_b, share_b)",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 4800000
+      },
+      {
+        "field": "blended",
+        "formula": "cost_a + cost_b",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 12000000
+      }
+    ],
+    "headline": "blended = £120,000",
+    "input": {
+      "quote_a": 12000000,
+      "quote_b": 12000000,
+      "share_a": 6000,
+      "share_b": 4000
+    },
+    "input_units": {
+      "quote_a": "GBP minor",
+      "quote_b": "GBP minor",
+      "share_a": "basis points",
+      "share_b": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "blended-premium-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "quote a",
+            "£120,000"
+          ],
+          [
+            "R2",
+            "share a",
+            "60%"
+          ],
+          [
+            "R3",
+            "quote b",
+            "£120,000"
+          ],
+          [
+            "R4",
+            "share b",
+            "40%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "cost a",
+            "part(quote_a, share_a)",
+            "£72,000",
+            "R1, R2"
+          ],
+          [
+            "cost b",
+            "part(quote_b, share_b)",
+            "£48,000",
+            "R3, R4"
+          ],
+          [
+            "blended",
+            "cost_a + cost_b",
+            "£120,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-blended-premium",
+    "variation": "Change quote b only"
+  },
+  "blended-premium-missing": {
+    "assumptions": "Both quotes price 100% of the same layer. Weight once by participation. Stop for differing limits or inconsistent terms.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "quote_b"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "cost_a",
+        "formula": "part(quote_a, share_a)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 7200000
+      },
+      {
+        "field": "cost_b",
+        "formula": "part(quote_b, share_b)",
+        "reason": "Confirm quote b in R3 before calculating.",
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "blended",
+        "formula": "cost_a + cost_b",
+        "reason": "Confirm quote b in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm quote b in R3 before calculating.",
+    "input": {
+      "quote_a": 12000000,
+      "quote_b": null,
+      "share_a": 6000,
+      "share_b": 4000
+    },
+    "input_units": {
+      "quote_a": "GBP minor",
+      "quote_b": "GBP minor",
+      "share_a": "basis points",
+      "share_b": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "blended-premium-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "quote a",
+            "£120,000"
+          ],
+          [
+            "R2",
+            "share a",
+            "60%"
+          ],
+          [
+            "R3",
+            "quote b",
+            "Missing"
+          ],
+          [
+            "R4",
+            "share b",
+            "40%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "cost a",
+            "part(quote_a, share_a)",
+            "£72,000",
+            "R1, R2"
+          ],
+          [
+            "cost b",
+            "part(quote_b, share_b)",
+            "Withheld",
+            "R3, R4"
+          ],
+          [
+            "blended",
+            "cost_a + cost_b",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-blended-premium",
+    "variation": "Withhold quote b"
+  }
+}

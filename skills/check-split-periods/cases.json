@@ -1,0 +1,56 @@
+{
+  "split-periods": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cutoff_day": 30,
+      "first_day": 27,
+      "last_day": 34,
+      "premium": 800000
+    },
+    "input_units": {
+      "cutoff_day": "count",
+      "first_day": "count",
+      "last_day": "count",
+      "premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-split-periods",
+    "variation": "Original case"
+  },
+  "split-periods-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cutoff_day": 34,
+      "first_day": 27,
+      "last_day": 34,
+      "premium": 800000
+    },
+    "input_units": {
+      "cutoff_day": "count",
+      "first_day": "count",
+      "last_day": "count",
+      "premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-split-periods",
+    "variation": "Change cutoff day only"
+  },
+  "split-periods-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cutoff_day": null,
+      "first_day": 27,
+      "last_day": 34,
+      "premium": 800000
+    },
+    "input_units": {
+      "cutoff_day": "count",
+      "first_day": "count",
+      "last_day": "count",
+      "premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-split-periods",
+    "variation": "Withhold cutoff day"
+  }
+}

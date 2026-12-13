@@ -1,0 +1,424 @@
+{
+  "claims-fund": {
+    "assumptions": "Use cleared cash only. Outstanding reserves do not draw on this cash float. Never instruct a transfer.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "after_claims",
+        "formula": "opening - payments + recoveries",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 5500000
+      },
+      {
+        "field": "closing",
+        "formula": "after_claims + cash_added",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 7000000
+      },
+      {
+        "field": "top_up",
+        "formula": "max(0, target - closing)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 3000000
+      }
+    ],
+    "headline": "top up = £30,000",
+    "input": {
+      "cash_added": 1500000,
+      "opening": 10000000,
+      "payments": 5400000,
+      "recoveries": 900000,
+      "target": 10000000
+    },
+    "input_units": {
+      "cash_added": "GBP minor",
+      "opening": "GBP minor",
+      "payments": "GBP minor",
+      "recoveries": "GBP minor",
+      "target": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-fund",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening",
+            "£100,000"
+          ],
+          [
+            "R2",
+            "payments",
+            "£54,000"
+          ],
+          [
+            "R3",
+            "recoveries",
+            "£9,000"
+          ],
+          [
+            "R4",
+            "cash added",
+            "£15,000"
+          ],
+          [
+            "R5",
+            "target",
+            "£100,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "after claims",
+            "opening - payments + recoveries",
+            "£55,000",
+            "R1, R2, R3"
+          ],
+          [
+            "closing",
+            "after_claims + cash_added",
+            "£70,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "top up",
+            "max(0, target - closing)",
+            "£30,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-claims-fund",
+    "variation": "Original case"
+  },
+  "claims-fund-changed": {
+    "assumptions": "Use cleared cash only. Outstanding reserves do not draw on this cash float. Never instruct a transfer.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "after_claims",
+        "formula": "opening - payments + recoveries",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 5500000
+      },
+      {
+        "field": "closing",
+        "formula": "after_claims + cash_added",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 10000000
+      },
+      {
+        "field": "top_up",
+        "formula": "max(0, target - closing)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "top up = £0",
+    "input": {
+      "cash_added": 4500000,
+      "opening": 10000000,
+      "payments": 5400000,
+      "recoveries": 900000,
+      "target": 10000000
+    },
+    "input_units": {
+      "cash_added": "GBP minor",
+      "opening": "GBP minor",
+      "payments": "GBP minor",
+      "recoveries": "GBP minor",
+      "target": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-fund-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening",
+            "£100,000"
+          ],
+          [
+            "R2",
+            "payments",
+            "£54,000"
+          ],
+          [
+            "R3",
+            "recoveries",
+            "£9,000"
+          ],
+          [
+            "R4",
+            "cash added",
+            "£45,000"
+          ],
+          [
+            "R5",
+            "target",
+            "£100,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "after claims",
+            "opening - payments + recoveries",
+            "£55,000",
+            "R1, R2, R3"
+          ],
+          [
+            "closing",
+            "after_claims + cash_added",
+            "£100,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "top up",
+            "max(0, target - closing)",
+            "£0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-claims-fund",
+    "variation": "Change cash added only"
+  },
+  "claims-fund-missing": {
+    "assumptions": "Use cleared cash only. Outstanding reserves do not draw on this cash float. Never instruct a transfer.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "cash_added"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "after_claims",
+        "formula": "opening - payments + recoveries",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 5500000
+      },
+      {
+        "field": "closing",
+        "formula": "after_claims + cash_added",
+        "reason": "Confirm cash added in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "top_up",
+        "formula": "max(0, target - closing)",
+        "reason": "Confirm cash added in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm cash added in R4 before calculating.",
+    "input": {
+      "cash_added": null,
+      "opening": 10000000,
+      "payments": 5400000,
+      "recoveries": 900000,
+      "target": 10000000
+    },
+    "input_units": {
+      "cash_added": "GBP minor",
+      "opening": "GBP minor",
+      "payments": "GBP minor",
+      "recoveries": "GBP minor",
+      "target": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-fund-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening",
+            "£100,000"
+          ],
+          [
+            "R2",
+            "payments",
+            "£54,000"
+          ],
+          [
+            "R3",
+            "recoveries",
+            "£9,000"
+          ],
+          [
+            "R4",
+            "cash added",
+            "Missing"
+          ],
+          [
+            "R5",
+            "target",
+            "£100,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "after claims",
+            "opening - payments + recoveries",
+            "£55,000",
+            "R1, R2, R3"
+          ],
+          [
+            "closing",
+            "after_claims + cash_added",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "top up",
+            "max(0, target - closing)",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-claims-fund",
+    "variation": "Withhold cash added"
+  }
+}

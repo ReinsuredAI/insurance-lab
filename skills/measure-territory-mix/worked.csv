@@ -1,0 +1,18 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+measure-territory-mix,1.0.1,territory-mix,complete,Fictional source records,1,Source,R1
+measure-territory-mix,1.0.1,territory-mix,complete,Fictional source records,1,Field,overseas
+measure-territory-mix,1.0.1,territory-mix,complete,Fictional source records,1,Value,"£300,000"
+measure-territory-mix,1.0.1,territory-mix,complete,Fictional source records,2,Source,R2
+measure-territory-mix,1.0.1,territory-mix,complete,Fictional source records,2,Field,domestic
+measure-territory-mix,1.0.1,territory-mix,complete,Fictional source records,2,Value,"£700,000"
+measure-territory-mix,1.0.1,territory-mix,complete,Fictional source records,3,Source,R3
+measure-territory-mix,1.0.1,territory-mix,complete,Fictional source records,3,Field,ceiling
+measure-territory-mix,1.0.1,territory-mix,complete,Fictional source records,3,Value,25%
+measure-territory-mix,1.0.1,territory-mix,complete,Calculation trace,1,Step,required total
+measure-territory-mix,1.0.1,territory-mix,complete,Calculation trace,1,Rule,"ceildiv(overseas * 10000, ceiling)"
+measure-territory-mix,1.0.1,territory-mix,complete,Calculation trace,1,Result,"£1,200,000"
+measure-territory-mix,1.0.1,territory-mix,complete,Calculation trace,1,Evidence,"R1, R3"
+measure-territory-mix,1.0.1,territory-mix,complete,Calculation trace,2,Step,additional
+measure-territory-mix,1.0.1,territory-mix,complete,Calculation trace,2,Rule,"max(0, required_total - overseas - domestic)"
+measure-territory-mix,1.0.1,territory-mix,complete,Calculation trace,2,Result,"£200,000"
+measure-territory-mix,1.0.1,territory-mix,complete,Calculation trace,2,Evidence,"R1, R2, R3"

@@ -1,0 +1,316 @@
+{
+  "surplus-loss": {
+    "assumptions": "Use the exact ceded to insured fraction on the eligible loss. Do not reapply a monetary retention to each loss.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "cession_pct",
+        "formula": "rate(ceded_amount, insured)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 7000
+      },
+      {
+        "field": "recovery",
+        "formula": "pro(covered_loss, ceded_amount, insured)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 12600000
+      }
+    ],
+    "headline": "recovery = £126,000",
+    "input": {
+      "ceded_amount": 420000000,
+      "covered_loss": 18000000,
+      "insured": 600000000
+    },
+    "input_units": {
+      "ceded_amount": "GBP minor",
+      "covered_loss": "GBP minor",
+      "insured": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "surplus-loss",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "insured",
+            "£6,000,000"
+          ],
+          [
+            "R2",
+            "ceded amount",
+            "£4,200,000"
+          ],
+          [
+            "R3",
+            "covered loss",
+            "£180,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "cession pct",
+            "rate(ceded_amount, insured)",
+            "70%",
+            "R1, R2"
+          ],
+          [
+            "recovery",
+            "pro(covered_loss, ceded_amount, insured)",
+            "£126,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-surplus-loss",
+    "variation": "Original case"
+  },
+  "surplus-loss-changed": {
+    "assumptions": "Use the exact ceded to insured fraction on the eligible loss. Do not reapply a monetary retention to each loss.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "cession_pct",
+        "formula": "rate(ceded_amount, insured)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 0
+      },
+      {
+        "field": "recovery",
+        "formula": "pro(covered_loss, ceded_amount, insured)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "recovery = £0",
+    "input": {
+      "ceded_amount": 0,
+      "covered_loss": 18000000,
+      "insured": 600000000
+    },
+    "input_units": {
+      "ceded_amount": "GBP minor",
+      "covered_loss": "GBP minor",
+      "insured": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "surplus-loss-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "insured",
+            "£6,000,000"
+          ],
+          [
+            "R2",
+            "ceded amount",
+            "£0"
+          ],
+          [
+            "R3",
+            "covered loss",
+            "£180,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "cession pct",
+            "rate(ceded_amount, insured)",
+            "0%",
+            "R1, R2"
+          ],
+          [
+            "recovery",
+            "pro(covered_loss, ceded_amount, insured)",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-surplus-loss",
+    "variation": "Change ceded amount only"
+  },
+  "surplus-loss-missing": {
+    "assumptions": "Use the exact ceded to insured fraction on the eligible loss. Do not reapply a monetary retention to each loss.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "ceded_amount"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "cession_pct",
+        "formula": "rate(ceded_amount, insured)",
+        "reason": "Confirm ceded amount in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": null
+      },
+      {
+        "field": "recovery",
+        "formula": "pro(covered_loss, ceded_amount, insured)",
+        "reason": "Confirm ceded amount in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm ceded amount in R2 before calculating.",
+    "input": {
+      "ceded_amount": null,
+      "covered_loss": 18000000,
+      "insured": 600000000
+    },
+    "input_units": {
+      "ceded_amount": "GBP minor",
+      "covered_loss": "GBP minor",
+      "insured": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "surplus-loss-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "insured",
+            "£6,000,000"
+          ],
+          [
+            "R2",
+            "ceded amount",
+            "Missing"
+          ],
+          [
+            "R3",
+            "covered loss",
+            "£180,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "cession pct",
+            "rate(ceded_amount, insured)",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "recovery",
+            "pro(covered_loss, ceded_amount, insured)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-surplus-loss",
+    "variation": "Withhold ceded amount"
+  }
+}

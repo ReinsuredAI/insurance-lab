@@ -1,0 +1,50 @@
+{
+  "earned-premium": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "earned_days": 100,
+      "term_days": 365,
+      "written": 3650000
+    },
+    "input_units": {
+      "earned_days": "count",
+      "term_days": "count",
+      "written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-earned-premium",
+    "variation": "Original case"
+  },
+  "earned-premium-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "earned_days": 365,
+      "term_days": 365,
+      "written": 3650000
+    },
+    "input_units": {
+      "earned_days": "count",
+      "term_days": "count",
+      "written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-earned-premium",
+    "variation": "Change earned days only"
+  },
+  "earned-premium-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "earned_days": null,
+      "term_days": 365,
+      "written": 3650000
+    },
+    "input_units": {
+      "earned_days": "count",
+      "term_days": "count",
+      "written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-earned-premium",
+    "variation": "Withhold earned days"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "sliding-commission": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cap_pct": 3500,
+      "floor_pct": 2000,
+      "loss_ratio": 6200,
+      "provisional": 3000,
+      "target": 7000
+    },
+    "input_units": {
+      "cap_pct": "basis points",
+      "floor_pct": "basis points",
+      "loss_ratio": "basis points",
+      "provisional": "basis points",
+      "target": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-sliding-commission",
+    "variation": "Original case"
+  },
+  "sliding-commission-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cap_pct": 3500,
+      "floor_pct": 2000,
+      "loss_ratio": 9000,
+      "provisional": 3000,
+      "target": 7000
+    },
+    "input_units": {
+      "cap_pct": "basis points",
+      "floor_pct": "basis points",
+      "loss_ratio": "basis points",
+      "provisional": "basis points",
+      "target": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-sliding-commission",
+    "variation": "Change loss ratio only"
+  },
+  "sliding-commission-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cap_pct": 3500,
+      "floor_pct": 2000,
+      "loss_ratio": null,
+      "provisional": 3000,
+      "target": 7000
+    },
+    "input_units": {
+      "cap_pct": "basis points",
+      "floor_pct": "basis points",
+      "loss_ratio": "basis points",
+      "provisional": "basis points",
+      "target": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-sliding-commission",
+    "variation": "Withhold loss ratio"
+  }
+}

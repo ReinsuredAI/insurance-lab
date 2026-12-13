@@ -1,0 +1,394 @@
+{
+  "combined-ratio": {
+    "assumptions": "Every component uses the same earned premium denominator. Exclude investment income. Do not combine mismatched accounting bases.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "loss_ratio",
+        "formula": "rate(incurred, earned)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 6400
+      },
+      {
+        "field": "expense_ratio",
+        "formula": "rate(expenses + acquisition, earned)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": 3200
+      },
+      {
+        "field": "combined",
+        "formula": "rate(incurred + expenses + acquisition, earned)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": 9600
+      }
+    ],
+    "headline": "combined = 96%",
+    "input": {
+      "acquisition": 10000000,
+      "earned": 100000000,
+      "expenses": 22000000,
+      "incurred": 64000000
+    },
+    "input_units": {
+      "acquisition": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "incurred": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "combined-ratio",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "earned",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "incurred",
+            "£640,000"
+          ],
+          [
+            "R3",
+            "expenses",
+            "£220,000"
+          ],
+          [
+            "R4",
+            "acquisition",
+            "£100,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "loss ratio",
+            "rate(incurred, earned)",
+            "64%",
+            "R1, R2"
+          ],
+          [
+            "expense ratio",
+            "rate(expenses + acquisition, earned)",
+            "32%",
+            "R1, R3, R4"
+          ],
+          [
+            "combined",
+            "rate(incurred + expenses + acquisition, earned)",
+            "96%",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-combined-ratio",
+    "variation": "Original case"
+  },
+  "combined-ratio-changed": {
+    "assumptions": "Every component uses the same earned premium denominator. Exclude investment income. Do not combine mismatched accounting bases.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "loss_ratio",
+        "formula": "rate(incurred, earned)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 6400
+      },
+      {
+        "field": "expense_ratio",
+        "formula": "rate(expenses + acquisition, earned)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": 3600
+      },
+      {
+        "field": "combined",
+        "formula": "rate(incurred + expenses + acquisition, earned)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": 10000
+      }
+    ],
+    "headline": "combined = 100%",
+    "input": {
+      "acquisition": 14000000,
+      "earned": 100000000,
+      "expenses": 22000000,
+      "incurred": 64000000
+    },
+    "input_units": {
+      "acquisition": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "incurred": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "combined-ratio-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "earned",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "incurred",
+            "£640,000"
+          ],
+          [
+            "R3",
+            "expenses",
+            "£220,000"
+          ],
+          [
+            "R4",
+            "acquisition",
+            "£140,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "loss ratio",
+            "rate(incurred, earned)",
+            "64%",
+            "R1, R2"
+          ],
+          [
+            "expense ratio",
+            "rate(expenses + acquisition, earned)",
+            "36%",
+            "R1, R3, R4"
+          ],
+          [
+            "combined",
+            "rate(incurred + expenses + acquisition, earned)",
+            "100%",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-combined-ratio",
+    "variation": "Change acquisition only"
+  },
+  "combined-ratio-missing": {
+    "assumptions": "Every component uses the same earned premium denominator. Exclude investment income. Do not combine mismatched accounting bases.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "acquisition"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "loss_ratio",
+        "formula": "rate(incurred, earned)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 6400
+      },
+      {
+        "field": "expense_ratio",
+        "formula": "rate(expenses + acquisition, earned)",
+        "reason": "Confirm acquisition in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": null
+      },
+      {
+        "field": "combined",
+        "formula": "rate(incurred + expenses + acquisition, earned)",
+        "reason": "Confirm acquisition in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": null
+      }
+    ],
+    "headline": "Confirm acquisition in R4 before calculating.",
+    "input": {
+      "acquisition": null,
+      "earned": 100000000,
+      "expenses": 22000000,
+      "incurred": 64000000
+    },
+    "input_units": {
+      "acquisition": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "incurred": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "combined-ratio-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "earned",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "incurred",
+            "£640,000"
+          ],
+          [
+            "R3",
+            "expenses",
+            "£220,000"
+          ],
+          [
+            "R4",
+            "acquisition",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "loss ratio",
+            "rate(incurred, earned)",
+            "64%",
+            "R1, R2"
+          ],
+          [
+            "expense ratio",
+            "rate(expenses + acquisition, earned)",
+            "Withheld",
+            "R1, R3, R4"
+          ],
+          [
+            "combined",
+            "rate(incurred + expenses + acquisition, earned)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-combined-ratio",
+    "variation": "Withhold acquisition"
+  }
+}

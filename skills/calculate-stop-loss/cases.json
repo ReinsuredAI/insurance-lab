@@ -1,0 +1,56 @@
+{
+  "stop-loss": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_losses": 460000000,
+      "attach_pct": 8000,
+      "exit_pct": 10000,
+      "subject_earned": 500000000
+    },
+    "input_units": {
+      "annual_losses": "GBP minor",
+      "attach_pct": "basis points",
+      "exit_pct": "basis points",
+      "subject_earned": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-stop-loss",
+    "variation": "Original case"
+  },
+  "stop-loss-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_losses": 600000000,
+      "attach_pct": 8000,
+      "exit_pct": 10000,
+      "subject_earned": 500000000
+    },
+    "input_units": {
+      "annual_losses": "GBP minor",
+      "attach_pct": "basis points",
+      "exit_pct": "basis points",
+      "subject_earned": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-stop-loss",
+    "variation": "Change annual losses only"
+  },
+  "stop-loss-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_losses": null,
+      "attach_pct": 8000,
+      "exit_pct": 10000,
+      "subject_earned": 500000000
+    },
+    "input_units": {
+      "annual_losses": "GBP minor",
+      "attach_pct": "basis points",
+      "exit_pct": "basis points",
+      "subject_earned": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-stop-loss",
+    "variation": "Withhold annual losses"
+  }
+}

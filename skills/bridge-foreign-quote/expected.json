@@ -1,0 +1,367 @@
+{
+  "foreign-quote": {
+    "assumptions": "Use exactly the same foreign amount and two supplied fictional pence-per-unit rates. No live conversion or currency prediction.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "old_gbp",
+        "formula": "foreign_units * old_pence",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 7800000
+      },
+      {
+        "field": "new_gbp",
+        "formula": "foreign_units * new_pence",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 8100000
+      },
+      {
+        "field": "fx_movement",
+        "formula": "new_gbp - old_gbp",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 300000
+      }
+    ],
+    "headline": "fx movement = £3,000",
+    "input": {
+      "foreign_units": 100000,
+      "new_pence": 81,
+      "old_pence": 78
+    },
+    "input_units": {
+      "foreign_units": "count",
+      "new_pence": "count",
+      "old_pence": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "foreign-quote",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "foreign units",
+            "100,000"
+          ],
+          [
+            "R2",
+            "old pence",
+            "78"
+          ],
+          [
+            "R3",
+            "new pence",
+            "81"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "old gbp",
+            "foreign_units * old_pence",
+            "£78,000",
+            "R1, R2"
+          ],
+          [
+            "new gbp",
+            "foreign_units * new_pence",
+            "£81,000",
+            "R1, R3"
+          ],
+          [
+            "fx movement",
+            "new_gbp - old_gbp",
+            "£3,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "bridge-foreign-quote",
+    "variation": "Original case"
+  },
+  "foreign-quote-changed": {
+    "assumptions": "Use exactly the same foreign amount and two supplied fictional pence-per-unit rates. No live conversion or currency prediction.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "old_gbp",
+        "formula": "foreign_units * old_pence",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 7800000
+      },
+      {
+        "field": "new_gbp",
+        "formula": "foreign_units * new_pence",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 7800000
+      },
+      {
+        "field": "fx_movement",
+        "formula": "new_gbp - old_gbp",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "fx movement = £0",
+    "input": {
+      "foreign_units": 100000,
+      "new_pence": 78,
+      "old_pence": 78
+    },
+    "input_units": {
+      "foreign_units": "count",
+      "new_pence": "count",
+      "old_pence": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "foreign-quote-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "foreign units",
+            "100,000"
+          ],
+          [
+            "R2",
+            "old pence",
+            "78"
+          ],
+          [
+            "R3",
+            "new pence",
+            "78"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "old gbp",
+            "foreign_units * old_pence",
+            "£78,000",
+            "R1, R2"
+          ],
+          [
+            "new gbp",
+            "foreign_units * new_pence",
+            "£78,000",
+            "R1, R3"
+          ],
+          [
+            "fx movement",
+            "new_gbp - old_gbp",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "bridge-foreign-quote",
+    "variation": "Change new pence only"
+  },
+  "foreign-quote-missing": {
+    "assumptions": "Use exactly the same foreign amount and two supplied fictional pence-per-unit rates. No live conversion or currency prediction.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "new_pence"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "old_gbp",
+        "formula": "foreign_units * old_pence",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 7800000
+      },
+      {
+        "field": "new_gbp",
+        "formula": "foreign_units * new_pence",
+        "reason": "Confirm new pence in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "fx_movement",
+        "formula": "new_gbp - old_gbp",
+        "reason": "Confirm new pence in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm new pence in R3 before calculating.",
+    "input": {
+      "foreign_units": 100000,
+      "new_pence": null,
+      "old_pence": 78
+    },
+    "input_units": {
+      "foreign_units": "count",
+      "new_pence": "count",
+      "old_pence": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "foreign-quote-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "foreign units",
+            "100,000"
+          ],
+          [
+            "R2",
+            "old pence",
+            "78"
+          ],
+          [
+            "R3",
+            "new pence",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "old gbp",
+            "foreign_units * old_pence",
+            "£78,000",
+            "R1, R2"
+          ],
+          [
+            "new gbp",
+            "foreign_units * new_pence",
+            "Withheld",
+            "R1, R3"
+          ],
+          [
+            "fx movement",
+            "new_gbp - old_gbp",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "bridge-foreign-quote",
+    "variation": "Withhold new pence"
+  }
+}

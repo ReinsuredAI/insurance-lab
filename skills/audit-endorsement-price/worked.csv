@@ -1,0 +1,28 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,1,Source,R1
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,1,Field,old limit
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,1,Value,"£2,000,000"
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,2,Source,R2
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,2,Field,new limit
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,2,Value,"£3,000,000"
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,3,Source,R3
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,3,Field,annual per mille
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,3,Value,8
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,4,Source,R4
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,4,Field,remaining days
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,4,Value,90
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,5,Source,R5
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,5,Field,period days
+audit-endorsement-price,1.0.1,endorsement-price,complete,Fictional source records,5,Value,360
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,1,Step,added limit
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,1,Rule,new_limit - old_limit
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,1,Result,"£1,000,000"
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,1,Evidence,"R1, R2"
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,2,Step,annual change
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,2,Rule,"pro(added_limit, annual_per_mille, 1000)"
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,2,Result,"£8,000"
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,3,Step,endorsement
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,3,Rule,"pro(annual_change, remaining_days, period_days)"
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,3,Result,"£2,000"
+audit-endorsement-price,1.0.1,endorsement-price,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4, R5"

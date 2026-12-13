@@ -1,0 +1,62 @@
+{
+  "bi-indemnity": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "actual_sales": 32000000,
+      "expense": 800000,
+      "margin": 4000,
+      "savings": 500000,
+      "standard_sales": 50000000
+    },
+    "input_units": {
+      "actual_sales": "GBP minor",
+      "expense": "GBP minor",
+      "margin": "basis points",
+      "savings": "GBP minor",
+      "standard_sales": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-bi-indemnity",
+    "variation": "Original case"
+  },
+  "bi-indemnity-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "actual_sales": 32000000,
+      "expense": 0,
+      "margin": 4000,
+      "savings": 500000,
+      "standard_sales": 50000000
+    },
+    "input_units": {
+      "actual_sales": "GBP minor",
+      "expense": "GBP minor",
+      "margin": "basis points",
+      "savings": "GBP minor",
+      "standard_sales": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-bi-indemnity",
+    "variation": "Change expense only"
+  },
+  "bi-indemnity-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "actual_sales": 32000000,
+      "expense": null,
+      "margin": 4000,
+      "savings": 500000,
+      "standard_sales": 50000000
+    },
+    "input_units": {
+      "actual_sales": "GBP minor",
+      "expense": "GBP minor",
+      "margin": "basis points",
+      "savings": "GBP minor",
+      "standard_sales": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-bi-indemnity",
+    "variation": "Withhold expense"
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "waiting-period": {
+    "assumptions": "Use whole uninterrupted days at a constant daily loss. A second outage needs a separate cause and timing review.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unpaid_days",
+        "formula": "min(outage_days, waiting_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 3
+      },
+      {
+        "field": "remaining_days",
+        "formula": "outage_days - unpaid_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 8
+      },
+      {
+        "field": "remaining_loss",
+        "formula": "remaining_days * daily_loss",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1920000
+      }
+    ],
+    "headline": "remaining loss = £19,200",
+    "input": {
+      "daily_loss": 240000,
+      "outage_days": 11,
+      "waiting_days": 3
+    },
+    "input_units": {
+      "daily_loss": "GBP minor",
+      "outage_days": "count",
+      "waiting_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "waiting-period",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "outage days",
+            "11"
+          ],
+          [
+            "R2",
+            "waiting days",
+            "3"
+          ],
+          [
+            "R3",
+            "daily loss",
+            "£2,400"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unpaid days",
+            "min(outage_days, waiting_days)",
+            "3",
+            "R1, R2"
+          ],
+          [
+            "remaining days",
+            "outage_days - unpaid_days",
+            "8",
+            "R1, R2"
+          ],
+          [
+            "remaining loss",
+            "remaining_days * daily_loss",
+            "£19,200",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "review-waiting-period",
+    "variation": "Original case"
+  },
+  "waiting-period-changed": {
+    "assumptions": "Use whole uninterrupted days at a constant daily loss. A second outage needs a separate cause and timing review.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unpaid_days",
+        "formula": "min(outage_days, waiting_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 3
+      },
+      {
+        "field": "remaining_days",
+        "formula": "outage_days - unpaid_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "field": "remaining_loss",
+        "formula": "remaining_days * daily_loss",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "remaining loss = £0",
+    "input": {
+      "daily_loss": 240000,
+      "outage_days": 3,
+      "waiting_days": 3
+    },
+    "input_units": {
+      "daily_loss": "GBP minor",
+      "outage_days": "count",
+      "waiting_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "waiting-period-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "outage days",
+            "3"
+          ],
+          [
+            "R2",
+            "waiting days",
+            "3"
+          ],
+          [
+            "R3",
+            "daily loss",
+            "£2,400"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unpaid days",
+            "min(outage_days, waiting_days)",
+            "3",
+            "R1, R2"
+          ],
+          [
+            "remaining days",
+            "outage_days - unpaid_days",
+            "0",
+            "R1, R2"
+          ],
+          [
+            "remaining loss",
+            "remaining_days * daily_loss",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "review-waiting-period",
+    "variation": "Change outage days only"
+  },
+  "waiting-period-missing": {
+    "assumptions": "Use whole uninterrupted days at a constant daily loss. A second outage needs a separate cause and timing review.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "outage_days"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unpaid_days",
+        "formula": "min(outage_days, waiting_days)",
+        "reason": "Confirm outage days in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "remaining_days",
+        "formula": "outage_days - unpaid_days",
+        "reason": "Confirm outage days in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "remaining_loss",
+        "formula": "remaining_days * daily_loss",
+        "reason": "Confirm outage days in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm outage days in R1 before calculating.",
+    "input": {
+      "daily_loss": 240000,
+      "outage_days": null,
+      "waiting_days": 3
+    },
+    "input_units": {
+      "daily_loss": "GBP minor",
+      "outage_days": "count",
+      "waiting_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "waiting-period-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "outage days",
+            "Missing"
+          ],
+          [
+            "R2",
+            "waiting days",
+            "3"
+          ],
+          [
+            "R3",
+            "daily loss",
+            "£2,400"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unpaid days",
+            "min(outage_days, waiting_days)",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "remaining days",
+            "outage_days - unpaid_days",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "remaining loss",
+            "remaining_days * daily_loss",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "review-waiting-period",
+    "variation": "Withhold outage days"
+  }
+}

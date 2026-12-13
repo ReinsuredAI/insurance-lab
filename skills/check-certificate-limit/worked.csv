@@ -1,0 +1,18 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-certificate-limit,1.0.1,certificate-limit,complete,Fictional source records,1,Source,R1
+check-certificate-limit,1.0.1,certificate-limit,complete,Fictional source records,1,Field,requested
+check-certificate-limit,1.0.1,certificate-limit,complete,Fictional source records,1,Value,"£5,000,000"
+check-certificate-limit,1.0.1,certificate-limit,complete,Fictional source records,2,Source,R2
+check-certificate-limit,1.0.1,certificate-limit,complete,Fictional source records,2,Field,policy limit
+check-certificate-limit,1.0.1,certificate-limit,complete,Fictional source records,2,Value,"£6,000,000"
+check-certificate-limit,1.0.1,certificate-limit,complete,Fictional source records,3,Source,R3
+check-certificate-limit,1.0.1,certificate-limit,complete,Fictional source records,3,Field,endorsement cap
+check-certificate-limit,1.0.1,certificate-limit,complete,Fictional source records,3,Value,"£3,500,000"
+check-certificate-limit,1.0.1,certificate-limit,complete,Calculation trace,1,Step,evidenced
+check-certificate-limit,1.0.1,certificate-limit,complete,Calculation trace,1,Rule,"min(policy_limit, endorsement_cap)"
+check-certificate-limit,1.0.1,certificate-limit,complete,Calculation trace,1,Result,"£3,500,000"
+check-certificate-limit,1.0.1,certificate-limit,complete,Calculation trace,1,Evidence,"R2, R3"
+check-certificate-limit,1.0.1,certificate-limit,complete,Calculation trace,2,Step,unsupported
+check-certificate-limit,1.0.1,certificate-limit,complete,Calculation trace,2,Rule,"max(0, requested - evidenced)"
+check-certificate-limit,1.0.1,certificate-limit,complete,Calculation trace,2,Result,"£1,500,000"
+check-certificate-limit,1.0.1,certificate-limit,complete,Calculation trace,2,Evidence,"R1, R2, R3"

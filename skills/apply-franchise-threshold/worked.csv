@@ -1,0 +1,15 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Fictional source records,1,Source,R1
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Fictional source records,1,Field,loss
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Fictional source records,1,Value,"£10,001"
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Fictional source records,2,Source,R2
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Fictional source records,2,Field,franchise
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Fictional source records,2,Value,"£10,000"
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Calculation trace,1,Step,above threshold
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Calculation trace,1,Rule,int(loss > franchise)
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Calculation trace,1,Result,1
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Calculation trace,1,Evidence,"R1, R2"
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Calculation trace,2,Step,eligible
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Calculation trace,2,Rule,loss * above_threshold
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Calculation trace,2,Result,"£10,001"
+apply-franchise-threshold,1.0.1,franchise-threshold,complete,Calculation trace,2,Evidence,"R1, R2"

@@ -1,0 +1,340 @@
+{
+  "commission-clawback": {
+    "assumptions": "Reverse only the refundable portion at the original premium fraction. The fixed protected fee remains untouched.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "reversible",
+        "formula": "original_commission - protected_fee",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 420000
+      },
+      {
+        "field": "clawback",
+        "formula": "pro(reversible, return_premium, initial_premium)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 168000
+      }
+    ],
+    "headline": "clawback = £1,680",
+    "input": {
+      "initial_premium": 3000000,
+      "original_commission": 450000,
+      "protected_fee": 30000,
+      "return_premium": 1200000
+    },
+    "input_units": {
+      "initial_premium": "GBP minor",
+      "original_commission": "GBP minor",
+      "protected_fee": "GBP minor",
+      "return_premium": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "commission-clawback",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "initial premium",
+            "£30,000"
+          ],
+          [
+            "R2",
+            "original commission",
+            "£4,500"
+          ],
+          [
+            "R3",
+            "return premium",
+            "£12,000"
+          ],
+          [
+            "R4",
+            "protected fee",
+            "£300"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "reversible",
+            "original_commission - protected_fee",
+            "£4,200",
+            "R2, R4"
+          ],
+          [
+            "clawback",
+            "pro(reversible, return_premium, initial_premium)",
+            "£1,680",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-commission-clawback",
+    "variation": "Original case"
+  },
+  "commission-clawback-changed": {
+    "assumptions": "Reverse only the refundable portion at the original premium fraction. The fixed protected fee remains untouched.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "reversible",
+        "formula": "original_commission - protected_fee",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 420000
+      },
+      {
+        "field": "clawback",
+        "formula": "pro(reversible, return_premium, initial_premium)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 420000
+      }
+    ],
+    "headline": "clawback = £4,200",
+    "input": {
+      "initial_premium": 3000000,
+      "original_commission": 450000,
+      "protected_fee": 30000,
+      "return_premium": 3000000
+    },
+    "input_units": {
+      "initial_premium": "GBP minor",
+      "original_commission": "GBP minor",
+      "protected_fee": "GBP minor",
+      "return_premium": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "commission-clawback-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "initial premium",
+            "£30,000"
+          ],
+          [
+            "R2",
+            "original commission",
+            "£4,500"
+          ],
+          [
+            "R3",
+            "return premium",
+            "£30,000"
+          ],
+          [
+            "R4",
+            "protected fee",
+            "£300"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "reversible",
+            "original_commission - protected_fee",
+            "£4,200",
+            "R2, R4"
+          ],
+          [
+            "clawback",
+            "pro(reversible, return_premium, initial_premium)",
+            "£4,200",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-commission-clawback",
+    "variation": "Change return premium only"
+  },
+  "commission-clawback-missing": {
+    "assumptions": "Reverse only the refundable portion at the original premium fraction. The fixed protected fee remains untouched.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "return_premium"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "reversible",
+        "formula": "original_commission - protected_fee",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 420000
+      },
+      {
+        "field": "clawback",
+        "formula": "pro(reversible, return_premium, initial_premium)",
+        "reason": "Confirm return premium in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm return premium in R3 before calculating.",
+    "input": {
+      "initial_premium": 3000000,
+      "original_commission": 450000,
+      "protected_fee": 30000,
+      "return_premium": null
+    },
+    "input_units": {
+      "initial_premium": "GBP minor",
+      "original_commission": "GBP minor",
+      "protected_fee": "GBP minor",
+      "return_premium": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "commission-clawback-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "initial premium",
+            "£30,000"
+          ],
+          [
+            "R2",
+            "original commission",
+            "£4,500"
+          ],
+          [
+            "R3",
+            "return premium",
+            "Missing"
+          ],
+          [
+            "R4",
+            "protected fee",
+            "£300"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "reversible",
+            "original_commission - protected_fee",
+            "£4,200",
+            "R2, R4"
+          ],
+          [
+            "clawback",
+            "pro(reversible, return_premium, initial_premium)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-commission-clawback",
+    "variation": "Withhold return premium"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "binder-dates": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "binder_end": 180,
+      "duration_days": 120,
+      "policy_start": 165,
+      "runoff_days": 90
+    },
+    "input_units": {
+      "binder_end": "count",
+      "duration_days": "count",
+      "policy_start": "count",
+      "runoff_days": "count"
+    },
+    "synthetic": true,
+    "task": "audit-binder-dates",
+    "variation": "Original case"
+  },
+  "binder-dates-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "binder_end": 180,
+      "duration_days": 105,
+      "policy_start": 165,
+      "runoff_days": 90
+    },
+    "input_units": {
+      "binder_end": "count",
+      "duration_days": "count",
+      "policy_start": "count",
+      "runoff_days": "count"
+    },
+    "synthetic": true,
+    "task": "audit-binder-dates",
+    "variation": "Change duration days only"
+  },
+  "binder-dates-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "binder_end": 180,
+      "duration_days": null,
+      "policy_start": 165,
+      "runoff_days": 90
+    },
+    "input_units": {
+      "binder_end": "count",
+      "duration_days": "count",
+      "policy_start": "count",
+      "runoff_days": "count"
+    },
+    "synthetic": true,
+    "task": "audit-binder-dates",
+    "variation": "Withhold duration days"
+  }
+}

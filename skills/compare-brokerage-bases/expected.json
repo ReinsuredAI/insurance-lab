@@ -1,0 +1,421 @@
+{
+  "brokerage-bases": {
+    "assumptions": "Assume the net premium is available unchanged. Ignore taxes and other charges. No representation of commission entitlement is made.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "embedded",
+        "formula": "part(gross, embedded_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      },
+      {
+        "field": "net_premium",
+        "formula": "gross - embedded",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 6800000
+      },
+      {
+        "field": "fee_option",
+        "formula": "net_premium + fee",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 7800000
+      },
+      {
+        "field": "difference",
+        "formula": "fee_option - gross",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": -200000
+      }
+    ],
+    "headline": "difference = −£2,000",
+    "input": {
+      "embedded_pct": 1500,
+      "fee": 1000000,
+      "gross": 8000000
+    },
+    "input_units": {
+      "embedded_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "brokerage-bases",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross",
+            "£80,000"
+          ],
+          [
+            "R2",
+            "embedded pct",
+            "15%"
+          ],
+          [
+            "R3",
+            "fee",
+            "£10,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "embedded",
+            "part(gross, embedded_pct)",
+            "£12,000",
+            "R1, R2"
+          ],
+          [
+            "net premium",
+            "gross - embedded",
+            "£68,000",
+            "R1, R2"
+          ],
+          [
+            "fee option",
+            "net_premium + fee",
+            "£78,000",
+            "R1, R2, R3"
+          ],
+          [
+            "difference",
+            "fee_option - gross",
+            "−£2,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "compare-brokerage-bases",
+    "variation": "Original case"
+  },
+  "brokerage-bases-changed": {
+    "assumptions": "Assume the net premium is available unchanged. Ignore taxes and other charges. No representation of commission entitlement is made.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "embedded",
+        "formula": "part(gross, embedded_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      },
+      {
+        "field": "net_premium",
+        "formula": "gross - embedded",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 6800000
+      },
+      {
+        "field": "fee_option",
+        "formula": "net_premium + fee",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 8000000
+      },
+      {
+        "field": "difference",
+        "formula": "fee_option - gross",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "difference = £0",
+    "input": {
+      "embedded_pct": 1500,
+      "fee": 1200000,
+      "gross": 8000000
+    },
+    "input_units": {
+      "embedded_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "brokerage-bases-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross",
+            "£80,000"
+          ],
+          [
+            "R2",
+            "embedded pct",
+            "15%"
+          ],
+          [
+            "R3",
+            "fee",
+            "£12,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "embedded",
+            "part(gross, embedded_pct)",
+            "£12,000",
+            "R1, R2"
+          ],
+          [
+            "net premium",
+            "gross - embedded",
+            "£68,000",
+            "R1, R2"
+          ],
+          [
+            "fee option",
+            "net_premium + fee",
+            "£80,000",
+            "R1, R2, R3"
+          ],
+          [
+            "difference",
+            "fee_option - gross",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "compare-brokerage-bases",
+    "variation": "Change fee only"
+  },
+  "brokerage-bases-missing": {
+    "assumptions": "Assume the net premium is available unchanged. Ignore taxes and other charges. No representation of commission entitlement is made.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "fee"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "embedded",
+        "formula": "part(gross, embedded_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      },
+      {
+        "field": "net_premium",
+        "formula": "gross - embedded",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 6800000
+      },
+      {
+        "field": "fee_option",
+        "formula": "net_premium + fee",
+        "reason": "Confirm fee in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "difference",
+        "formula": "fee_option - gross",
+        "reason": "Confirm fee in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm fee in R3 before calculating.",
+    "input": {
+      "embedded_pct": 1500,
+      "fee": null,
+      "gross": 8000000
+    },
+    "input_units": {
+      "embedded_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "brokerage-bases-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross",
+            "£80,000"
+          ],
+          [
+            "R2",
+            "embedded pct",
+            "15%"
+          ],
+          [
+            "R3",
+            "fee",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "embedded",
+            "part(gross, embedded_pct)",
+            "£12,000",
+            "R1, R2"
+          ],
+          [
+            "net premium",
+            "gross - embedded",
+            "£68,000",
+            "R1, R2"
+          ],
+          [
+            "fee option",
+            "net_premium + fee",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "difference",
+            "fee_option - gross",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "compare-brokerage-bases",
+    "variation": "Withhold fee"
+  }
+}

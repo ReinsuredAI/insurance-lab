@@ -1,0 +1,28 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,1,Source,R1
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,1,Field,year start
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,1,Value,100
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,2,Source,R2
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,2,Field,year end
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,2,Value,465
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,3,Source,R3
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,3,Field,risk start
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,3,Value,80
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,4,Source,R4
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,4,Field,loss day
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,4,Value,160
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,5,Source,R5
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,5,Field,loss
+check-risk-attaching,1.0.1,risk-attaching,complete,Fictional source records,5,Value,"£650,000"
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,1,Step,risks attaching
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,1,Rule,loss * int(year_start <= risk_start < year_end)
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,1,Result,£0
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,1,Evidence,"R1, R2, R3, R5"
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,2,Step,losses occurring
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,2,Rule,loss * int(year_start <= loss_day < year_end)
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,2,Result,"£650,000"
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,2,Evidence,"R1, R2, R4, R5"
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,3,Step,difference
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,3,Rule,losses_occurring - risks_attaching
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,3,Result,"£650,000"
+check-risk-attaching,1.0.1,risk-attaching,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4, R5"

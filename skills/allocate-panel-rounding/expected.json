@@ -1,0 +1,442 @@
+{
+  "panel-rounding": {
+    "assumptions": "Round each of three shares independently to pennies. Their shares total 100%. Show any residual separately and obtain balancing instructions.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "a",
+        "formula": "part(premium, share_a)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 3333
+      },
+      {
+        "field": "b",
+        "formula": "part(premium, share_b)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 3333
+      },
+      {
+        "field": "c",
+        "formula": "part(premium, share_c)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 3334
+      },
+      {
+        "field": "residual",
+        "formula": "premium - a - b - c",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 1
+      }
+    ],
+    "headline": "residual = £0.01",
+    "input": {
+      "premium": 10001,
+      "share_a": 3333,
+      "share_b": 3333,
+      "share_c": 3334
+    },
+    "input_units": {
+      "premium": "GBP minor",
+      "share_a": "basis points",
+      "share_b": "basis points",
+      "share_c": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "panel-rounding",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "premium",
+            "£100.01"
+          ],
+          [
+            "R2",
+            "share a",
+            "33.33%"
+          ],
+          [
+            "R3",
+            "share b",
+            "33.33%"
+          ],
+          [
+            "R4",
+            "share c",
+            "33.34%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "a",
+            "part(premium, share_a)",
+            "£33.33",
+            "R1, R2"
+          ],
+          [
+            "b",
+            "part(premium, share_b)",
+            "£33.33",
+            "R1, R3"
+          ],
+          [
+            "c",
+            "part(premium, share_c)",
+            "£33.34",
+            "R1, R4"
+          ],
+          [
+            "residual",
+            "premium - a - b - c",
+            "£0.01",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "allocate-panel-rounding",
+    "variation": "Original case"
+  },
+  "panel-rounding-changed": {
+    "assumptions": "Round each of three shares independently to pennies. Their shares total 100%. Show any residual separately and obtain balancing instructions.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "a",
+        "formula": "part(premium, share_a)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 3333
+      },
+      {
+        "field": "b",
+        "formula": "part(premium, share_b)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 3333
+      },
+      {
+        "field": "c",
+        "formula": "part(premium, share_c)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 3334
+      },
+      {
+        "field": "residual",
+        "formula": "premium - a - b - c",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "residual = £0",
+    "input": {
+      "premium": 10000,
+      "share_a": 3333,
+      "share_b": 3333,
+      "share_c": 3334
+    },
+    "input_units": {
+      "premium": "GBP minor",
+      "share_a": "basis points",
+      "share_b": "basis points",
+      "share_c": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "panel-rounding-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "premium",
+            "£100"
+          ],
+          [
+            "R2",
+            "share a",
+            "33.33%"
+          ],
+          [
+            "R3",
+            "share b",
+            "33.33%"
+          ],
+          [
+            "R4",
+            "share c",
+            "33.34%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "a",
+            "part(premium, share_a)",
+            "£33.33",
+            "R1, R2"
+          ],
+          [
+            "b",
+            "part(premium, share_b)",
+            "£33.33",
+            "R1, R3"
+          ],
+          [
+            "c",
+            "part(premium, share_c)",
+            "£33.34",
+            "R1, R4"
+          ],
+          [
+            "residual",
+            "premium - a - b - c",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "allocate-panel-rounding",
+    "variation": "Change premium only"
+  },
+  "panel-rounding-missing": {
+    "assumptions": "Round each of three shares independently to pennies. Their shares total 100%. Show any residual separately and obtain balancing instructions.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "premium"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "a",
+        "formula": "part(premium, share_a)",
+        "reason": "Confirm premium in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "b",
+        "formula": "part(premium, share_b)",
+        "reason": "Confirm premium in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "c",
+        "formula": "part(premium, share_c)",
+        "reason": "Confirm premium in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "residual",
+        "formula": "premium - a - b - c",
+        "reason": "Confirm premium in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm premium in R1 before calculating.",
+    "input": {
+      "premium": null,
+      "share_a": 3333,
+      "share_b": 3333,
+      "share_c": 3334
+    },
+    "input_units": {
+      "premium": "GBP minor",
+      "share_a": "basis points",
+      "share_b": "basis points",
+      "share_c": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "panel-rounding-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "premium",
+            "Missing"
+          ],
+          [
+            "R2",
+            "share a",
+            "33.33%"
+          ],
+          [
+            "R3",
+            "share b",
+            "33.33%"
+          ],
+          [
+            "R4",
+            "share c",
+            "33.34%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "a",
+            "part(premium, share_a)",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "b",
+            "part(premium, share_b)",
+            "Withheld",
+            "R1, R3"
+          ],
+          [
+            "c",
+            "part(premium, share_c)",
+            "Withheld",
+            "R1, R4"
+          ],
+          [
+            "residual",
+            "premium - a - b - c",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "allocate-panel-rounding",
+    "variation": "Withhold premium"
+  }
+}

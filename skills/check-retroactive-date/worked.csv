@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-retroactive-date,1.0.1,retroactive-date,complete,Fictional source records,1,Source,R1
+check-retroactive-date,1.0.1,retroactive-date,complete,Fictional source records,1,Field,old retro day
+check-retroactive-date,1.0.1,retroactive-date,complete,Fictional source records,1,Value,30
+check-retroactive-date,1.0.1,retroactive-date,complete,Fictional source records,2,Source,R2
+check-retroactive-date,1.0.1,retroactive-date,complete,Fictional source records,2,Field,new retro day
+check-retroactive-date,1.0.1,retroactive-date,complete,Fictional source records,2,Value,90
+check-retroactive-date,1.0.1,retroactive-date,complete,Fictional source records,3,Source,R3
+check-retroactive-date,1.0.1,retroactive-date,complete,Fictional source records,3,Field,inception day
+check-retroactive-date,1.0.1,retroactive-date,complete,Fictional source records,3,Value,200
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,1,Step,old days
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,1,Rule,inception_day - old_retro_day
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,1,Result,170
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,1,Evidence,"R1, R3"
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,2,Step,new days
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,2,Rule,inception_day - new_retro_day
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,2,Result,110
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,2,Evidence,"R2, R3"
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,3,Step,lost days
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,3,Rule,"max(0, old_days - new_days)"
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,3,Result,60
+check-retroactive-date,1.0.1,retroactive-date,complete,Calculation trace,3,Evidence,"R1, R2, R3"

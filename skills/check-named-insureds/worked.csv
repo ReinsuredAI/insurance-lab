@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,1,Source,R1
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,1,Field,requested
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,1,Value,9
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,2,Source,R2
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,2,Field,listed rows
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,2,Value,10
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,3,Source,R3
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,3,Field,duplicate rows
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,3,Value,2
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,4,Source,R4
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,4,Field,out of scope
+check-named-insureds,1.0.1,named-insureds,complete,Fictional source records,4,Value,1
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,1,Step,unique
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,1,Rule,listed_rows - duplicate_rows
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,1,Result,8
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,1,Evidence,"R2, R3"
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,2,Step,in scope
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,2,Rule,unique - out_of_scope
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,2,Result,7
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,2,Evidence,"R2, R3, R4"
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,3,Step,missing
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,3,Rule,requested - in_scope
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,3,Result,2
+check-named-insureds,1.0.1,named-insureds,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

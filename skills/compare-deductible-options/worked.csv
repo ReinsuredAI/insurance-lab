@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,1,Source,R1
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,1,Field,old premium
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,1,Value,"£42,000"
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,2,Source,R2
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,2,Field,new premium
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,2,Value,"£36,000"
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,3,Source,R3
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,3,Field,old deductible
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,3,Value,"£1,000"
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,4,Source,R4
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,4,Field,new deductible
+compare-deductible-options,1.0.1,deductible-options,complete,Fictional source records,4,Value,"£3,500"
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,1,Step,saving
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,1,Rule,old_premium - new_premium
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,1,Result,"£6,000"
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,1,Evidence,"R1, R2"
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,2,Step,extra per loss
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,2,Rule,new_deductible - old_deductible
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,2,Result,"£2,500"
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,2,Evidence,"R3, R4"
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,3,Step,losses
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,3,Rule,"ceildiv(saving, extra_per_loss)"
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,3,Result,3
+compare-deductible-options,1.0.1,deductible-options,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

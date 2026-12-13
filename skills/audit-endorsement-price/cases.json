@@ -1,0 +1,62 @@
+{
+  "endorsement-price": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_per_mille": 8,
+      "new_limit": 300000000,
+      "old_limit": 200000000,
+      "period_days": 360,
+      "remaining_days": 90
+    },
+    "input_units": {
+      "annual_per_mille": "count",
+      "new_limit": "GBP minor",
+      "old_limit": "GBP minor",
+      "period_days": "count",
+      "remaining_days": "count"
+    },
+    "synthetic": true,
+    "task": "audit-endorsement-price",
+    "variation": "Original case"
+  },
+  "endorsement-price-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_per_mille": 8,
+      "new_limit": 200000000,
+      "old_limit": 200000000,
+      "period_days": 360,
+      "remaining_days": 90
+    },
+    "input_units": {
+      "annual_per_mille": "count",
+      "new_limit": "GBP minor",
+      "old_limit": "GBP minor",
+      "period_days": "count",
+      "remaining_days": "count"
+    },
+    "synthetic": true,
+    "task": "audit-endorsement-price",
+    "variation": "Change new limit only"
+  },
+  "endorsement-price-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_per_mille": 8,
+      "new_limit": null,
+      "old_limit": 200000000,
+      "period_days": 360,
+      "remaining_days": 90
+    },
+    "input_units": {
+      "annual_per_mille": "count",
+      "new_limit": "GBP minor",
+      "old_limit": "GBP minor",
+      "period_days": "count",
+      "remaining_days": "count"
+    },
+    "synthetic": true,
+    "task": "audit-endorsement-price",
+    "variation": "Withhold new limit"
+  }
+}

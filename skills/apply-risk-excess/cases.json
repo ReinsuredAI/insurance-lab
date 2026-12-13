@@ -1,0 +1,56 @@
+{
+  "risk-excess": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "limit": 40000000,
+      "retention": 30000000,
+      "risk_a": 75000000,
+      "risk_b": 25000000
+    },
+    "input_units": {
+      "limit": "GBP minor",
+      "retention": "GBP minor",
+      "risk_a": "GBP minor",
+      "risk_b": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "apply-risk-excess",
+    "variation": "Original case"
+  },
+  "risk-excess-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "limit": 40000000,
+      "retention": 30000000,
+      "risk_a": 75000000,
+      "risk_b": 40000000
+    },
+    "input_units": {
+      "limit": "GBP minor",
+      "retention": "GBP minor",
+      "risk_a": "GBP minor",
+      "risk_b": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "apply-risk-excess",
+    "variation": "Change risk b only"
+  },
+  "risk-excess-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "limit": 40000000,
+      "retention": 30000000,
+      "risk_a": 75000000,
+      "risk_b": null
+    },
+    "input_units": {
+      "limit": "GBP minor",
+      "retention": "GBP minor",
+      "risk_a": "GBP minor",
+      "risk_b": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "apply-risk-excess",
+    "variation": "Withhold risk b"
+  }
+}

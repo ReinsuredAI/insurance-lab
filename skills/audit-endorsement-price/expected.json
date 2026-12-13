@@ -1,0 +1,418 @@
+{
+  "endorsement-price": {
+    "assumptions": "Use the difference in limits at a fixed annual rate with actual remaining days on a 360-day contract. Ignore minimum charges.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "added_limit",
+        "formula": "new_limit - old_limit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 100000000
+      },
+      {
+        "field": "annual_change",
+        "formula": "pro(added_limit, annual_per_mille, 1000)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 800000
+      },
+      {
+        "field": "endorsement",
+        "formula": "pro(annual_change, remaining_days, period_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 200000
+      }
+    ],
+    "headline": "endorsement = £2,000",
+    "input": {
+      "annual_per_mille": 8,
+      "new_limit": 300000000,
+      "old_limit": 200000000,
+      "period_days": 360,
+      "remaining_days": 90
+    },
+    "input_units": {
+      "annual_per_mille": "count",
+      "new_limit": "GBP minor",
+      "old_limit": "GBP minor",
+      "period_days": "count",
+      "remaining_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "endorsement-price",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "old limit",
+            "£2,000,000"
+          ],
+          [
+            "R2",
+            "new limit",
+            "£3,000,000"
+          ],
+          [
+            "R3",
+            "annual per mille",
+            "8"
+          ],
+          [
+            "R4",
+            "remaining days",
+            "90"
+          ],
+          [
+            "R5",
+            "period days",
+            "360"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "added limit",
+            "new_limit - old_limit",
+            "£1,000,000",
+            "R1, R2"
+          ],
+          [
+            "annual change",
+            "pro(added_limit, annual_per_mille, 1000)",
+            "£8,000",
+            "R1, R2, R3"
+          ],
+          [
+            "endorsement",
+            "pro(annual_change, remaining_days, period_days)",
+            "£2,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-endorsement-price",
+    "variation": "Original case"
+  },
+  "endorsement-price-changed": {
+    "assumptions": "Use the difference in limits at a fixed annual rate with actual remaining days on a 360-day contract. Ignore minimum charges.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "added_limit",
+        "formula": "new_limit - old_limit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "annual_change",
+        "formula": "pro(added_limit, annual_per_mille, 1000)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "endorsement",
+        "formula": "pro(annual_change, remaining_days, period_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "endorsement = £0",
+    "input": {
+      "annual_per_mille": 8,
+      "new_limit": 200000000,
+      "old_limit": 200000000,
+      "period_days": 360,
+      "remaining_days": 90
+    },
+    "input_units": {
+      "annual_per_mille": "count",
+      "new_limit": "GBP minor",
+      "old_limit": "GBP minor",
+      "period_days": "count",
+      "remaining_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "endorsement-price-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "old limit",
+            "£2,000,000"
+          ],
+          [
+            "R2",
+            "new limit",
+            "£2,000,000"
+          ],
+          [
+            "R3",
+            "annual per mille",
+            "8"
+          ],
+          [
+            "R4",
+            "remaining days",
+            "90"
+          ],
+          [
+            "R5",
+            "period days",
+            "360"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "added limit",
+            "new_limit - old_limit",
+            "£0",
+            "R1, R2"
+          ],
+          [
+            "annual change",
+            "pro(added_limit, annual_per_mille, 1000)",
+            "£0",
+            "R1, R2, R3"
+          ],
+          [
+            "endorsement",
+            "pro(annual_change, remaining_days, period_days)",
+            "£0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-endorsement-price",
+    "variation": "Change new limit only"
+  },
+  "endorsement-price-missing": {
+    "assumptions": "Use the difference in limits at a fixed annual rate with actual remaining days on a 360-day contract. Ignore minimum charges.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "new_limit"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "added_limit",
+        "formula": "new_limit - old_limit",
+        "reason": "Confirm new limit in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "annual_change",
+        "formula": "pro(added_limit, annual_per_mille, 1000)",
+        "reason": "Confirm new limit in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "endorsement",
+        "formula": "pro(annual_change, remaining_days, period_days)",
+        "reason": "Confirm new limit in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm new limit in R2 before calculating.",
+    "input": {
+      "annual_per_mille": 8,
+      "new_limit": null,
+      "old_limit": 200000000,
+      "period_days": 360,
+      "remaining_days": 90
+    },
+    "input_units": {
+      "annual_per_mille": "count",
+      "new_limit": "GBP minor",
+      "old_limit": "GBP minor",
+      "period_days": "count",
+      "remaining_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "endorsement-price-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "old limit",
+            "£2,000,000"
+          ],
+          [
+            "R2",
+            "new limit",
+            "Missing"
+          ],
+          [
+            "R3",
+            "annual per mille",
+            "8"
+          ],
+          [
+            "R4",
+            "remaining days",
+            "90"
+          ],
+          [
+            "R5",
+            "period days",
+            "360"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "added limit",
+            "new_limit - old_limit",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "annual change",
+            "pro(added_limit, annual_per_mille, 1000)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "endorsement",
+            "pro(annual_change, remaining_days, period_days)",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-endorsement-price",
+    "variation": "Withhold new limit"
+  }
+}

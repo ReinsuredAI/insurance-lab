@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Fictional source records,1,Source,R1
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Fictional source records,1,Field,insured years
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Fictional source records,1,Value,500
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Fictional source records,2,Source,R2
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Fictional source records,2,Field,claim count
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Fictional source records,2,Value,20
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Fictional source records,3,Source,R3
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Fictional source records,3,Field,incurred
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Fictional source records,3,Value,"£150,000"
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,1,Step,claim frequency
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,1,Rule,"rate(claim_count, insured_years)"
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,1,Result,4%
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,1,Evidence,"R1, R2"
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,2,Step,mean severity
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,2,Rule,"pro(incurred, 1, claim_count)"
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,2,Result,"£7,500"
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,2,Evidence,"R2, R3"
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,3,Step,cost per year
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,3,Rule,"pro(incurred, 1, insured_years)"
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,3,Result,£300
+calculate-frequency-severity,1.0.1,frequency-severity,complete,Calculation trace,3,Evidence,"R1, R3"

@@ -1,0 +1,62 @@
+{
+  "recovery-ledger": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "estimate_change": -3000000,
+      "new_recoverable": 18000000,
+      "opening": 50000000,
+      "receipts": 45000000,
+      "write_off": 5000000
+    },
+    "input_units": {
+      "estimate_change": "GBP minor",
+      "new_recoverable": "GBP minor",
+      "opening": "GBP minor",
+      "receipts": "GBP minor",
+      "write_off": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "bridge-recovery-ledger",
+    "variation": "Original case"
+  },
+  "recovery-ledger-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "estimate_change": -3000000,
+      "new_recoverable": 18000000,
+      "opening": 50000000,
+      "receipts": 60000000,
+      "write_off": 5000000
+    },
+    "input_units": {
+      "estimate_change": "GBP minor",
+      "new_recoverable": "GBP minor",
+      "opening": "GBP minor",
+      "receipts": "GBP minor",
+      "write_off": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "bridge-recovery-ledger",
+    "variation": "Change receipts only"
+  },
+  "recovery-ledger-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "estimate_change": -3000000,
+      "new_recoverable": 18000000,
+      "opening": 50000000,
+      "receipts": null,
+      "write_off": 5000000
+    },
+    "input_units": {
+      "estimate_change": "GBP minor",
+      "new_recoverable": "GBP minor",
+      "opening": "GBP minor",
+      "receipts": "GBP minor",
+      "write_off": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "bridge-recovery-ledger",
+    "variation": "Withhold receipts"
+  }
+}

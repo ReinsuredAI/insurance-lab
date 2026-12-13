@@ -1,0 +1,50 @@
+{
+  "surplus-treaty": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "lines": 4,
+      "retention": 100000000,
+      "risk": 620000000
+    },
+    "input_units": {
+      "lines": "count",
+      "retention": "GBP minor",
+      "risk": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "size-surplus-treaty",
+    "variation": "Original case"
+  },
+  "surplus-treaty-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "lines": 4,
+      "retention": 100000000,
+      "risk": 500000000
+    },
+    "input_units": {
+      "lines": "count",
+      "retention": "GBP minor",
+      "risk": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "size-surplus-treaty",
+    "variation": "Change risk only"
+  },
+  "surplus-treaty-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "lines": 4,
+      "retention": 100000000,
+      "risk": null
+    },
+    "input_units": {
+      "lines": "count",
+      "retention": "GBP minor",
+      "risk": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "size-surplus-treaty",
+    "variation": "Withhold risk"
+  }
+}

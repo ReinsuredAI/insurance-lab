@@ -1,0 +1,56 @@
+{
+  "short-rate-return": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "charge_pct": 1000,
+      "months_left": 5,
+      "term_months": 12,
+      "written": 2400000
+    },
+    "input_units": {
+      "charge_pct": "basis points",
+      "months_left": "count",
+      "term_months": "count",
+      "written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-short-rate-return",
+    "variation": "Original case"
+  },
+  "short-rate-return-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "charge_pct": 0,
+      "months_left": 5,
+      "term_months": 12,
+      "written": 2400000
+    },
+    "input_units": {
+      "charge_pct": "basis points",
+      "months_left": "count",
+      "term_months": "count",
+      "written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-short-rate-return",
+    "variation": "Change charge pct only"
+  },
+  "short-rate-return-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "charge_pct": null,
+      "months_left": 5,
+      "term_months": 12,
+      "written": 2400000
+    },
+    "input_units": {
+      "charge_pct": "basis points",
+      "months_left": "count",
+      "term_months": "count",
+      "written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-short-rate-return",
+    "variation": "Withhold charge pct"
+  }
+}

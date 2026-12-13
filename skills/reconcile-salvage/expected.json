@@ -1,0 +1,394 @@
+{
+  "salvage": {
+    "assumptions": "Use distinct cash receipts, with disposal cost charged once. Ignore timing and legal recoverability. Check for overlapping recoveries.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "net_salvage",
+        "formula": "salvage_sale - disposal_cost",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      },
+      {
+        "field": "recoveries",
+        "formula": "net_salvage + subrogation",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 2000000
+      },
+      {
+        "field": "net_cost",
+        "formula": "claim_paid - recoveries",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 6500000
+      }
+    ],
+    "headline": "net cost = £65,000",
+    "input": {
+      "claim_paid": 8500000,
+      "disposal_cost": 300000,
+      "salvage_sale": 1500000,
+      "subrogation": 800000
+    },
+    "input_units": {
+      "claim_paid": "GBP minor",
+      "disposal_cost": "GBP minor",
+      "salvage_sale": "GBP minor",
+      "subrogation": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "salvage",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "claim paid",
+            "£85,000"
+          ],
+          [
+            "R2",
+            "salvage sale",
+            "£15,000"
+          ],
+          [
+            "R3",
+            "disposal cost",
+            "£3,000"
+          ],
+          [
+            "R4",
+            "subrogation",
+            "£8,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "net salvage",
+            "salvage_sale - disposal_cost",
+            "£12,000",
+            "R2, R3"
+          ],
+          [
+            "recoveries",
+            "net_salvage + subrogation",
+            "£20,000",
+            "R2, R3, R4"
+          ],
+          [
+            "net cost",
+            "claim_paid - recoveries",
+            "£65,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-salvage",
+    "variation": "Original case"
+  },
+  "salvage-changed": {
+    "assumptions": "Use distinct cash receipts, with disposal cost charged once. Ignore timing and legal recoverability. Check for overlapping recoveries.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "net_salvage",
+        "formula": "salvage_sale - disposal_cost",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      },
+      {
+        "field": "recoveries",
+        "formula": "net_salvage + subrogation",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      },
+      {
+        "field": "net_cost",
+        "formula": "claim_paid - recoveries",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 7300000
+      }
+    ],
+    "headline": "net cost = £73,000",
+    "input": {
+      "claim_paid": 8500000,
+      "disposal_cost": 300000,
+      "salvage_sale": 1500000,
+      "subrogation": 0
+    },
+    "input_units": {
+      "claim_paid": "GBP minor",
+      "disposal_cost": "GBP minor",
+      "salvage_sale": "GBP minor",
+      "subrogation": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "salvage-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "claim paid",
+            "£85,000"
+          ],
+          [
+            "R2",
+            "salvage sale",
+            "£15,000"
+          ],
+          [
+            "R3",
+            "disposal cost",
+            "£3,000"
+          ],
+          [
+            "R4",
+            "subrogation",
+            "£0"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "net salvage",
+            "salvage_sale - disposal_cost",
+            "£12,000",
+            "R2, R3"
+          ],
+          [
+            "recoveries",
+            "net_salvage + subrogation",
+            "£12,000",
+            "R2, R3, R4"
+          ],
+          [
+            "net cost",
+            "claim_paid - recoveries",
+            "£73,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-salvage",
+    "variation": "Change subrogation only"
+  },
+  "salvage-missing": {
+    "assumptions": "Use distinct cash receipts, with disposal cost charged once. Ignore timing and legal recoverability. Check for overlapping recoveries.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "subrogation"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "net_salvage",
+        "formula": "salvage_sale - disposal_cost",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      },
+      {
+        "field": "recoveries",
+        "formula": "net_salvage + subrogation",
+        "reason": "Confirm subrogation in R4 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "net_cost",
+        "formula": "claim_paid - recoveries",
+        "reason": "Confirm subrogation in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm subrogation in R4 before calculating.",
+    "input": {
+      "claim_paid": 8500000,
+      "disposal_cost": 300000,
+      "salvage_sale": 1500000,
+      "subrogation": null
+    },
+    "input_units": {
+      "claim_paid": "GBP minor",
+      "disposal_cost": "GBP minor",
+      "salvage_sale": "GBP minor",
+      "subrogation": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "salvage-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "claim paid",
+            "£85,000"
+          ],
+          [
+            "R2",
+            "salvage sale",
+            "£15,000"
+          ],
+          [
+            "R3",
+            "disposal cost",
+            "£3,000"
+          ],
+          [
+            "R4",
+            "subrogation",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "net salvage",
+            "salvage_sale - disposal_cost",
+            "£12,000",
+            "R2, R3"
+          ],
+          [
+            "recoveries",
+            "net_salvage + subrogation",
+            "Withheld",
+            "R2, R3, R4"
+          ],
+          [
+            "net cost",
+            "claim_paid - recoveries",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-salvage",
+    "variation": "Withhold subrogation"
+  }
+}

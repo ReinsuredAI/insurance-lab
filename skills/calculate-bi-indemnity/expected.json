@@ -1,0 +1,418 @@
+{
+  "bi-indemnity": {
+    "assumptions": "One affected trading period. Extra expense is assumed eligible and incremental. Do not extrapolate trends or interpret cover.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "turnover_gap",
+        "formula": "max(0, standard_sales - actual_sales)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 18000000
+      },
+      {
+        "field": "lost_profit",
+        "formula": "part(turnover_gap, margin)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 7200000
+      },
+      {
+        "field": "adjusted_loss",
+        "formula": "max(0, lost_profit + expense - savings)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 7500000
+      }
+    ],
+    "headline": "adjusted loss = £75,000",
+    "input": {
+      "actual_sales": 32000000,
+      "expense": 800000,
+      "margin": 4000,
+      "savings": 500000,
+      "standard_sales": 50000000
+    },
+    "input_units": {
+      "actual_sales": "GBP minor",
+      "expense": "GBP minor",
+      "margin": "basis points",
+      "savings": "GBP minor",
+      "standard_sales": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "bi-indemnity",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "standard sales",
+            "£500,000"
+          ],
+          [
+            "R2",
+            "actual sales",
+            "£320,000"
+          ],
+          [
+            "R3",
+            "margin",
+            "40%"
+          ],
+          [
+            "R4",
+            "savings",
+            "£5,000"
+          ],
+          [
+            "R5",
+            "expense",
+            "£8,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "turnover gap",
+            "max(0, standard_sales - actual_sales)",
+            "£180,000",
+            "R1, R2"
+          ],
+          [
+            "lost profit",
+            "part(turnover_gap, margin)",
+            "£72,000",
+            "R1, R2, R3"
+          ],
+          [
+            "adjusted loss",
+            "max(0, lost_profit + expense - savings)",
+            "£75,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-bi-indemnity",
+    "variation": "Original case"
+  },
+  "bi-indemnity-changed": {
+    "assumptions": "One affected trading period. Extra expense is assumed eligible and incremental. Do not extrapolate trends or interpret cover.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "turnover_gap",
+        "formula": "max(0, standard_sales - actual_sales)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 18000000
+      },
+      {
+        "field": "lost_profit",
+        "formula": "part(turnover_gap, margin)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 7200000
+      },
+      {
+        "field": "adjusted_loss",
+        "formula": "max(0, lost_profit + expense - savings)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 6700000
+      }
+    ],
+    "headline": "adjusted loss = £67,000",
+    "input": {
+      "actual_sales": 32000000,
+      "expense": 0,
+      "margin": 4000,
+      "savings": 500000,
+      "standard_sales": 50000000
+    },
+    "input_units": {
+      "actual_sales": "GBP minor",
+      "expense": "GBP minor",
+      "margin": "basis points",
+      "savings": "GBP minor",
+      "standard_sales": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "bi-indemnity-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "standard sales",
+            "£500,000"
+          ],
+          [
+            "R2",
+            "actual sales",
+            "£320,000"
+          ],
+          [
+            "R3",
+            "margin",
+            "40%"
+          ],
+          [
+            "R4",
+            "savings",
+            "£5,000"
+          ],
+          [
+            "R5",
+            "expense",
+            "£0"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "turnover gap",
+            "max(0, standard_sales - actual_sales)",
+            "£180,000",
+            "R1, R2"
+          ],
+          [
+            "lost profit",
+            "part(turnover_gap, margin)",
+            "£72,000",
+            "R1, R2, R3"
+          ],
+          [
+            "adjusted loss",
+            "max(0, lost_profit + expense - savings)",
+            "£67,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-bi-indemnity",
+    "variation": "Change expense only"
+  },
+  "bi-indemnity-missing": {
+    "assumptions": "One affected trading period. Extra expense is assumed eligible and incremental. Do not extrapolate trends or interpret cover.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "expense"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "turnover_gap",
+        "formula": "max(0, standard_sales - actual_sales)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 18000000
+      },
+      {
+        "field": "lost_profit",
+        "formula": "part(turnover_gap, margin)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 7200000
+      },
+      {
+        "field": "adjusted_loss",
+        "formula": "max(0, lost_profit + expense - savings)",
+        "reason": "Confirm expense in R5 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm expense in R5 before calculating.",
+    "input": {
+      "actual_sales": 32000000,
+      "expense": null,
+      "margin": 4000,
+      "savings": 500000,
+      "standard_sales": 50000000
+    },
+    "input_units": {
+      "actual_sales": "GBP minor",
+      "expense": "GBP minor",
+      "margin": "basis points",
+      "savings": "GBP minor",
+      "standard_sales": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "bi-indemnity-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "standard sales",
+            "£500,000"
+          ],
+          [
+            "R2",
+            "actual sales",
+            "£320,000"
+          ],
+          [
+            "R3",
+            "margin",
+            "40%"
+          ],
+          [
+            "R4",
+            "savings",
+            "£5,000"
+          ],
+          [
+            "R5",
+            "expense",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "turnover gap",
+            "max(0, standard_sales - actual_sales)",
+            "£180,000",
+            "R1, R2"
+          ],
+          [
+            "lost profit",
+            "part(turnover_gap, margin)",
+            "£72,000",
+            "R1, R2, R3"
+          ],
+          [
+            "adjusted loss",
+            "max(0, lost_profit + expense - savings)",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-bi-indemnity",
+    "variation": "Withhold expense"
+  }
+}

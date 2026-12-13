@@ -1,0 +1,370 @@
+{
+  "aggregate-deductible": {
+    "assumptions": "All losses are eligible on one annual basis. No upper limit is applied. Prior excess must not be counted twice.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "prior_above",
+        "formula": "max(0, prior_eligible - deductible)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "new_above",
+        "formula": "max(0, prior_eligible + batch - deductible)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 11000000
+      },
+      {
+        "field": "increment",
+        "formula": "new_above - prior_above",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 11000000
+      }
+    ],
+    "headline": "increment = £110,000",
+    "input": {
+      "batch": 26000000,
+      "deductible": 100000000,
+      "prior_eligible": 85000000
+    },
+    "input_units": {
+      "batch": "GBP minor",
+      "deductible": "GBP minor",
+      "prior_eligible": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "aggregate-deductible",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "prior eligible",
+            "£850,000"
+          ],
+          [
+            "R2",
+            "batch",
+            "£260,000"
+          ],
+          [
+            "R3",
+            "deductible",
+            "£1,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "prior above",
+            "max(0, prior_eligible - deductible)",
+            "£0",
+            "R1, R3"
+          ],
+          [
+            "new above",
+            "max(0, prior_eligible + batch - deductible)",
+            "£110,000",
+            "R1, R2, R3"
+          ],
+          [
+            "increment",
+            "new_above - prior_above",
+            "£110,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "apply-aggregate-deductible",
+    "variation": "Original case"
+  },
+  "aggregate-deductible-changed": {
+    "assumptions": "All losses are eligible on one annual basis. No upper limit is applied. Prior excess must not be counted twice.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "prior_above",
+        "formula": "max(0, prior_eligible - deductible)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "new_above",
+        "formula": "max(0, prior_eligible + batch - deductible)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "increment",
+        "formula": "new_above - prior_above",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "increment = £0",
+    "input": {
+      "batch": 15000000,
+      "deductible": 100000000,
+      "prior_eligible": 85000000
+    },
+    "input_units": {
+      "batch": "GBP minor",
+      "deductible": "GBP minor",
+      "prior_eligible": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "aggregate-deductible-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "prior eligible",
+            "£850,000"
+          ],
+          [
+            "R2",
+            "batch",
+            "£150,000"
+          ],
+          [
+            "R3",
+            "deductible",
+            "£1,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "prior above",
+            "max(0, prior_eligible - deductible)",
+            "£0",
+            "R1, R3"
+          ],
+          [
+            "new above",
+            "max(0, prior_eligible + batch - deductible)",
+            "£0",
+            "R1, R2, R3"
+          ],
+          [
+            "increment",
+            "new_above - prior_above",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "apply-aggregate-deductible",
+    "variation": "Change batch only"
+  },
+  "aggregate-deductible-missing": {
+    "assumptions": "All losses are eligible on one annual basis. No upper limit is applied. Prior excess must not be counted twice.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "batch"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "prior_above",
+        "formula": "max(0, prior_eligible - deductible)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "new_above",
+        "formula": "max(0, prior_eligible + batch - deductible)",
+        "reason": "Confirm batch in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "increment",
+        "formula": "new_above - prior_above",
+        "reason": "Confirm batch in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm batch in R2 before calculating.",
+    "input": {
+      "batch": null,
+      "deductible": 100000000,
+      "prior_eligible": 85000000
+    },
+    "input_units": {
+      "batch": "GBP minor",
+      "deductible": "GBP minor",
+      "prior_eligible": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "aggregate-deductible-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "prior eligible",
+            "£850,000"
+          ],
+          [
+            "R2",
+            "batch",
+            "Missing"
+          ],
+          [
+            "R3",
+            "deductible",
+            "£1,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "prior above",
+            "max(0, prior_eligible - deductible)",
+            "£0",
+            "R1, R3"
+          ],
+          [
+            "new above",
+            "max(0, prior_eligible + batch - deductible)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "increment",
+            "new_above - prior_above",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "apply-aggregate-deductible",
+    "variation": "Withhold batch"
+  }
+}

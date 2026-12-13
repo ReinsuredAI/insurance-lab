@@ -1,0 +1,56 @@
+{
+  "inuring-order": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "attachment": 50000000,
+      "gross_loss": 120000000,
+      "limit": 60000000,
+      "quota_pct": 4000
+    },
+    "input_units": {
+      "attachment": "GBP minor",
+      "gross_loss": "GBP minor",
+      "limit": "GBP minor",
+      "quota_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "model-inuring-order",
+    "variation": "Original case"
+  },
+  "inuring-order-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "attachment": 50000000,
+      "gross_loss": 120000000,
+      "limit": 60000000,
+      "quota_pct": 0
+    },
+    "input_units": {
+      "attachment": "GBP minor",
+      "gross_loss": "GBP minor",
+      "limit": "GBP minor",
+      "quota_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "model-inuring-order",
+    "variation": "Change quota pct only"
+  },
+  "inuring-order-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "attachment": 50000000,
+      "gross_loss": 120000000,
+      "limit": 60000000,
+      "quota_pct": null
+    },
+    "input_units": {
+      "attachment": "GBP minor",
+      "gross_loss": "GBP minor",
+      "limit": "GBP minor",
+      "quota_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "model-inuring-order",
+    "variation": "Withhold quota pct"
+  }
+}

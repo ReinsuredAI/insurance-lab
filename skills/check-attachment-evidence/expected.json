@@ -1,0 +1,400 @@
+{
+  "attachment-evidence": {
+    "assumptions": "A referral needs both rationale and sign-off for this internal check. Evidence presence alone does not confer authority.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "one_only",
+        "formula": "rationale + signoff - 2 * both",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 9
+      },
+      {
+        "field": "neither",
+        "formula": "referred - rationale - signoff + both",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 2
+      },
+      {
+        "field": "incomplete",
+        "formula": "one_only + neither",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 11
+      }
+    ],
+    "headline": "incomplete = 11",
+    "input": {
+      "both": 29,
+      "rationale": 35,
+      "referred": 40,
+      "signoff": 32
+    },
+    "input_units": {
+      "both": "count",
+      "rationale": "count",
+      "referred": "count",
+      "signoff": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "attachment-evidence",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "referred",
+            "40"
+          ],
+          [
+            "R2",
+            "rationale",
+            "35"
+          ],
+          [
+            "R3",
+            "signoff",
+            "32"
+          ],
+          [
+            "R4",
+            "both",
+            "29"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "one only",
+            "rationale + signoff - 2 * both",
+            "9",
+            "R2, R3, R4"
+          ],
+          [
+            "neither",
+            "referred - rationale - signoff + both",
+            "2",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "incomplete",
+            "one_only + neither",
+            "11",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-attachment-evidence",
+    "variation": "Original case"
+  },
+  "attachment-evidence-changed": {
+    "assumptions": "A referral needs both rationale and sign-off for this internal check. Evidence presence alone does not confer authority.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "one_only",
+        "formula": "rationale + signoff - 2 * both",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 3
+      },
+      {
+        "field": "neither",
+        "formula": "referred - rationale - signoff + both",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 5
+      },
+      {
+        "field": "incomplete",
+        "formula": "one_only + neither",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 8
+      }
+    ],
+    "headline": "incomplete = 8",
+    "input": {
+      "both": 32,
+      "rationale": 35,
+      "referred": 40,
+      "signoff": 32
+    },
+    "input_units": {
+      "both": "count",
+      "rationale": "count",
+      "referred": "count",
+      "signoff": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "attachment-evidence-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "referred",
+            "40"
+          ],
+          [
+            "R2",
+            "rationale",
+            "35"
+          ],
+          [
+            "R3",
+            "signoff",
+            "32"
+          ],
+          [
+            "R4",
+            "both",
+            "32"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "one only",
+            "rationale + signoff - 2 * both",
+            "3",
+            "R2, R3, R4"
+          ],
+          [
+            "neither",
+            "referred - rationale - signoff + both",
+            "5",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "incomplete",
+            "one_only + neither",
+            "8",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-attachment-evidence",
+    "variation": "Change both only"
+  },
+  "attachment-evidence-missing": {
+    "assumptions": "A referral needs both rationale and sign-off for this internal check. Evidence presence alone does not confer authority.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "both"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "one_only",
+        "formula": "rationale + signoff - 2 * both",
+        "reason": "Confirm both in R4 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "neither",
+        "formula": "referred - rationale - signoff + both",
+        "reason": "Confirm both in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "incomplete",
+        "formula": "one_only + neither",
+        "reason": "Confirm both in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm both in R4 before calculating.",
+    "input": {
+      "both": null,
+      "rationale": 35,
+      "referred": 40,
+      "signoff": 32
+    },
+    "input_units": {
+      "both": "count",
+      "rationale": "count",
+      "referred": "count",
+      "signoff": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "attachment-evidence-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "referred",
+            "40"
+          ],
+          [
+            "R2",
+            "rationale",
+            "35"
+          ],
+          [
+            "R3",
+            "signoff",
+            "32"
+          ],
+          [
+            "R4",
+            "both",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "one only",
+            "rationale + signoff - 2 * both",
+            "Withheld",
+            "R2, R3, R4"
+          ],
+          [
+            "neither",
+            "referred - rationale - signoff + both",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "incomplete",
+            "one_only + neither",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-attachment-evidence",
+    "variation": "Withhold both"
+  }
+}

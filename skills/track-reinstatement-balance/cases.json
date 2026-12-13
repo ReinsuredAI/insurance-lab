@@ -1,0 +1,56 @@
+{
+  "reinstatement-balance": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "base_limit": 100000000,
+      "exhausted": 60000000,
+      "reinstatements": 2,
+      "used_restoration": 175000000
+    },
+    "input_units": {
+      "base_limit": "GBP minor",
+      "exhausted": "GBP minor",
+      "reinstatements": "count",
+      "used_restoration": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "track-reinstatement-balance",
+    "variation": "Original case"
+  },
+  "reinstatement-balance-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "base_limit": 100000000,
+      "exhausted": 60000000,
+      "reinstatements": 2,
+      "used_restoration": 200000000
+    },
+    "input_units": {
+      "base_limit": "GBP minor",
+      "exhausted": "GBP minor",
+      "reinstatements": "count",
+      "used_restoration": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "track-reinstatement-balance",
+    "variation": "Change used restoration only"
+  },
+  "reinstatement-balance-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "base_limit": 100000000,
+      "exhausted": 60000000,
+      "reinstatements": 2,
+      "used_restoration": null
+    },
+    "input_units": {
+      "base_limit": "GBP minor",
+      "exhausted": "GBP minor",
+      "reinstatements": "count",
+      "used_restoration": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "track-reinstatement-balance",
+    "variation": "Withhold used restoration"
+  }
+}

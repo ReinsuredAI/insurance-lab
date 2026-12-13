@@ -1,0 +1,56 @@
+{
+  "attachment-evidence": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "both": 29,
+      "rationale": 35,
+      "referred": 40,
+      "signoff": 32
+    },
+    "input_units": {
+      "both": "count",
+      "rationale": "count",
+      "referred": "count",
+      "signoff": "count"
+    },
+    "synthetic": true,
+    "task": "check-attachment-evidence",
+    "variation": "Original case"
+  },
+  "attachment-evidence-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "both": 32,
+      "rationale": 35,
+      "referred": 40,
+      "signoff": 32
+    },
+    "input_units": {
+      "both": "count",
+      "rationale": "count",
+      "referred": "count",
+      "signoff": "count"
+    },
+    "synthetic": true,
+    "task": "check-attachment-evidence",
+    "variation": "Change both only"
+  },
+  "attachment-evidence-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "both": null,
+      "rationale": 35,
+      "referred": 40,
+      "signoff": 32
+    },
+    "input_units": {
+      "both": "count",
+      "rationale": "count",
+      "referred": "count",
+      "signoff": "count"
+    },
+    "synthetic": true,
+    "task": "check-attachment-evidence",
+    "variation": "Withhold both"
+  }
+}

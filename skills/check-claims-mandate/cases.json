@@ -1,0 +1,68 @@
+{
+  "claims-mandate": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expense": 850000,
+      "indemnity": 4000000,
+      "latest_payment": 1800000,
+      "mandate": 5000000,
+      "reserve": 600000,
+      "single_cap": 1500000
+    },
+    "input_units": {
+      "expense": "GBP minor",
+      "indemnity": "GBP minor",
+      "latest_payment": "GBP minor",
+      "mandate": "GBP minor",
+      "reserve": "GBP minor",
+      "single_cap": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-claims-mandate",
+    "variation": "Original case"
+  },
+  "claims-mandate-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expense": 850000,
+      "indemnity": 4000000,
+      "latest_payment": 1800000,
+      "mandate": 5000000,
+      "reserve": 150000,
+      "single_cap": 1500000
+    },
+    "input_units": {
+      "expense": "GBP minor",
+      "indemnity": "GBP minor",
+      "latest_payment": "GBP minor",
+      "mandate": "GBP minor",
+      "reserve": "GBP minor",
+      "single_cap": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-claims-mandate",
+    "variation": "Change reserve only"
+  },
+  "claims-mandate-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expense": 850000,
+      "indemnity": 4000000,
+      "latest_payment": 1800000,
+      "mandate": 5000000,
+      "reserve": null,
+      "single_cap": 1500000
+    },
+    "input_units": {
+      "expense": "GBP minor",
+      "indemnity": "GBP minor",
+      "latest_payment": "GBP minor",
+      "mandate": "GBP minor",
+      "reserve": "GBP minor",
+      "single_cap": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-claims-mandate",
+    "variation": "Withhold reserve"
+  }
+}

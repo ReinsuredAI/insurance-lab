@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,1,Source,R1
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,1,Field,rows
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,1,Value,200
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,2,Source,R2
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,2,Field,invalid postcode
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,2,Value,12
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,3,Source,R3
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,3,Field,missing class
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,3,Value,9
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,4,Source,R4
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,4,Field,both
+measure-data-defects,1.0.1,data-defects,complete,Fictional source records,4,Value,4
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,1,Step,flag count
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,1,Rule,invalid_postcode + missing_class
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,1,Result,21
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,1,Evidence,"R2, R3"
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,2,Step,affected
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,2,Rule,flag_count - both
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,2,Result,17
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,2,Evidence,"R2, R3, R4"
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,3,Step,defect rate
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,3,Rule,"rate(affected, rows)"
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,3,Result,8.50%
+measure-data-defects,1.0.1,data-defects,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

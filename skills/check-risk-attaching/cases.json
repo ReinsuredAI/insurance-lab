@@ -1,0 +1,62 @@
+{
+  "risk-attaching": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "loss": 65000000,
+      "loss_day": 160,
+      "risk_start": 80,
+      "year_end": 465,
+      "year_start": 100
+    },
+    "input_units": {
+      "loss": "GBP minor",
+      "loss_day": "count",
+      "risk_start": "count",
+      "year_end": "count",
+      "year_start": "count"
+    },
+    "synthetic": true,
+    "task": "check-risk-attaching",
+    "variation": "Original case"
+  },
+  "risk-attaching-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "loss": 65000000,
+      "loss_day": 160,
+      "risk_start": 100,
+      "year_end": 465,
+      "year_start": 100
+    },
+    "input_units": {
+      "loss": "GBP minor",
+      "loss_day": "count",
+      "risk_start": "count",
+      "year_end": "count",
+      "year_start": "count"
+    },
+    "synthetic": true,
+    "task": "check-risk-attaching",
+    "variation": "Change risk start only"
+  },
+  "risk-attaching-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "loss": 65000000,
+      "loss_day": 160,
+      "risk_start": null,
+      "year_end": 465,
+      "year_start": 100
+    },
+    "input_units": {
+      "loss": "GBP minor",
+      "loss_day": "count",
+      "risk_start": "count",
+      "year_end": "count",
+      "year_start": "count"
+    },
+    "synthetic": true,
+    "task": "check-risk-attaching",
+    "variation": "Withhold risk start"
+  }
+}

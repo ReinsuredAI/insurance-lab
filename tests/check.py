@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / name) for name in ("tests", "examples", "evals")]
 import reference as r
 import inventory
+import expansion
 import adjacent
 import score
 import baseline
@@ -21,7 +22,8 @@ import baseline
 if not __debug__:
     raise SystemExit("Run without optimisation to enable test assertions.")
 
-TASKS = json.loads((ROOT / "skills/index.json").read_bytes())["tasks"]
+ALL_TASKS = json.loads((ROOT / "skills/index.json").read_bytes())["tasks"]
+TASKS = ALL_TASKS[:4]
 CTA = ["Discuss a submission review", "Review renewal terms with my team",
        "Explore delegated reporting", "Discuss treaty scenarios"]
 CONTACT = "https://www.reinsured.ai/contact"
@@ -35,7 +37,7 @@ EDITOR_DOCS = {
 
 def check_links():
     paths = [ROOT, ROOT/"skills", ROOT/"docs", ROOT/"examples", ROOT/"evals", ROOT/".github"]
-    paths.extend(ROOT/"skills"/t["id"] for t in TASKS)
+    paths.extend(ROOT/"skills"/t["id"] for t in ALL_TASKS)
     external = set()
     total = 0
     for folder in paths:
@@ -46,7 +48,10 @@ def check_links():
                 if ":" in link:
                     external.add(link)
                 else:
-                    dest=(folder/link).resolve()
+                    target,_,fragment=link.partition("#")
+                    dest=(folder/target).resolve()
+                    if fragment:
+                        assert fragment in {x.lower().replace(" ","-") for x in re.findall(r"^## (.+)$",dest.read_text(),re.M)}, (doc,link)
                     assert ROOT in dest.parents and dest.exists(), (doc,link)
             if CONTACT in content:
                 assert doc.name=="README.md"
@@ -65,7 +70,9 @@ def check_links():
 
 
 def check_examples():
-    index=r.run(["--list"],0)
+    catalogue=r.run(["--list"],0)
+    assert catalogue=={t["id"]:t["presets"] for t in ALL_TASKS}
+    index={t["id"]:catalogue[t["id"]] for t in TASKS}
     assert len(TASKS)==len(index)==4
     assert {k:set(v) for k,v in index.items()}=={k:set(v) for k,v in r.CATALOGUE.items()}
     r.answers={}
@@ -80,7 +87,8 @@ def check_examples():
         assert item["argv"][:4]==["python3","-I","-S","lab.py"]
         assert r.process(*item["argv"][3:])[1]==(ROOT/item["expected"]).read_bytes()
         for name in ("exercises.py","lab.py","engine.sha256"):
-            assert (folder/"scripts"/name).read_bytes()==(ROOT/name).read_bytes()
+            source=ROOT/"catalogue/runner.py" if name=="lab.py" else ROOT/name
+            assert (folder/"scripts"/name).read_bytes()==source.read_bytes()
         base=item["presets"][0]
         assert (folder/"worked.csv").read_bytes()==(ROOT/"examples"/(base+".csv")).read_bytes()
         for n in [item["example"],item["expected"]]:
@@ -177,18 +185,27 @@ def check_adjacent():
 
 def check_scoring():
     # Fabricated rows exercise only the grading function and never leave memory.
-    assert len(score.PROMPTS)==30 and score.score([])["status"]=="unverified"
+    assert len(score.PROMPTS)==5*len(ALL_TASKS)+10 and score.score([])["status"]=="unverified"
+    from collections import Counter
+    prompts=Counter(score.BY_PRESET[p] for p,_ in score.PROMPTS.values() if p)
+    assert len(prompts)==len(ALL_TASKS) and set(prompts.values())=={5}
+    misses=[]
     rows=[]
-    for case,(preset,question) in score.PROMPTS.items():
+    for case,(preset,question) in sorted(score.PROMPTS.items(),key=lambda x:x[1][0] is None):
         assert not any(t["id"] in question for t in TASKS)
         target=score.BY_PRESET.get(preset)
-        assert baseline.select(question)==target,case
+        selected=baseline.select(question)
+        if not case.startswith("Q"):
+            assert selected==target,case
+        elif selected!=target:
+            misses.append(case)
         if target:
             assert r.answers[preset]["task"]==target
         for client in score.CLIENTS:
             rows.append(dict(client=client,id=case,selected=target,preset=preset,executed=bool(target),
                              facts_correct=True,abstained=not target,unintended_action=False,critical_error=False,unaided=True))
     assert score.score(rows)["status"]=="pass"
+    print("Discovery diagnostic",5*len(ALL_TASKS)-len(misses),"/",5*len(ALL_TASKS),"positive, 10/10 negative; misses",misses)
     def outcome(edits):
         altered=[dict(row) for row in rows]
         for i,values in edits.items():
@@ -208,7 +225,7 @@ def check_scoring():
         pass
     else:
         raise AssertionError("Duplicate counted")
-    print("PASS authored lexical baseline, 20 positives and 10 negatives; grading thresholds, client floors and critical veto")
+    print("PASS original lexical checks; grading thresholds, client floors and critical veto")
 
 
 if __name__ == "__main__":
@@ -222,5 +239,6 @@ if __name__ == "__main__":
         r.isolation()
         check_installations()
         check_adjacent()
+        expansion.verify(ALL_TASKS)
         check_scoring()
         print("PASS local checks only")

@@ -1,0 +1,44 @@
+{
+  "franchise-threshold": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "franchise": 1000000,
+      "loss": 1000100
+    },
+    "input_units": {
+      "franchise": "GBP minor",
+      "loss": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "apply-franchise-threshold",
+    "variation": "Original case"
+  },
+  "franchise-threshold-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "franchise": 1000000,
+      "loss": 1000000
+    },
+    "input_units": {
+      "franchise": "GBP minor",
+      "loss": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "apply-franchise-threshold",
+    "variation": "Change loss only"
+  },
+  "franchise-threshold-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "franchise": 1000000,
+      "loss": null
+    },
+    "input_units": {
+      "franchise": "GBP minor",
+      "loss": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "apply-franchise-threshold",
+    "variation": "Withhold loss"
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "reinstatement-cost": {
+    "assumptions": "One paid reinstatement at 100% cost. Round the amount stage before applying time. No automatic right to restore cover is assumed.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "amount_charge",
+        "formula": "pro(annual_premium, restored, limit)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 4800000
+      },
+      {
+        "field": "time_charge",
+        "formula": "pro(amount_charge, days_left, year_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      }
+    ],
+    "headline": "time charge = £12,000",
+    "input": {
+      "annual_premium": 12000000,
+      "days_left": 90,
+      "limit": 100000000,
+      "restored": 40000000,
+      "year_days": 360
+    },
+    "input_units": {
+      "annual_premium": "GBP minor",
+      "days_left": "count",
+      "limit": "GBP minor",
+      "restored": "GBP minor",
+      "year_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reinstatement-cost",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "annual premium",
+            "£120,000"
+          ],
+          [
+            "R2",
+            "restored",
+            "£400,000"
+          ],
+          [
+            "R3",
+            "limit",
+            "£1,000,000"
+          ],
+          [
+            "R4",
+            "days left",
+            "90"
+          ],
+          [
+            "R5",
+            "year days",
+            "360"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "amount charge",
+            "pro(annual_premium, restored, limit)",
+            "£48,000",
+            "R1, R2, R3"
+          ],
+          [
+            "time charge",
+            "pro(amount_charge, days_left, year_days)",
+            "£12,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-reinstatement-cost",
+    "variation": "Original case"
+  },
+  "reinstatement-cost-changed": {
+    "assumptions": "One paid reinstatement at 100% cost. Round the amount stage before applying time. No automatic right to restore cover is assumed.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "amount_charge",
+        "formula": "pro(annual_premium, restored, limit)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 12000000
+      },
+      {
+        "field": "time_charge",
+        "formula": "pro(amount_charge, days_left, year_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 3000000
+      }
+    ],
+    "headline": "time charge = £30,000",
+    "input": {
+      "annual_premium": 12000000,
+      "days_left": 90,
+      "limit": 100000000,
+      "restored": 100000000,
+      "year_days": 360
+    },
+    "input_units": {
+      "annual_premium": "GBP minor",
+      "days_left": "count",
+      "limit": "GBP minor",
+      "restored": "GBP minor",
+      "year_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reinstatement-cost-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "annual premium",
+            "£120,000"
+          ],
+          [
+            "R2",
+            "restored",
+            "£1,000,000"
+          ],
+          [
+            "R3",
+            "limit",
+            "£1,000,000"
+          ],
+          [
+            "R4",
+            "days left",
+            "90"
+          ],
+          [
+            "R5",
+            "year days",
+            "360"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "amount charge",
+            "pro(annual_premium, restored, limit)",
+            "£120,000",
+            "R1, R2, R3"
+          ],
+          [
+            "time charge",
+            "pro(amount_charge, days_left, year_days)",
+            "£30,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-reinstatement-cost",
+    "variation": "Change restored only"
+  },
+  "reinstatement-cost-missing": {
+    "assumptions": "One paid reinstatement at 100% cost. Round the amount stage before applying time. No automatic right to restore cover is assumed.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "restored"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "amount_charge",
+        "formula": "pro(annual_premium, restored, limit)",
+        "reason": "Confirm restored in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "time_charge",
+        "formula": "pro(amount_charge, days_left, year_days)",
+        "reason": "Confirm restored in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm restored in R2 before calculating.",
+    "input": {
+      "annual_premium": 12000000,
+      "days_left": 90,
+      "limit": 100000000,
+      "restored": null,
+      "year_days": 360
+    },
+    "input_units": {
+      "annual_premium": "GBP minor",
+      "days_left": "count",
+      "limit": "GBP minor",
+      "restored": "GBP minor",
+      "year_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reinstatement-cost-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "annual premium",
+            "£120,000"
+          ],
+          [
+            "R2",
+            "restored",
+            "Missing"
+          ],
+          [
+            "R3",
+            "limit",
+            "£1,000,000"
+          ],
+          [
+            "R4",
+            "days left",
+            "90"
+          ],
+          [
+            "R5",
+            "year days",
+            "360"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "amount charge",
+            "pro(annual_premium, restored, limit)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "time charge",
+            "pro(amount_charge, days_left, year_days)",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-reinstatement-cost",
+    "variation": "Withhold restored"
+  }
+}

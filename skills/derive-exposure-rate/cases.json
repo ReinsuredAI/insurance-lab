@@ -1,0 +1,50 @@
+{
+  "exposure-rate": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "declared": 500000000,
+      "fee": 40000,
+      "invoice": 2540000
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "fee": "GBP minor",
+      "invoice": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "derive-exposure-rate",
+    "variation": "Original case"
+  },
+  "exposure-rate-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "declared": 500000000,
+      "fee": 140000,
+      "invoice": 2540000
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "fee": "GBP minor",
+      "invoice": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "derive-exposure-rate",
+    "variation": "Change fee only"
+  },
+  "exposure-rate-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "declared": 500000000,
+      "fee": null,
+      "invoice": 2540000
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "fee": "GBP minor",
+      "invoice": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "derive-exposure-rate",
+    "variation": "Withhold fee"
+  }
+}

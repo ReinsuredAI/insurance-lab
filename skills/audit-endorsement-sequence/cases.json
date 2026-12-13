@@ -1,0 +1,56 @@
+{
+  "endorsement-sequence": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "duplicates": 2,
+      "first": 3,
+      "last": 11,
+      "rows": 9
+    },
+    "input_units": {
+      "duplicates": "count",
+      "first": "count",
+      "last": "count",
+      "rows": "count"
+    },
+    "synthetic": true,
+    "task": "audit-endorsement-sequence",
+    "variation": "Original case"
+  },
+  "endorsement-sequence-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "duplicates": 0,
+      "first": 3,
+      "last": 11,
+      "rows": 9
+    },
+    "input_units": {
+      "duplicates": "count",
+      "first": "count",
+      "last": "count",
+      "rows": "count"
+    },
+    "synthetic": true,
+    "task": "audit-endorsement-sequence",
+    "variation": "Change duplicates only"
+  },
+  "endorsement-sequence-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "duplicates": null,
+      "first": 3,
+      "last": 11,
+      "rows": 9
+    },
+    "input_units": {
+      "duplicates": "count",
+      "first": "count",
+      "last": "count",
+      "rows": "count"
+    },
+    "synthetic": true,
+    "task": "audit-endorsement-sequence",
+    "variation": "Withhold duplicates"
+  }
+}

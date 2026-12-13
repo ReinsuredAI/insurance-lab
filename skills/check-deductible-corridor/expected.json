@@ -1,0 +1,394 @@
+{
+  "deductible-corridor": {
+    "assumptions": "The percentage uses the insured value, not the loss. Confirm the exposure base before applying the corridor.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "raw",
+        "formula": "part(insured_value, rate_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 800000
+      },
+      {
+        "field": "after_floor",
+        "formula": "max(raw, minimum)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1000000
+      },
+      {
+        "field": "deductible",
+        "formula": "min(maximum, after_floor)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 1000000
+      }
+    ],
+    "headline": "deductible = £10,000",
+    "input": {
+      "insured_value": 40000000,
+      "maximum": 2500000,
+      "minimum": 1000000,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "insured_value": "GBP minor",
+      "maximum": "GBP minor",
+      "minimum": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "deductible-corridor",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "insured value",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "rate pct",
+            "2%"
+          ],
+          [
+            "R3",
+            "minimum",
+            "£10,000"
+          ],
+          [
+            "R4",
+            "maximum",
+            "£25,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "raw",
+            "part(insured_value, rate_pct)",
+            "£8,000",
+            "R1, R2"
+          ],
+          [
+            "after floor",
+            "max(raw, minimum)",
+            "£10,000",
+            "R1, R2, R3"
+          ],
+          [
+            "deductible",
+            "min(maximum, after_floor)",
+            "£10,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-deductible-corridor",
+    "variation": "Original case"
+  },
+  "deductible-corridor-changed": {
+    "assumptions": "The percentage uses the insured value, not the loss. Confirm the exposure base before applying the corridor.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "raw",
+        "formula": "part(insured_value, rate_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 4000000
+      },
+      {
+        "field": "after_floor",
+        "formula": "max(raw, minimum)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 4000000
+      },
+      {
+        "field": "deductible",
+        "formula": "min(maximum, after_floor)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 2500000
+      }
+    ],
+    "headline": "deductible = £25,000",
+    "input": {
+      "insured_value": 200000000,
+      "maximum": 2500000,
+      "minimum": 1000000,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "insured_value": "GBP minor",
+      "maximum": "GBP minor",
+      "minimum": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "deductible-corridor-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "insured value",
+            "£2,000,000"
+          ],
+          [
+            "R2",
+            "rate pct",
+            "2%"
+          ],
+          [
+            "R3",
+            "minimum",
+            "£10,000"
+          ],
+          [
+            "R4",
+            "maximum",
+            "£25,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "raw",
+            "part(insured_value, rate_pct)",
+            "£40,000",
+            "R1, R2"
+          ],
+          [
+            "after floor",
+            "max(raw, minimum)",
+            "£40,000",
+            "R1, R2, R3"
+          ],
+          [
+            "deductible",
+            "min(maximum, after_floor)",
+            "£25,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-deductible-corridor",
+    "variation": "Change insured value only"
+  },
+  "deductible-corridor-missing": {
+    "assumptions": "The percentage uses the insured value, not the loss. Confirm the exposure base before applying the corridor.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "insured_value"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "raw",
+        "formula": "part(insured_value, rate_pct)",
+        "reason": "Confirm insured value in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "after_floor",
+        "formula": "max(raw, minimum)",
+        "reason": "Confirm insured value in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "deductible",
+        "formula": "min(maximum, after_floor)",
+        "reason": "Confirm insured value in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm insured value in R1 before calculating.",
+    "input": {
+      "insured_value": null,
+      "maximum": 2500000,
+      "minimum": 1000000,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "insured_value": "GBP minor",
+      "maximum": "GBP minor",
+      "minimum": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "deductible-corridor-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "insured value",
+            "Missing"
+          ],
+          [
+            "R2",
+            "rate pct",
+            "2%"
+          ],
+          [
+            "R3",
+            "minimum",
+            "£10,000"
+          ],
+          [
+            "R4",
+            "maximum",
+            "£25,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "raw",
+            "part(insured_value, rate_pct)",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "after floor",
+            "max(raw, minimum)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "deductible",
+            "min(maximum, after_floor)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-deductible-corridor",
+    "variation": "Withhold insured value"
+  }
+}

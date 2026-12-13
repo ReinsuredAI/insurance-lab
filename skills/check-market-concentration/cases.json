@@ -1,0 +1,50 @@
+{
+  "market-concentration": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "affiliate_a": 300000000,
+      "affiliate_b": 150000000,
+      "other_capacity": 550000000
+    },
+    "input_units": {
+      "affiliate_a": "GBP minor",
+      "affiliate_b": "GBP minor",
+      "other_capacity": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-market-concentration",
+    "variation": "Original case"
+  },
+  "market-concentration-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "affiliate_a": 300000000,
+      "affiliate_b": 0,
+      "other_capacity": 550000000
+    },
+    "input_units": {
+      "affiliate_a": "GBP minor",
+      "affiliate_b": "GBP minor",
+      "other_capacity": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-market-concentration",
+    "variation": "Change affiliate b only"
+  },
+  "market-concentration-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "affiliate_a": 300000000,
+      "affiliate_b": null,
+      "other_capacity": 550000000
+    },
+    "input_units": {
+      "affiliate_a": "GBP minor",
+      "affiliate_b": "GBP minor",
+      "other_capacity": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-market-concentration",
+    "variation": "Withhold affiliate b"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "sublimit-basis": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "blanket": 20000000,
+      "per_site": 10000000,
+      "site_a": 16000000,
+      "site_b": 4000000
+    },
+    "input_units": {
+      "blanket": "GBP minor",
+      "per_site": "GBP minor",
+      "site_a": "GBP minor",
+      "site_b": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-sublimit-basis",
+    "variation": "Original case"
+  },
+  "sublimit-basis-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "blanket": 20000000,
+      "per_site": 10000000,
+      "site_a": 16000000,
+      "site_b": 10000000
+    },
+    "input_units": {
+      "blanket": "GBP minor",
+      "per_site": "GBP minor",
+      "site_a": "GBP minor",
+      "site_b": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-sublimit-basis",
+    "variation": "Change site b only"
+  },
+  "sublimit-basis-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "blanket": 20000000,
+      "per_site": 10000000,
+      "site_a": 16000000,
+      "site_b": null
+    },
+    "input_units": {
+      "blanket": "GBP minor",
+      "per_site": "GBP minor",
+      "site_a": "GBP minor",
+      "site_b": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-sublimit-basis",
+    "variation": "Withhold site b"
+  }
+}

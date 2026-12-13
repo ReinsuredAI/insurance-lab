@@ -1,0 +1,62 @@
+{
+  "claims-fund": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cash_added": 1500000,
+      "opening": 10000000,
+      "payments": 5400000,
+      "recoveries": 900000,
+      "target": 10000000
+    },
+    "input_units": {
+      "cash_added": "GBP minor",
+      "opening": "GBP minor",
+      "payments": "GBP minor",
+      "recoveries": "GBP minor",
+      "target": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-claims-fund",
+    "variation": "Original case"
+  },
+  "claims-fund-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cash_added": 4500000,
+      "opening": 10000000,
+      "payments": 5400000,
+      "recoveries": 900000,
+      "target": 10000000
+    },
+    "input_units": {
+      "cash_added": "GBP minor",
+      "opening": "GBP minor",
+      "payments": "GBP minor",
+      "recoveries": "GBP minor",
+      "target": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-claims-fund",
+    "variation": "Change cash added only"
+  },
+  "claims-fund-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cash_added": null,
+      "opening": 10000000,
+      "payments": 5400000,
+      "recoveries": 900000,
+      "target": 10000000
+    },
+    "input_units": {
+      "cash_added": "GBP minor",
+      "opening": "GBP minor",
+      "payments": "GBP minor",
+      "recoveries": "GBP minor",
+      "target": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-claims-fund",
+    "variation": "Withhold cash added"
+  }
+}

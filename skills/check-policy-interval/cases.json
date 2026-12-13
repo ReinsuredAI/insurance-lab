@@ -1,0 +1,56 @@
+{
+  "policy-interval": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expiry_hour": 36,
+      "inception_hour": 40,
+      "new_offset": 2,
+      "old_offset": 1
+    },
+    "input_units": {
+      "expiry_hour": "count",
+      "inception_hour": "count",
+      "new_offset": "count",
+      "old_offset": "count"
+    },
+    "synthetic": true,
+    "task": "check-policy-interval",
+    "variation": "Original case"
+  },
+  "policy-interval-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expiry_hour": 36,
+      "inception_hour": 37,
+      "new_offset": 2,
+      "old_offset": 1
+    },
+    "input_units": {
+      "expiry_hour": "count",
+      "inception_hour": "count",
+      "new_offset": "count",
+      "old_offset": "count"
+    },
+    "synthetic": true,
+    "task": "check-policy-interval",
+    "variation": "Change inception hour only"
+  },
+  "policy-interval-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expiry_hour": 36,
+      "inception_hour": null,
+      "new_offset": 2,
+      "old_offset": 1
+    },
+    "input_units": {
+      "expiry_hour": "count",
+      "inception_hour": "count",
+      "new_offset": "count",
+      "old_offset": "count"
+    },
+    "synthetic": true,
+    "task": "check-policy-interval",
+    "variation": "Withhold inception hour"
+  }
+}

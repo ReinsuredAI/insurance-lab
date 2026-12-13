@@ -1,0 +1,424 @@
+{
+  "claims-count": {
+    "assumptions": "Count a reopened file once after closure. The bridge checks totals only. Request file-level histories before attributing a discrepancy.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "active",
+        "formula": "opening + new + reopened",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 92
+      },
+      {
+        "field": "expected",
+        "formula": "active - closed",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 72
+      },
+      {
+        "field": "unexplained",
+        "formula": "reported - expected",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 3
+      }
+    ],
+    "headline": "unexplained = 3",
+    "input": {
+      "closed": 20,
+      "new": 18,
+      "opening": 70,
+      "reopened": 4,
+      "reported": 75
+    },
+    "input_units": {
+      "closed": "count",
+      "new": "count",
+      "opening": "count",
+      "reopened": "count",
+      "reported": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-count",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening",
+            "70"
+          ],
+          [
+            "R2",
+            "new",
+            "18"
+          ],
+          [
+            "R3",
+            "reopened",
+            "4"
+          ],
+          [
+            "R4",
+            "closed",
+            "20"
+          ],
+          [
+            "R5",
+            "reported",
+            "75"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "active",
+            "opening + new + reopened",
+            "92",
+            "R1, R2, R3"
+          ],
+          [
+            "expected",
+            "active - closed",
+            "72",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "unexplained",
+            "reported - expected",
+            "3",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-claims-count",
+    "variation": "Original case"
+  },
+  "claims-count-changed": {
+    "assumptions": "Count a reopened file once after closure. The bridge checks totals only. Request file-level histories before attributing a discrepancy.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "active",
+        "formula": "opening + new + reopened",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 92
+      },
+      {
+        "field": "expected",
+        "formula": "active - closed",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 72
+      },
+      {
+        "field": "unexplained",
+        "formula": "reported - expected",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "unexplained = 0",
+    "input": {
+      "closed": 20,
+      "new": 18,
+      "opening": 70,
+      "reopened": 4,
+      "reported": 72
+    },
+    "input_units": {
+      "closed": "count",
+      "new": "count",
+      "opening": "count",
+      "reopened": "count",
+      "reported": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-count-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening",
+            "70"
+          ],
+          [
+            "R2",
+            "new",
+            "18"
+          ],
+          [
+            "R3",
+            "reopened",
+            "4"
+          ],
+          [
+            "R4",
+            "closed",
+            "20"
+          ],
+          [
+            "R5",
+            "reported",
+            "72"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "active",
+            "opening + new + reopened",
+            "92",
+            "R1, R2, R3"
+          ],
+          [
+            "expected",
+            "active - closed",
+            "72",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "unexplained",
+            "reported - expected",
+            "0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-claims-count",
+    "variation": "Change reported only"
+  },
+  "claims-count-missing": {
+    "assumptions": "Count a reopened file once after closure. The bridge checks totals only. Request file-level histories before attributing a discrepancy.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "reported"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "active",
+        "formula": "opening + new + reopened",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 92
+      },
+      {
+        "field": "expected",
+        "formula": "active - closed",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 72
+      },
+      {
+        "field": "unexplained",
+        "formula": "reported - expected",
+        "reason": "Confirm reported in R5 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm reported in R5 before calculating.",
+    "input": {
+      "closed": 20,
+      "new": 18,
+      "opening": 70,
+      "reopened": 4,
+      "reported": null
+    },
+    "input_units": {
+      "closed": "count",
+      "new": "count",
+      "opening": "count",
+      "reopened": "count",
+      "reported": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-count-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening",
+            "70"
+          ],
+          [
+            "R2",
+            "new",
+            "18"
+          ],
+          [
+            "R3",
+            "reopened",
+            "4"
+          ],
+          [
+            "R4",
+            "closed",
+            "20"
+          ],
+          [
+            "R5",
+            "reported",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "active",
+            "opening + new + reopened",
+            "92",
+            "R1, R2, R3"
+          ],
+          [
+            "expected",
+            "active - closed",
+            "72",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "unexplained",
+            "reported - expected",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-claims-count",
+    "variation": "Withhold reported"
+  }
+}

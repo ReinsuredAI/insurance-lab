@@ -1,0 +1,367 @@
+{
+  "subscription-recovery": {
+    "assumptions": "Shares apply to the whole layer recovery. Do not redistribute an unsigned share. Neither collection nor creditworthiness is implied.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "allocation_a",
+        "formula": "part(layer_recovery, market_a)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 45000000
+      },
+      {
+        "field": "allocation_b",
+        "formula": "part(layer_recovery, market_b)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 50000000
+      },
+      {
+        "field": "unallocated",
+        "formula": "layer_recovery - allocation_a - allocation_b",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 5000000
+      }
+    ],
+    "headline": "unallocated = £50,000",
+    "input": {
+      "layer_recovery": 100000000,
+      "market_a": 4500,
+      "market_b": 5000
+    },
+    "input_units": {
+      "layer_recovery": "GBP minor",
+      "market_a": "basis points",
+      "market_b": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "subscription-recovery",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "layer recovery",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "market a",
+            "45%"
+          ],
+          [
+            "R3",
+            "market b",
+            "50%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "allocation a",
+            "part(layer_recovery, market_a)",
+            "£450,000",
+            "R1, R2"
+          ],
+          [
+            "allocation b",
+            "part(layer_recovery, market_b)",
+            "£500,000",
+            "R1, R3"
+          ],
+          [
+            "unallocated",
+            "layer_recovery - allocation_a - allocation_b",
+            "£50,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "allocate-subscription-recovery",
+    "variation": "Original case"
+  },
+  "subscription-recovery-changed": {
+    "assumptions": "Shares apply to the whole layer recovery. Do not redistribute an unsigned share. Neither collection nor creditworthiness is implied.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "allocation_a",
+        "formula": "part(layer_recovery, market_a)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 45000000
+      },
+      {
+        "field": "allocation_b",
+        "formula": "part(layer_recovery, market_b)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 55000000
+      },
+      {
+        "field": "unallocated",
+        "formula": "layer_recovery - allocation_a - allocation_b",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "unallocated = £0",
+    "input": {
+      "layer_recovery": 100000000,
+      "market_a": 4500,
+      "market_b": 5500
+    },
+    "input_units": {
+      "layer_recovery": "GBP minor",
+      "market_a": "basis points",
+      "market_b": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "subscription-recovery-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "layer recovery",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "market a",
+            "45%"
+          ],
+          [
+            "R3",
+            "market b",
+            "55%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "allocation a",
+            "part(layer_recovery, market_a)",
+            "£450,000",
+            "R1, R2"
+          ],
+          [
+            "allocation b",
+            "part(layer_recovery, market_b)",
+            "£550,000",
+            "R1, R3"
+          ],
+          [
+            "unallocated",
+            "layer_recovery - allocation_a - allocation_b",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "allocate-subscription-recovery",
+    "variation": "Change market b only"
+  },
+  "subscription-recovery-missing": {
+    "assumptions": "Shares apply to the whole layer recovery. Do not redistribute an unsigned share. Neither collection nor creditworthiness is implied.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "market_b"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "allocation_a",
+        "formula": "part(layer_recovery, market_a)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 45000000
+      },
+      {
+        "field": "allocation_b",
+        "formula": "part(layer_recovery, market_b)",
+        "reason": "Confirm market b in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "unallocated",
+        "formula": "layer_recovery - allocation_a - allocation_b",
+        "reason": "Confirm market b in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm market b in R3 before calculating.",
+    "input": {
+      "layer_recovery": 100000000,
+      "market_a": 4500,
+      "market_b": null
+    },
+    "input_units": {
+      "layer_recovery": "GBP minor",
+      "market_a": "basis points",
+      "market_b": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "subscription-recovery-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "layer recovery",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "market a",
+            "45%"
+          ],
+          [
+            "R3",
+            "market b",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "allocation a",
+            "part(layer_recovery, market_a)",
+            "£450,000",
+            "R1, R2"
+          ],
+          [
+            "allocation b",
+            "part(layer_recovery, market_b)",
+            "Withheld",
+            "R1, R3"
+          ],
+          [
+            "unallocated",
+            "layer_recovery - allocation_a - allocation_b",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "allocate-subscription-recovery",
+    "variation": "Withhold market b"
+  }
+}

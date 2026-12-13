@@ -1,0 +1,21 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,1,Source,R1
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,1,Field,quote
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,1,Value,"£60,000"
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,2,Source,R2
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,2,Field,expiring turnover
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,2,Value,"£8,000,000"
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,3,Source,R3
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,3,Field,renewal turnover
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,3,Value,"£10,000,000"
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,4,Source,R4
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,4,Field,expiring cost
+normalise-rating-base,1.0.1,rating-base,complete,Fictional source records,4,Value,"£50,000"
+normalise-rating-base,1.0.1,rating-base,complete,Calculation trace,1,Step,normalised
+normalise-rating-base,1.0.1,rating-base,complete,Calculation trace,1,Rule,"pro(quote, expiring_turnover, renewal_turnover)"
+normalise-rating-base,1.0.1,rating-base,complete,Calculation trace,1,Result,"£48,000"
+normalise-rating-base,1.0.1,rating-base,complete,Calculation trace,1,Evidence,"R1, R2, R3"
+normalise-rating-base,1.0.1,rating-base,complete,Calculation trace,2,Step,like for like
+normalise-rating-base,1.0.1,rating-base,complete,Calculation trace,2,Rule,normalised - expiring_cost
+normalise-rating-base,1.0.1,rating-base,complete,Calculation trace,2,Result,"−£2,000"
+normalise-rating-base,1.0.1,rating-base,complete,Calculation trace,2,Evidence,"R1, R2, R3, R4"

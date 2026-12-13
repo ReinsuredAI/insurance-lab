@@ -1,0 +1,367 @@
+{
+  "retroactive-date": {
+    "assumptions": "Use a common day origin and identical inception. An earlier date does not remove days. Do not determine whether an actual claim attaches.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "old_days",
+        "formula": "inception_day - old_retro_day",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 170
+      },
+      {
+        "field": "new_days",
+        "formula": "inception_day - new_retro_day",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 110
+      },
+      {
+        "field": "lost_days",
+        "formula": "max(0, old_days - new_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 60
+      }
+    ],
+    "headline": "lost days = 60",
+    "input": {
+      "inception_day": 200,
+      "new_retro_day": 90,
+      "old_retro_day": 30
+    },
+    "input_units": {
+      "inception_day": "count",
+      "new_retro_day": "count",
+      "old_retro_day": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "retroactive-date",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "old retro day",
+            "30"
+          ],
+          [
+            "R2",
+            "new retro day",
+            "90"
+          ],
+          [
+            "R3",
+            "inception day",
+            "200"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "old days",
+            "inception_day - old_retro_day",
+            "170",
+            "R1, R3"
+          ],
+          [
+            "new days",
+            "inception_day - new_retro_day",
+            "110",
+            "R2, R3"
+          ],
+          [
+            "lost days",
+            "max(0, old_days - new_days)",
+            "60",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-retroactive-date",
+    "variation": "Original case"
+  },
+  "retroactive-date-changed": {
+    "assumptions": "Use a common day origin and identical inception. An earlier date does not remove days. Do not determine whether an actual claim attaches.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "old_days",
+        "formula": "inception_day - old_retro_day",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 170
+      },
+      {
+        "field": "new_days",
+        "formula": "inception_day - new_retro_day",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 180
+      },
+      {
+        "field": "lost_days",
+        "formula": "max(0, old_days - new_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "lost days = 0",
+    "input": {
+      "inception_day": 200,
+      "new_retro_day": 20,
+      "old_retro_day": 30
+    },
+    "input_units": {
+      "inception_day": "count",
+      "new_retro_day": "count",
+      "old_retro_day": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "retroactive-date-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "old retro day",
+            "30"
+          ],
+          [
+            "R2",
+            "new retro day",
+            "20"
+          ],
+          [
+            "R3",
+            "inception day",
+            "200"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "old days",
+            "inception_day - old_retro_day",
+            "170",
+            "R1, R3"
+          ],
+          [
+            "new days",
+            "inception_day - new_retro_day",
+            "180",
+            "R2, R3"
+          ],
+          [
+            "lost days",
+            "max(0, old_days - new_days)",
+            "0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-retroactive-date",
+    "variation": "Change new retro day only"
+  },
+  "retroactive-date-missing": {
+    "assumptions": "Use a common day origin and identical inception. An earlier date does not remove days. Do not determine whether an actual claim attaches.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "new_retro_day"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "old_days",
+        "formula": "inception_day - old_retro_day",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 170
+      },
+      {
+        "field": "new_days",
+        "formula": "inception_day - new_retro_day",
+        "reason": "Confirm new retro day in R2 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "lost_days",
+        "formula": "max(0, old_days - new_days)",
+        "reason": "Confirm new retro day in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm new retro day in R2 before calculating.",
+    "input": {
+      "inception_day": 200,
+      "new_retro_day": null,
+      "old_retro_day": 30
+    },
+    "input_units": {
+      "inception_day": "count",
+      "new_retro_day": "count",
+      "old_retro_day": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "retroactive-date-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "old retro day",
+            "30"
+          ],
+          [
+            "R2",
+            "new retro day",
+            "Missing"
+          ],
+          [
+            "R3",
+            "inception day",
+            "200"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "old days",
+            "inception_day - old_retro_day",
+            "170",
+            "R1, R3"
+          ],
+          [
+            "new days",
+            "inception_day - new_retro_day",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "lost days",
+            "max(0, old_days - new_days)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-retroactive-date",
+    "variation": "Withhold new retro day"
+  }
+}

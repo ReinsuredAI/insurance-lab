@@ -1,0 +1,424 @@
+{
+  "policy-register": {
+    "assumptions": "All remaining unique roots have verified register matches. A transaction is not automatically a new risk. Investigate unmatched IDs separately.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "roots",
+        "formula": "risk_rows - endorsements - cancellations",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 540
+      },
+      {
+        "field": "matched",
+        "formula": "roots - duplicate_roots",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 537
+      },
+      {
+        "field": "unmatched",
+        "formula": "active - matched",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 13
+      }
+    ],
+    "headline": "unmatched = 13",
+    "input": {
+      "active": 550,
+      "cancellations": 5,
+      "duplicate_roots": 3,
+      "endorsements": 20,
+      "risk_rows": 565
+    },
+    "input_units": {
+      "active": "count",
+      "cancellations": "count",
+      "duplicate_roots": "count",
+      "endorsements": "count",
+      "risk_rows": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "policy-register",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "active",
+            "550"
+          ],
+          [
+            "R2",
+            "risk rows",
+            "565"
+          ],
+          [
+            "R3",
+            "endorsements",
+            "20"
+          ],
+          [
+            "R4",
+            "cancellations",
+            "5"
+          ],
+          [
+            "R5",
+            "duplicate roots",
+            "3"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "roots",
+            "risk_rows - endorsements - cancellations",
+            "540",
+            "R2, R3, R4"
+          ],
+          [
+            "matched",
+            "roots - duplicate_roots",
+            "537",
+            "R2, R3, R4, R5"
+          ],
+          [
+            "unmatched",
+            "active - matched",
+            "13",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "match-policy-register",
+    "variation": "Original case"
+  },
+  "policy-register-changed": {
+    "assumptions": "All remaining unique roots have verified register matches. A transaction is not automatically a new risk. Investigate unmatched IDs separately.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "roots",
+        "formula": "risk_rows - endorsements - cancellations",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 540
+      },
+      {
+        "field": "matched",
+        "formula": "roots - duplicate_roots",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 540
+      },
+      {
+        "field": "unmatched",
+        "formula": "active - matched",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 10
+      }
+    ],
+    "headline": "unmatched = 10",
+    "input": {
+      "active": 550,
+      "cancellations": 5,
+      "duplicate_roots": 0,
+      "endorsements": 20,
+      "risk_rows": 565
+    },
+    "input_units": {
+      "active": "count",
+      "cancellations": "count",
+      "duplicate_roots": "count",
+      "endorsements": "count",
+      "risk_rows": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "policy-register-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "active",
+            "550"
+          ],
+          [
+            "R2",
+            "risk rows",
+            "565"
+          ],
+          [
+            "R3",
+            "endorsements",
+            "20"
+          ],
+          [
+            "R4",
+            "cancellations",
+            "5"
+          ],
+          [
+            "R5",
+            "duplicate roots",
+            "0"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "roots",
+            "risk_rows - endorsements - cancellations",
+            "540",
+            "R2, R3, R4"
+          ],
+          [
+            "matched",
+            "roots - duplicate_roots",
+            "540",
+            "R2, R3, R4, R5"
+          ],
+          [
+            "unmatched",
+            "active - matched",
+            "10",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "match-policy-register",
+    "variation": "Change duplicate roots only"
+  },
+  "policy-register-missing": {
+    "assumptions": "All remaining unique roots have verified register matches. A transaction is not automatically a new risk. Investigate unmatched IDs separately.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "duplicate_roots"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "roots",
+        "formula": "risk_rows - endorsements - cancellations",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 540
+      },
+      {
+        "field": "matched",
+        "formula": "roots - duplicate_roots",
+        "reason": "Confirm duplicate roots in R5 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "unmatched",
+        "formula": "active - matched",
+        "reason": "Confirm duplicate roots in R5 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm duplicate roots in R5 before calculating.",
+    "input": {
+      "active": 550,
+      "cancellations": 5,
+      "duplicate_roots": null,
+      "endorsements": 20,
+      "risk_rows": 565
+    },
+    "input_units": {
+      "active": "count",
+      "cancellations": "count",
+      "duplicate_roots": "count",
+      "endorsements": "count",
+      "risk_rows": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "policy-register-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "active",
+            "550"
+          ],
+          [
+            "R2",
+            "risk rows",
+            "565"
+          ],
+          [
+            "R3",
+            "endorsements",
+            "20"
+          ],
+          [
+            "R4",
+            "cancellations",
+            "5"
+          ],
+          [
+            "R5",
+            "duplicate roots",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "roots",
+            "risk_rows - endorsements - cancellations",
+            "540",
+            "R2, R3, R4"
+          ],
+          [
+            "matched",
+            "roots - duplicate_roots",
+            "Withheld",
+            "R2, R3, R4, R5"
+          ],
+          [
+            "unmatched",
+            "active - matched",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "match-policy-register",
+    "variation": "Withhold duplicate roots"
+  }
+}

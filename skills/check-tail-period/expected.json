@@ -1,0 +1,415 @@
+{
+  "tail-period": {
+    "assumptions": "Both deadlines apply with the last day included. Discovery occurs during the extension. No conclusion about the underlying incident or reporting rights.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "extension_cutoff",
+        "formula": "expiry_day + extension_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 180
+      },
+      {
+        "field": "discovery_cutoff",
+        "formula": "discovery_day + report_within",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 174
+      },
+      {
+        "field": "late_days",
+        "formula": "max(0, notice_day - min(extension_cutoff, discovery_cutoff))",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 16
+      }
+    ],
+    "headline": "late days = 16",
+    "input": {
+      "discovery_day": 154,
+      "expiry_day": 120,
+      "extension_days": 60,
+      "notice_day": 190,
+      "report_within": 20
+    },
+    "input_units": {
+      "discovery_day": "count",
+      "expiry_day": "count",
+      "extension_days": "count",
+      "notice_day": "count",
+      "report_within": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "tail-period",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "expiry day",
+            "120"
+          ],
+          [
+            "R2",
+            "extension days",
+            "60"
+          ],
+          [
+            "R3",
+            "discovery day",
+            "154"
+          ],
+          [
+            "R4",
+            "report within",
+            "20"
+          ],
+          [
+            "R5",
+            "notice day",
+            "190"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "extension cutoff",
+            "expiry_day + extension_days",
+            "180",
+            "R1, R2"
+          ],
+          [
+            "discovery cutoff",
+            "discovery_day + report_within",
+            "174",
+            "R3, R4"
+          ],
+          [
+            "late days",
+            "max(0, notice_day - min(extension_cutoff, discovery_cutoff))",
+            "16",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-tail-period",
+    "variation": "Original case"
+  },
+  "tail-period-changed": {
+    "assumptions": "Both deadlines apply with the last day included. Discovery occurs during the extension. No conclusion about the underlying incident or reporting rights.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "extension_cutoff",
+        "formula": "expiry_day + extension_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 180
+      },
+      {
+        "field": "discovery_cutoff",
+        "formula": "discovery_day + report_within",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 174
+      },
+      {
+        "field": "late_days",
+        "formula": "max(0, notice_day - min(extension_cutoff, discovery_cutoff))",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "late days = 0",
+    "input": {
+      "discovery_day": 154,
+      "expiry_day": 120,
+      "extension_days": 60,
+      "notice_day": 174,
+      "report_within": 20
+    },
+    "input_units": {
+      "discovery_day": "count",
+      "expiry_day": "count",
+      "extension_days": "count",
+      "notice_day": "count",
+      "report_within": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "tail-period-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "expiry day",
+            "120"
+          ],
+          [
+            "R2",
+            "extension days",
+            "60"
+          ],
+          [
+            "R3",
+            "discovery day",
+            "154"
+          ],
+          [
+            "R4",
+            "report within",
+            "20"
+          ],
+          [
+            "R5",
+            "notice day",
+            "174"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "extension cutoff",
+            "expiry_day + extension_days",
+            "180",
+            "R1, R2"
+          ],
+          [
+            "discovery cutoff",
+            "discovery_day + report_within",
+            "174",
+            "R3, R4"
+          ],
+          [
+            "late days",
+            "max(0, notice_day - min(extension_cutoff, discovery_cutoff))",
+            "0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-tail-period",
+    "variation": "Change notice day only"
+  },
+  "tail-period-missing": {
+    "assumptions": "Both deadlines apply with the last day included. Discovery occurs during the extension. No conclusion about the underlying incident or reporting rights.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "notice_day"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "extension_cutoff",
+        "formula": "expiry_day + extension_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 180
+      },
+      {
+        "field": "discovery_cutoff",
+        "formula": "discovery_day + report_within",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 174
+      },
+      {
+        "field": "late_days",
+        "formula": "max(0, notice_day - min(extension_cutoff, discovery_cutoff))",
+        "reason": "Confirm notice day in R5 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm notice day in R5 before calculating.",
+    "input": {
+      "discovery_day": 154,
+      "expiry_day": 120,
+      "extension_days": 60,
+      "notice_day": null,
+      "report_within": 20
+    },
+    "input_units": {
+      "discovery_day": "count",
+      "expiry_day": "count",
+      "extension_days": "count",
+      "notice_day": "count",
+      "report_within": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "tail-period-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "expiry day",
+            "120"
+          ],
+          [
+            "R2",
+            "extension days",
+            "60"
+          ],
+          [
+            "R3",
+            "discovery day",
+            "154"
+          ],
+          [
+            "R4",
+            "report within",
+            "20"
+          ],
+          [
+            "R5",
+            "notice day",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "extension cutoff",
+            "expiry_day + extension_days",
+            "180",
+            "R1, R2"
+          ],
+          [
+            "discovery cutoff",
+            "discovery_day + report_within",
+            "174",
+            "R3, R4"
+          ],
+          [
+            "late days",
+            "max(0, notice_day - min(extension_cutoff, discovery_cutoff))",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-tail-period",
+    "variation": "Withhold notice day"
+  }
+}

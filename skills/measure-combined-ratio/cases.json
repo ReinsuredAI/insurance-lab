@@ -1,0 +1,56 @@
+{
+  "combined-ratio": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "acquisition": 10000000,
+      "earned": 100000000,
+      "expenses": 22000000,
+      "incurred": 64000000
+    },
+    "input_units": {
+      "acquisition": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "incurred": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-combined-ratio",
+    "variation": "Original case"
+  },
+  "combined-ratio-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "acquisition": 14000000,
+      "earned": 100000000,
+      "expenses": 22000000,
+      "incurred": 64000000
+    },
+    "input_units": {
+      "acquisition": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "incurred": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-combined-ratio",
+    "variation": "Change acquisition only"
+  },
+  "combined-ratio-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "acquisition": null,
+      "earned": 100000000,
+      "expenses": 22000000,
+      "incurred": 64000000
+    },
+    "input_units": {
+      "acquisition": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "incurred": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-combined-ratio",
+    "variation": "Withhold acquisition"
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "frequency-severity": {
+    "assumptions": "Use a positive exposure and a fixed count including zero-cost claims. No credibility adjustment, trend or forecast is assumed.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "claim_frequency",
+        "formula": "rate(claim_count, insured_years)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 400
+      },
+      {
+        "field": "mean_severity",
+        "formula": "pro(incurred, 1, claim_count)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 750000
+      },
+      {
+        "field": "cost_per_year",
+        "formula": "pro(incurred, 1, insured_years)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 30000
+      }
+    ],
+    "headline": "cost per year = £300",
+    "input": {
+      "claim_count": 20,
+      "incurred": 15000000,
+      "insured_years": 500
+    },
+    "input_units": {
+      "claim_count": "count",
+      "incurred": "GBP minor",
+      "insured_years": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "frequency-severity",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "insured years",
+            "500"
+          ],
+          [
+            "R2",
+            "claim count",
+            "20"
+          ],
+          [
+            "R3",
+            "incurred",
+            "£150,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "claim frequency",
+            "rate(claim_count, insured_years)",
+            "4%",
+            "R1, R2"
+          ],
+          [
+            "mean severity",
+            "pro(incurred, 1, claim_count)",
+            "£7,500",
+            "R2, R3"
+          ],
+          [
+            "cost per year",
+            "pro(incurred, 1, insured_years)",
+            "£300",
+            "R1, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-frequency-severity",
+    "variation": "Original case"
+  },
+  "frequency-severity-changed": {
+    "assumptions": "Use a positive exposure and a fixed count including zero-cost claims. No credibility adjustment, trend or forecast is assumed.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "claim_frequency",
+        "formula": "rate(claim_count, insured_years)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 400
+      },
+      {
+        "field": "mean_severity",
+        "formula": "pro(incurred, 1, claim_count)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "cost_per_year",
+        "formula": "pro(incurred, 1, insured_years)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "cost per year = £0",
+    "input": {
+      "claim_count": 20,
+      "incurred": 0,
+      "insured_years": 500
+    },
+    "input_units": {
+      "claim_count": "count",
+      "incurred": "GBP minor",
+      "insured_years": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "frequency-severity-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "insured years",
+            "500"
+          ],
+          [
+            "R2",
+            "claim count",
+            "20"
+          ],
+          [
+            "R3",
+            "incurred",
+            "£0"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "claim frequency",
+            "rate(claim_count, insured_years)",
+            "4%",
+            "R1, R2"
+          ],
+          [
+            "mean severity",
+            "pro(incurred, 1, claim_count)",
+            "£0",
+            "R2, R3"
+          ],
+          [
+            "cost per year",
+            "pro(incurred, 1, insured_years)",
+            "£0",
+            "R1, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-frequency-severity",
+    "variation": "Change incurred only"
+  },
+  "frequency-severity-missing": {
+    "assumptions": "Use a positive exposure and a fixed count including zero-cost claims. No credibility adjustment, trend or forecast is assumed.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "incurred"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "claim_frequency",
+        "formula": "rate(claim_count, insured_years)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 400
+      },
+      {
+        "field": "mean_severity",
+        "formula": "pro(incurred, 1, claim_count)",
+        "reason": "Confirm incurred in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "cost_per_year",
+        "formula": "pro(incurred, 1, insured_years)",
+        "reason": "Confirm incurred in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm incurred in R3 before calculating.",
+    "input": {
+      "claim_count": 20,
+      "incurred": null,
+      "insured_years": 500
+    },
+    "input_units": {
+      "claim_count": "count",
+      "incurred": "GBP minor",
+      "insured_years": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "frequency-severity-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "insured years",
+            "500"
+          ],
+          [
+            "R2",
+            "claim count",
+            "20"
+          ],
+          [
+            "R3",
+            "incurred",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "claim frequency",
+            "rate(claim_count, insured_years)",
+            "4%",
+            "R1, R2"
+          ],
+          [
+            "mean severity",
+            "pro(incurred, 1, claim_count)",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "cost per year",
+            "pro(incurred, 1, insured_years)",
+            "Withheld",
+            "R1, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-frequency-severity",
+    "variation": "Withhold incurred"
+  }
+}

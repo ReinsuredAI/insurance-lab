@@ -1,0 +1,241 @@
+{
+  "rate-on-line": {
+    "assumptions": "Both amounts are at 100% participation. The denominator is layer limit, not attachment or subject premium. Never infer adequacy.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "rate_on_line",
+        "formula": "rate(layer_premium, limit)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 600
+      }
+    ],
+    "headline": "rate on line = 6%",
+    "input": {
+      "layer_premium": 18000000,
+      "limit": 300000000
+    },
+    "input_units": {
+      "layer_premium": "GBP minor",
+      "limit": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "rate-on-line",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "layer premium",
+            "£180,000"
+          ],
+          [
+            "R2",
+            "limit",
+            "£3,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "rate on line",
+            "rate(layer_premium, limit)",
+            "6%",
+            "R1, R2"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-rate-on-line",
+    "variation": "Original case"
+  },
+  "rate-on-line-changed": {
+    "assumptions": "Both amounts are at 100% participation. The denominator is layer limit, not attachment or subject premium. Never infer adequacy.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "rate_on_line",
+        "formula": "rate(layer_premium, limit)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 800
+      }
+    ],
+    "headline": "rate on line = 8%",
+    "input": {
+      "layer_premium": 24000000,
+      "limit": 300000000
+    },
+    "input_units": {
+      "layer_premium": "GBP minor",
+      "limit": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "rate-on-line-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "layer premium",
+            "£240,000"
+          ],
+          [
+            "R2",
+            "limit",
+            "£3,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "rate on line",
+            "rate(layer_premium, limit)",
+            "8%",
+            "R1, R2"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-rate-on-line",
+    "variation": "Change layer premium only"
+  },
+  "rate-on-line-missing": {
+    "assumptions": "Both amounts are at 100% participation. The denominator is layer limit, not attachment or subject premium. Never infer adequacy.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "layer_premium"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "rate_on_line",
+        "formula": "rate(layer_premium, limit)",
+        "reason": "Confirm layer premium in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": null
+      }
+    ],
+    "headline": "Confirm layer premium in R1 before calculating.",
+    "input": {
+      "layer_premium": null,
+      "limit": 300000000
+    },
+    "input_units": {
+      "layer_premium": "GBP minor",
+      "limit": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "rate-on-line-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "layer premium",
+            "Missing"
+          ],
+          [
+            "R2",
+            "limit",
+            "£3,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "rate on line",
+            "rate(layer_premium, limit)",
+            "Withheld",
+            "R1, R2"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-rate-on-line",
+    "variation": "Withhold layer premium"
+  }
+}

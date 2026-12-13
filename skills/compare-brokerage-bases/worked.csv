@@ -1,0 +1,26 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Fictional source records,1,Source,R1
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Fictional source records,1,Field,gross
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Fictional source records,1,Value,"£80,000"
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Fictional source records,2,Source,R2
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Fictional source records,2,Field,embedded pct
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Fictional source records,2,Value,15%
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Fictional source records,3,Source,R3
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Fictional source records,3,Field,fee
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Fictional source records,3,Value,"£10,000"
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,1,Step,embedded
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,1,Rule,"part(gross, embedded_pct)"
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,1,Result,"£12,000"
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,1,Evidence,"R1, R2"
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,2,Step,net premium
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,2,Rule,gross - embedded
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,2,Result,"£68,000"
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,2,Evidence,"R1, R2"
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,3,Step,fee option
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,3,Rule,net_premium + fee
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,3,Result,"£78,000"
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,3,Evidence,"R1, R2, R3"
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,4,Step,difference
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,4,Rule,fee_option - gross
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,4,Result,"−£2,000"
+compare-brokerage-bases,1.0.1,brokerage-bases,complete,Calculation trace,4,Evidence,"R1, R2, R3"

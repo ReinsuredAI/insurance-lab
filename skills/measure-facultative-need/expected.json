@@ -1,0 +1,394 @@
+{
+  "facultative-need": {
+    "assumptions": "Assume disjoint signed capacities on the same risk basis. Pending quotes have no value. No placement is made.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "ordinary",
+        "formula": "retention + automatic",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 650000000
+      },
+      {
+        "field": "additional",
+        "formula": "max(0, gross_line - ordinary)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 200000000
+      },
+      {
+        "field": "need",
+        "formula": "max(0, additional - special)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 150000000
+      }
+    ],
+    "headline": "need = £1,500,000",
+    "input": {
+      "automatic": 500000000,
+      "gross_line": 850000000,
+      "retention": 150000000,
+      "special": 50000000
+    },
+    "input_units": {
+      "automatic": "GBP minor",
+      "gross_line": "GBP minor",
+      "retention": "GBP minor",
+      "special": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "facultative-need",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross line",
+            "£8,500,000"
+          ],
+          [
+            "R2",
+            "retention",
+            "£1,500,000"
+          ],
+          [
+            "R3",
+            "automatic",
+            "£5,000,000"
+          ],
+          [
+            "R4",
+            "special",
+            "£500,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "ordinary",
+            "retention + automatic",
+            "£6,500,000",
+            "R2, R3"
+          ],
+          [
+            "additional",
+            "max(0, gross_line - ordinary)",
+            "£2,000,000",
+            "R1, R2, R3"
+          ],
+          [
+            "need",
+            "max(0, additional - special)",
+            "£1,500,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-facultative-need",
+    "variation": "Original case"
+  },
+  "facultative-need-changed": {
+    "assumptions": "Assume disjoint signed capacities on the same risk basis. Pending quotes have no value. No placement is made.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "ordinary",
+        "formula": "retention + automatic",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 650000000
+      },
+      {
+        "field": "additional",
+        "formula": "max(0, gross_line - ordinary)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 200000000
+      },
+      {
+        "field": "need",
+        "formula": "max(0, additional - special)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "need = £0",
+    "input": {
+      "automatic": 500000000,
+      "gross_line": 850000000,
+      "retention": 150000000,
+      "special": 200000000
+    },
+    "input_units": {
+      "automatic": "GBP minor",
+      "gross_line": "GBP minor",
+      "retention": "GBP minor",
+      "special": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "facultative-need-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross line",
+            "£8,500,000"
+          ],
+          [
+            "R2",
+            "retention",
+            "£1,500,000"
+          ],
+          [
+            "R3",
+            "automatic",
+            "£5,000,000"
+          ],
+          [
+            "R4",
+            "special",
+            "£2,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "ordinary",
+            "retention + automatic",
+            "£6,500,000",
+            "R2, R3"
+          ],
+          [
+            "additional",
+            "max(0, gross_line - ordinary)",
+            "£2,000,000",
+            "R1, R2, R3"
+          ],
+          [
+            "need",
+            "max(0, additional - special)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-facultative-need",
+    "variation": "Change special only"
+  },
+  "facultative-need-missing": {
+    "assumptions": "Assume disjoint signed capacities on the same risk basis. Pending quotes have no value. No placement is made.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "special"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "ordinary",
+        "formula": "retention + automatic",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 650000000
+      },
+      {
+        "field": "additional",
+        "formula": "max(0, gross_line - ordinary)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 200000000
+      },
+      {
+        "field": "need",
+        "formula": "max(0, additional - special)",
+        "reason": "Confirm special in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm special in R4 before calculating.",
+    "input": {
+      "automatic": 500000000,
+      "gross_line": 850000000,
+      "retention": 150000000,
+      "special": null
+    },
+    "input_units": {
+      "automatic": "GBP minor",
+      "gross_line": "GBP minor",
+      "retention": "GBP minor",
+      "special": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "facultative-need-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross line",
+            "£8,500,000"
+          ],
+          [
+            "R2",
+            "retention",
+            "£1,500,000"
+          ],
+          [
+            "R3",
+            "automatic",
+            "£5,000,000"
+          ],
+          [
+            "R4",
+            "special",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "ordinary",
+            "retention + automatic",
+            "£6,500,000",
+            "R2, R3"
+          ],
+          [
+            "additional",
+            "max(0, gross_line - ordinary)",
+            "£2,000,000",
+            "R1, R2, R3"
+          ],
+          [
+            "need",
+            "max(0, additional - special)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-facultative-need",
+    "variation": "Withhold special"
+  }
+}

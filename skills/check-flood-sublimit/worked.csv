@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,1,Source,R1
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,1,Field,annual cap
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,1,Value,"£300,000"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,2,Source,R2
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,2,Field,prior flood
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,2,Value,"£210,000"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,3,Source,R3
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,3,Field,new loss
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,3,Value,"£135,000"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,4,Source,R4
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,4,Field,event excess
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Fictional source records,4,Value,"£5,000"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,1,Step,unused
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,1,Rule,"max(0, annual_cap - prior_flood)"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,1,Result,"£90,000"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,1,Evidence,"R1, R2"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,2,Step,net event
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,2,Rule,"max(0, new_loss - event_excess)"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,2,Result,"£130,000"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,2,Evidence,"R3, R4"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,3,Step,within sublimit
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,3,Rule,"min(unused, net_event)"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,3,Result,"£90,000"
+check-flood-sublimit,1.0.1,flood-sublimit,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

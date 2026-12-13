@@ -1,0 +1,11 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+calculate-rate-on-line,1.0.1,rate-on-line,complete,Fictional source records,1,Source,R1
+calculate-rate-on-line,1.0.1,rate-on-line,complete,Fictional source records,1,Field,layer premium
+calculate-rate-on-line,1.0.1,rate-on-line,complete,Fictional source records,1,Value,"£180,000"
+calculate-rate-on-line,1.0.1,rate-on-line,complete,Fictional source records,2,Source,R2
+calculate-rate-on-line,1.0.1,rate-on-line,complete,Fictional source records,2,Field,limit
+calculate-rate-on-line,1.0.1,rate-on-line,complete,Fictional source records,2,Value,"£3,000,000"
+calculate-rate-on-line,1.0.1,rate-on-line,complete,Calculation trace,1,Step,rate on line
+calculate-rate-on-line,1.0.1,rate-on-line,complete,Calculation trace,1,Rule,"rate(layer_premium, limit)"
+calculate-rate-on-line,1.0.1,rate-on-line,complete,Calculation trace,1,Result,6%
+calculate-rate-on-line,1.0.1,rate-on-line,complete,Calculation trace,1,Evidence,"R1, R2"

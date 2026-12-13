@@ -1,0 +1,56 @@
+{
+  "premium-tax-base": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "exempt": 1800000,
+      "specimen_rate": 800,
+      "taxable_fee": 200000,
+      "written": 10000000
+    },
+    "input_units": {
+      "exempt": "GBP minor",
+      "specimen_rate": "basis points",
+      "taxable_fee": "GBP minor",
+      "written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-premium-tax-base",
+    "variation": "Original case"
+  },
+  "premium-tax-base-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "exempt": 0,
+      "specimen_rate": 800,
+      "taxable_fee": 200000,
+      "written": 10000000
+    },
+    "input_units": {
+      "exempt": "GBP minor",
+      "specimen_rate": "basis points",
+      "taxable_fee": "GBP minor",
+      "written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-premium-tax-base",
+    "variation": "Change exempt only"
+  },
+  "premium-tax-base-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "exempt": null,
+      "specimen_rate": 800,
+      "taxable_fee": 200000,
+      "written": 10000000
+    },
+    "input_units": {
+      "exempt": "GBP minor",
+      "specimen_rate": "basis points",
+      "taxable_fee": "GBP minor",
+      "written": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-premium-tax-base",
+    "variation": "Withhold exempt"
+  }
+}

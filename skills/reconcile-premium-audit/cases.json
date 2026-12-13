@@ -1,0 +1,56 @@
+{
+  "premium-audit": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "deposit": 1000000,
+      "minimum": 800000,
+      "payroll": 84000000,
+      "per_mille": 15
+    },
+    "input_units": {
+      "deposit": "GBP minor",
+      "minimum": "GBP minor",
+      "payroll": "GBP minor",
+      "per_mille": "count"
+    },
+    "synthetic": true,
+    "task": "reconcile-premium-audit",
+    "variation": "Original case"
+  },
+  "premium-audit-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "deposit": 1000000,
+      "minimum": 800000,
+      "payroll": 40000000,
+      "per_mille": 15
+    },
+    "input_units": {
+      "deposit": "GBP minor",
+      "minimum": "GBP minor",
+      "payroll": "GBP minor",
+      "per_mille": "count"
+    },
+    "synthetic": true,
+    "task": "reconcile-premium-audit",
+    "variation": "Change payroll only"
+  },
+  "premium-audit-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "deposit": 1000000,
+      "minimum": 800000,
+      "payroll": null,
+      "per_mille": 15
+    },
+    "input_units": {
+      "deposit": "GBP minor",
+      "minimum": "GBP minor",
+      "payroll": "GBP minor",
+      "per_mille": "count"
+    },
+    "synthetic": true,
+    "task": "reconcile-premium-audit",
+    "variation": "Withhold payroll"
+  }
+}

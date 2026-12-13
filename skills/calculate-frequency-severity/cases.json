@@ -1,0 +1,50 @@
+{
+  "frequency-severity": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "claim_count": 20,
+      "incurred": 15000000,
+      "insured_years": 500
+    },
+    "input_units": {
+      "claim_count": "count",
+      "incurred": "GBP minor",
+      "insured_years": "count"
+    },
+    "synthetic": true,
+    "task": "calculate-frequency-severity",
+    "variation": "Original case"
+  },
+  "frequency-severity-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "claim_count": 20,
+      "incurred": 0,
+      "insured_years": 500
+    },
+    "input_units": {
+      "claim_count": "count",
+      "incurred": "GBP minor",
+      "insured_years": "count"
+    },
+    "synthetic": true,
+    "task": "calculate-frequency-severity",
+    "variation": "Change incurred only"
+  },
+  "frequency-severity-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "claim_count": 20,
+      "incurred": null,
+      "insured_years": 500
+    },
+    "input_units": {
+      "claim_count": "count",
+      "incurred": "GBP minor",
+      "insured_years": "count"
+    },
+    "synthetic": true,
+    "task": "calculate-frequency-severity",
+    "variation": "Withhold incurred"
+  }
+}

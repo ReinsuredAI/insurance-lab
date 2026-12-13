@@ -1,0 +1,56 @@
+{
+  "subjectivities": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "accepted": 4,
+      "both": 1,
+      "mandatory": 8,
+      "waivers": 3
+    },
+    "input_units": {
+      "accepted": "count",
+      "both": "count",
+      "mandatory": "count",
+      "waivers": "count"
+    },
+    "synthetic": true,
+    "task": "track-subjectivities",
+    "variation": "Original case"
+  },
+  "subjectivities-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "accepted": 4,
+      "both": 1,
+      "mandatory": 8,
+      "waivers": 5
+    },
+    "input_units": {
+      "accepted": "count",
+      "both": "count",
+      "mandatory": "count",
+      "waivers": "count"
+    },
+    "synthetic": true,
+    "task": "track-subjectivities",
+    "variation": "Change waivers only"
+  },
+  "subjectivities-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "accepted": 4,
+      "both": 1,
+      "mandatory": 8,
+      "waivers": null
+    },
+    "input_units": {
+      "accepted": "count",
+      "both": "count",
+      "mandatory": "count",
+      "waivers": "count"
+    },
+    "synthetic": true,
+    "task": "track-subjectivities",
+    "variation": "Withhold waivers"
+  }
+}

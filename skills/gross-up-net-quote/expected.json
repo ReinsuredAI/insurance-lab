@@ -1,0 +1,289 @@
+{
+  "up-net-quote": {
+    "assumptions": "Brokerage is a percentage of gross premium. Require a positive retained percentage. Do not add the brokerage rate directly to net.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "kept_share",
+        "formula": "10000 - brokerage_pct",
+        "reason": null,
+        "sources": [
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 8500
+      },
+      {
+        "field": "gross",
+        "formula": "pro(market_net, 10000, kept_share)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 10000000
+      }
+    ],
+    "headline": "gross = £100,000",
+    "input": {
+      "brokerage_pct": 1500,
+      "market_net": 8500000
+    },
+    "input_units": {
+      "brokerage_pct": "basis points",
+      "market_net": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "up-net-quote",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "market net",
+            "£85,000"
+          ],
+          [
+            "R2",
+            "brokerage pct",
+            "15%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "kept share",
+            "10000 - brokerage_pct",
+            "85%",
+            "R2"
+          ],
+          [
+            "gross",
+            "pro(market_net, 10000, kept_share)",
+            "£100,000",
+            "R1, R2"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "gross-up-net-quote",
+    "variation": "Original case"
+  },
+  "up-net-quote-changed": {
+    "assumptions": "Brokerage is a percentage of gross premium. Require a positive retained percentage. Do not add the brokerage rate directly to net.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "kept_share",
+        "formula": "10000 - brokerage_pct",
+        "reason": null,
+        "sources": [
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": 10000
+      },
+      {
+        "field": "gross",
+        "formula": "pro(market_net, 10000, kept_share)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 8500000
+      }
+    ],
+    "headline": "gross = £85,000",
+    "input": {
+      "brokerage_pct": 0,
+      "market_net": 8500000
+    },
+    "input_units": {
+      "brokerage_pct": "basis points",
+      "market_net": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "up-net-quote-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "market net",
+            "£85,000"
+          ],
+          [
+            "R2",
+            "brokerage pct",
+            "0%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "kept share",
+            "10000 - brokerage_pct",
+            "100%",
+            "R2"
+          ],
+          [
+            "gross",
+            "pro(market_net, 10000, kept_share)",
+            "£85,000",
+            "R1, R2"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "gross-up-net-quote",
+    "variation": "Change brokerage pct only"
+  },
+  "up-net-quote-missing": {
+    "assumptions": "Brokerage is a percentage of gross premium. Require a positive retained percentage. Do not add the brokerage rate directly to net.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "brokerage_pct"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "kept_share",
+        "formula": "10000 - brokerage_pct",
+        "reason": "Confirm brokerage pct in R2 before calculating.",
+        "sources": [
+          "R2"
+        ],
+        "unit": "basis points",
+        "value": null
+      },
+      {
+        "field": "gross",
+        "formula": "pro(market_net, 10000, kept_share)",
+        "reason": "Confirm brokerage pct in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm brokerage pct in R2 before calculating.",
+    "input": {
+      "brokerage_pct": null,
+      "market_net": 8500000
+    },
+    "input_units": {
+      "brokerage_pct": "basis points",
+      "market_net": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "up-net-quote-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "market net",
+            "£85,000"
+          ],
+          [
+            "R2",
+            "brokerage pct",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "kept share",
+            "10000 - brokerage_pct",
+            "Withheld",
+            "R2"
+          ],
+          [
+            "gross",
+            "pro(market_net, 10000, kept_share)",
+            "Withheld",
+            "R1, R2"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "gross-up-net-quote",
+    "variation": "Withhold brokerage pct"
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "territory-mix": {
+    "assumptions": "Keep overseas premium fixed and use positive domestic additions only. This is a mix sensitivity, never a recommendation to write business.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "required_total",
+        "formula": "ceildiv(overseas * 10000, ceiling)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 120000000
+      },
+      {
+        "field": "additional",
+        "formula": "max(0, required_total - overseas - domestic)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 20000000
+      }
+    ],
+    "headline": "additional = £200,000",
+    "input": {
+      "ceiling": 2500,
+      "domestic": 70000000,
+      "overseas": 30000000
+    },
+    "input_units": {
+      "ceiling": "basis points",
+      "domestic": "GBP minor",
+      "overseas": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "territory-mix",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "overseas",
+            "£300,000"
+          ],
+          [
+            "R2",
+            "domestic",
+            "£700,000"
+          ],
+          [
+            "R3",
+            "ceiling",
+            "25%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "required total",
+            "ceildiv(overseas * 10000, ceiling)",
+            "£1,200,000",
+            "R1, R3"
+          ],
+          [
+            "additional",
+            "max(0, required_total - overseas - domestic)",
+            "£200,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-territory-mix",
+    "variation": "Original case"
+  },
+  "territory-mix-changed": {
+    "assumptions": "Keep overseas premium fixed and use positive domestic additions only. This is a mix sensitivity, never a recommendation to write business.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "required_total",
+        "formula": "ceildiv(overseas * 10000, ceiling)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 120000000
+      },
+      {
+        "field": "additional",
+        "formula": "max(0, required_total - overseas - domestic)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "additional = £0",
+    "input": {
+      "ceiling": 2500,
+      "domestic": 90000000,
+      "overseas": 30000000
+    },
+    "input_units": {
+      "ceiling": "basis points",
+      "domestic": "GBP minor",
+      "overseas": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "territory-mix-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "overseas",
+            "£300,000"
+          ],
+          [
+            "R2",
+            "domestic",
+            "£900,000"
+          ],
+          [
+            "R3",
+            "ceiling",
+            "25%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "required total",
+            "ceildiv(overseas * 10000, ceiling)",
+            "£1,200,000",
+            "R1, R3"
+          ],
+          [
+            "additional",
+            "max(0, required_total - overseas - domestic)",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-territory-mix",
+    "variation": "Change domestic only"
+  },
+  "territory-mix-missing": {
+    "assumptions": "Keep overseas premium fixed and use positive domestic additions only. This is a mix sensitivity, never a recommendation to write business.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "domestic"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "required_total",
+        "formula": "ceildiv(overseas * 10000, ceiling)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 120000000
+      },
+      {
+        "field": "additional",
+        "formula": "max(0, required_total - overseas - domestic)",
+        "reason": "Confirm domestic in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm domestic in R2 before calculating.",
+    "input": {
+      "ceiling": 2500,
+      "domestic": null,
+      "overseas": 30000000
+    },
+    "input_units": {
+      "ceiling": "basis points",
+      "domestic": "GBP minor",
+      "overseas": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "territory-mix-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "overseas",
+            "£300,000"
+          ],
+          [
+            "R2",
+            "domestic",
+            "Missing"
+          ],
+          [
+            "R3",
+            "ceiling",
+            "25%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "required total",
+            "ceildiv(overseas * 10000, ceiling)",
+            "£1,200,000",
+            "R1, R3"
+          ],
+          [
+            "additional",
+            "max(0, required_total - overseas - domestic)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-territory-mix",
+    "variation": "Withhold domestic"
+  }
+}

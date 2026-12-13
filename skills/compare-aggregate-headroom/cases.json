@@ -1,0 +1,56 @@
+{
+  "aggregate-headroom": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "aggregate": 1000000000,
+      "committed_a": 450000000,
+      "committed_b": 250000000,
+      "requested": 400000000
+    },
+    "input_units": {
+      "aggregate": "GBP minor",
+      "committed_a": "GBP minor",
+      "committed_b": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-aggregate-headroom",
+    "variation": "Original case"
+  },
+  "aggregate-headroom-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "aggregate": 1000000000,
+      "committed_a": 450000000,
+      "committed_b": 250000000,
+      "requested": 300000000
+    },
+    "input_units": {
+      "aggregate": "GBP minor",
+      "committed_a": "GBP minor",
+      "committed_b": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-aggregate-headroom",
+    "variation": "Change requested only"
+  },
+  "aggregate-headroom-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "aggregate": 1000000000,
+      "committed_a": 450000000,
+      "committed_b": 250000000,
+      "requested": null
+    },
+    "input_units": {
+      "aggregate": "GBP minor",
+      "committed_a": "GBP minor",
+      "committed_b": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-aggregate-headroom",
+    "variation": "Withhold requested"
+  }
+}

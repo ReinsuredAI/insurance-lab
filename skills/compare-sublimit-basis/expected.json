@@ -1,0 +1,397 @@
+{
+  "sublimit-basis": {
+    "assumptions": "Both locations are assumed eligible under one event. Apply the stated caps only. Signed wording and other constraints require separate review.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "separate",
+        "formula": "min(site_a, per_site) + min(site_b, per_site)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 14000000
+      },
+      {
+        "field": "pooled",
+        "formula": "min(site_a + site_b, blanket)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 20000000
+      },
+      {
+        "field": "difference",
+        "formula": "pooled - separate",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 6000000
+      }
+    ],
+    "headline": "difference = £60,000",
+    "input": {
+      "blanket": 20000000,
+      "per_site": 10000000,
+      "site_a": 16000000,
+      "site_b": 4000000
+    },
+    "input_units": {
+      "blanket": "GBP minor",
+      "per_site": "GBP minor",
+      "site_a": "GBP minor",
+      "site_b": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "sublimit-basis",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "site a",
+            "£160,000"
+          ],
+          [
+            "R2",
+            "site b",
+            "£40,000"
+          ],
+          [
+            "R3",
+            "per site",
+            "£100,000"
+          ],
+          [
+            "R4",
+            "blanket",
+            "£200,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "separate",
+            "min(site_a, per_site) + min(site_b, per_site)",
+            "£140,000",
+            "R1, R2, R3"
+          ],
+          [
+            "pooled",
+            "min(site_a + site_b, blanket)",
+            "£200,000",
+            "R1, R2, R4"
+          ],
+          [
+            "difference",
+            "pooled - separate",
+            "£60,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "compare-sublimit-basis",
+    "variation": "Original case"
+  },
+  "sublimit-basis-changed": {
+    "assumptions": "Both locations are assumed eligible under one event. Apply the stated caps only. Signed wording and other constraints require separate review.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "separate",
+        "formula": "min(site_a, per_site) + min(site_b, per_site)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 20000000
+      },
+      {
+        "field": "pooled",
+        "formula": "min(site_a + site_b, blanket)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 20000000
+      },
+      {
+        "field": "difference",
+        "formula": "pooled - separate",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "difference = £0",
+    "input": {
+      "blanket": 20000000,
+      "per_site": 10000000,
+      "site_a": 16000000,
+      "site_b": 10000000
+    },
+    "input_units": {
+      "blanket": "GBP minor",
+      "per_site": "GBP minor",
+      "site_a": "GBP minor",
+      "site_b": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "sublimit-basis-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "site a",
+            "£160,000"
+          ],
+          [
+            "R2",
+            "site b",
+            "£100,000"
+          ],
+          [
+            "R3",
+            "per site",
+            "£100,000"
+          ],
+          [
+            "R4",
+            "blanket",
+            "£200,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "separate",
+            "min(site_a, per_site) + min(site_b, per_site)",
+            "£200,000",
+            "R1, R2, R3"
+          ],
+          [
+            "pooled",
+            "min(site_a + site_b, blanket)",
+            "£200,000",
+            "R1, R2, R4"
+          ],
+          [
+            "difference",
+            "pooled - separate",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "compare-sublimit-basis",
+    "variation": "Change site b only"
+  },
+  "sublimit-basis-missing": {
+    "assumptions": "Both locations are assumed eligible under one event. Apply the stated caps only. Signed wording and other constraints require separate review.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "site_b"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "separate",
+        "formula": "min(site_a, per_site) + min(site_b, per_site)",
+        "reason": "Confirm site b in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "pooled",
+        "formula": "min(site_a + site_b, blanket)",
+        "reason": "Confirm site b in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "difference",
+        "formula": "pooled - separate",
+        "reason": "Confirm site b in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm site b in R2 before calculating.",
+    "input": {
+      "blanket": 20000000,
+      "per_site": 10000000,
+      "site_a": 16000000,
+      "site_b": null
+    },
+    "input_units": {
+      "blanket": "GBP minor",
+      "per_site": "GBP minor",
+      "site_a": "GBP minor",
+      "site_b": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "sublimit-basis-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "site a",
+            "£160,000"
+          ],
+          [
+            "R2",
+            "site b",
+            "Missing"
+          ],
+          [
+            "R3",
+            "per site",
+            "£100,000"
+          ],
+          [
+            "R4",
+            "blanket",
+            "£200,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "separate",
+            "min(site_a, per_site) + min(site_b, per_site)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "pooled",
+            "min(site_a + site_b, blanket)",
+            "Withheld",
+            "R1, R2, R4"
+          ],
+          [
+            "difference",
+            "pooled - separate",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "compare-sublimit-basis",
+    "variation": "Withhold site b"
+  }
+}

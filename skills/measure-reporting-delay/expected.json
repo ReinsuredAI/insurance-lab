@@ -1,0 +1,316 @@
+{
+  "reporting-delay": {
+    "assumptions": "Use day numbers in the same year and elapsed calendar days. This is an internal service target, never a coverage decision.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "lag_days",
+        "formula": "received_day - loss_day",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 19
+      },
+      {
+        "field": "overdue_days",
+        "formula": "max(0, lag_days - target_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 12
+      }
+    ],
+    "headline": "overdue days = 12",
+    "input": {
+      "loss_day": 32,
+      "received_day": 51,
+      "target_days": 7
+    },
+    "input_units": {
+      "loss_day": "count",
+      "received_day": "count",
+      "target_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reporting-delay",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "loss day",
+            "32"
+          ],
+          [
+            "R2",
+            "received day",
+            "51"
+          ],
+          [
+            "R3",
+            "target days",
+            "7"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "lag days",
+            "received_day - loss_day",
+            "19",
+            "R1, R2"
+          ],
+          [
+            "overdue days",
+            "max(0, lag_days - target_days)",
+            "12",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-reporting-delay",
+    "variation": "Original case"
+  },
+  "reporting-delay-changed": {
+    "assumptions": "Use day numbers in the same year and elapsed calendar days. This is an internal service target, never a coverage decision.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "lag_days",
+        "formula": "received_day - loss_day",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 7
+      },
+      {
+        "field": "overdue_days",
+        "formula": "max(0, lag_days - target_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "overdue days = 0",
+    "input": {
+      "loss_day": 32,
+      "received_day": 39,
+      "target_days": 7
+    },
+    "input_units": {
+      "loss_day": "count",
+      "received_day": "count",
+      "target_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reporting-delay-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "loss day",
+            "32"
+          ],
+          [
+            "R2",
+            "received day",
+            "39"
+          ],
+          [
+            "R3",
+            "target days",
+            "7"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "lag days",
+            "received_day - loss_day",
+            "7",
+            "R1, R2"
+          ],
+          [
+            "overdue days",
+            "max(0, lag_days - target_days)",
+            "0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-reporting-delay",
+    "variation": "Change received day only"
+  },
+  "reporting-delay-missing": {
+    "assumptions": "Use day numbers in the same year and elapsed calendar days. This is an internal service target, never a coverage decision.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "received_day"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "lag_days",
+        "formula": "received_day - loss_day",
+        "reason": "Confirm received day in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "overdue_days",
+        "formula": "max(0, lag_days - target_days)",
+        "reason": "Confirm received day in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm received day in R2 before calculating.",
+    "input": {
+      "loss_day": 32,
+      "received_day": null,
+      "target_days": 7
+    },
+    "input_units": {
+      "loss_day": "count",
+      "received_day": "count",
+      "target_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reporting-delay-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "loss day",
+            "32"
+          ],
+          [
+            "R2",
+            "received day",
+            "Missing"
+          ],
+          [
+            "R3",
+            "target days",
+            "7"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "lag days",
+            "received_day - loss_day",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "overdue days",
+            "max(0, lag_days - target_days)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-reporting-delay",
+    "variation": "Withhold received day"
+  }
+}

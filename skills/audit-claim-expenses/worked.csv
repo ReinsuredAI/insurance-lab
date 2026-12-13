@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,1,Source,R1
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,1,Field,limit
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,1,Value,"£500,000"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,2,Source,R2
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,2,Field,defence
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,2,Value,"£120,000"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,3,Source,R3
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,3,Field,prior indemnity
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,3,Value,"£250,000"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,4,Source,R4
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,4,Field,liability
+audit-claim-expenses,1.0.1,claim-expenses,complete,Fictional source records,4,Value,"£200,000"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,1,Step,remaining
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,1,Rule,"max(0, limit - defence - prior_indemnity)"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,1,Result,"£130,000"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,1,Evidence,"R1, R2, R3"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,2,Step,indemnity
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,2,Rule,"min(liability, remaining)"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,2,Result,"£130,000"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,2,Evidence,"R1, R2, R3, R4"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,3,Step,above limit
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,3,Rule,liability - indemnity
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,3,Result,"£70,000"
+audit-claim-expenses,1.0.1,claim-expenses,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

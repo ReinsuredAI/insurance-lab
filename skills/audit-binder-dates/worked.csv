@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,1,Source,R1
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,1,Field,binder end
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,1,Value,180
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,2,Source,R2
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,2,Field,runoff days
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,2,Value,90
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,3,Source,R3
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,3,Field,policy start
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,3,Value,165
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,4,Source,R4
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,4,Field,duration days
+audit-binder-dates,1.0.1,binder-dates,complete,Fictional source records,4,Value,120
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,1,Step,last permitted
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,1,Rule,binder_end + runoff_days
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,1,Result,270
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,1,Evidence,"R1, R2"
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,2,Step,policy end
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,2,Rule,policy_start + duration_days
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,2,Result,285
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,2,Evidence,"R3, R4"
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,3,Step,outside days
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,3,Rule,"max(0, policy_end - last_permitted)"
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,3,Result,15
+audit-binder-dates,1.0.1,binder-dates,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

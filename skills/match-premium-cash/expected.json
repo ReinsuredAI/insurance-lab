@@ -1,0 +1,340 @@
+{
+  "premium-cash": {
+    "assumptions": "Use one account and one currency. Do not distribute unmatched cash pro rata. Require a payment reference to clear the balance.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "available",
+        "formula": "opening_cash + received",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 5500000
+      },
+      {
+        "field": "unidentified",
+        "formula": "available - allocated - returned",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 400000
+      }
+    ],
+    "headline": "unidentified = £4,000",
+    "input": {
+      "allocated": 4900000,
+      "opening_cash": 100000,
+      "received": 5400000,
+      "returned": 200000
+    },
+    "input_units": {
+      "allocated": "GBP minor",
+      "opening_cash": "GBP minor",
+      "received": "GBP minor",
+      "returned": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-cash",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening cash",
+            "£1,000"
+          ],
+          [
+            "R2",
+            "received",
+            "£54,000"
+          ],
+          [
+            "R3",
+            "allocated",
+            "£49,000"
+          ],
+          [
+            "R4",
+            "returned",
+            "£2,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "available",
+            "opening_cash + received",
+            "£55,000",
+            "R1, R2"
+          ],
+          [
+            "unidentified",
+            "available - allocated - returned",
+            "£4,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "match-premium-cash",
+    "variation": "Original case"
+  },
+  "premium-cash-changed": {
+    "assumptions": "Use one account and one currency. Do not distribute unmatched cash pro rata. Require a payment reference to clear the balance.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "available",
+        "formula": "opening_cash + received",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 5500000
+      },
+      {
+        "field": "unidentified",
+        "formula": "available - allocated - returned",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "unidentified = £0",
+    "input": {
+      "allocated": 5300000,
+      "opening_cash": 100000,
+      "received": 5400000,
+      "returned": 200000
+    },
+    "input_units": {
+      "allocated": "GBP minor",
+      "opening_cash": "GBP minor",
+      "received": "GBP minor",
+      "returned": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-cash-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening cash",
+            "£1,000"
+          ],
+          [
+            "R2",
+            "received",
+            "£54,000"
+          ],
+          [
+            "R3",
+            "allocated",
+            "£53,000"
+          ],
+          [
+            "R4",
+            "returned",
+            "£2,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "available",
+            "opening_cash + received",
+            "£55,000",
+            "R1, R2"
+          ],
+          [
+            "unidentified",
+            "available - allocated - returned",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "match-premium-cash",
+    "variation": "Change allocated only"
+  },
+  "premium-cash-missing": {
+    "assumptions": "Use one account and one currency. Do not distribute unmatched cash pro rata. Require a payment reference to clear the balance.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "allocated"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "available",
+        "formula": "opening_cash + received",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 5500000
+      },
+      {
+        "field": "unidentified",
+        "formula": "available - allocated - returned",
+        "reason": "Confirm allocated in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm allocated in R3 before calculating.",
+    "input": {
+      "allocated": null,
+      "opening_cash": 100000,
+      "received": 5400000,
+      "returned": 200000
+    },
+    "input_units": {
+      "allocated": "GBP minor",
+      "opening_cash": "GBP minor",
+      "received": "GBP minor",
+      "returned": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-cash-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening cash",
+            "£1,000"
+          ],
+          [
+            "R2",
+            "received",
+            "£54,000"
+          ],
+          [
+            "R3",
+            "allocated",
+            "Missing"
+          ],
+          [
+            "R4",
+            "returned",
+            "£2,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "available",
+            "opening_cash + received",
+            "£55,000",
+            "R1, R2"
+          ],
+          [
+            "unidentified",
+            "available - allocated - returned",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "match-premium-cash",
+    "variation": "Withhold allocated"
+  }
+}

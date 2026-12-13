@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+calculate-quota-share,1.0.1,quota-share,complete,Fictional source records,1,Source,R1
+calculate-quota-share,1.0.1,quota-share,complete,Fictional source records,1,Field,gross
+calculate-quota-share,1.0.1,quota-share,complete,Fictional source records,1,Value,"£105,000"
+calculate-quota-share,1.0.1,quota-share,complete,Fictional source records,2,Source,R2
+calculate-quota-share,1.0.1,quota-share,complete,Fictional source records,2,Field,charge
+calculate-quota-share,1.0.1,quota-share,complete,Fictional source records,2,Value,"£5,000"
+calculate-quota-share,1.0.1,quota-share,complete,Fictional source records,3,Source,R3
+calculate-quota-share,1.0.1,quota-share,complete,Fictional source records,3,Field,share pct
+calculate-quota-share,1.0.1,quota-share,complete,Fictional source records,3,Value,40%
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,1,Step,subject
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,1,Rule,gross - charge
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,1,Result,"£100,000"
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,1,Evidence,"R1, R2"
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,2,Step,ceded
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,2,Rule,"part(subject, share_pct)"
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,2,Result,"£40,000"
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,3,Step,retained premium
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,3,Rule,gross - ceded
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,3,Result,"£65,000"
+calculate-quota-share,1.0.1,quota-share,complete,Calculation trace,3,Evidence,"R1, R2, R3"

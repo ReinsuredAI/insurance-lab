@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Fictional source records,1,Source,R1
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Fictional source records,1,Field,prior eligible
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Fictional source records,1,Value,"£850,000"
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Fictional source records,2,Source,R2
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Fictional source records,2,Field,batch
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Fictional source records,2,Value,"£260,000"
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Fictional source records,3,Source,R3
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Fictional source records,3,Field,deductible
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Fictional source records,3,Value,"£1,000,000"
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,1,Step,prior above
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,1,Rule,"max(0, prior_eligible - deductible)"
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,1,Result,£0
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,1,Evidence,"R1, R3"
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,2,Step,new above
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,2,Rule,"max(0, prior_eligible + batch - deductible)"
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,2,Result,"£110,000"
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,3,Step,increment
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,3,Rule,new_above - prior_above
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,3,Result,"£110,000"
+apply-aggregate-deductible,1.0.1,aggregate-deductible,complete,Calculation trace,3,Evidence,"R1, R2, R3"

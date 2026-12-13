@@ -1,0 +1,316 @@
+{
+  "case-reserve": {
+    "assumptions": "Closing outstanding excludes all cumulative payments. A release is negative. Do not confuse the reserve movement with the cash paid in the period.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "closing_outstanding",
+        "formula": "max(0, revised_ultimate - paid_to_date)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 9000000
+      },
+      {
+        "field": "reserve_movement",
+        "formula": "closing_outstanding - opening_outstanding",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": -3000000
+      }
+    ],
+    "headline": "reserve movement = −£30,000",
+    "input": {
+      "opening_outstanding": 12000000,
+      "paid_to_date": 9000000,
+      "revised_ultimate": 18000000
+    },
+    "input_units": {
+      "opening_outstanding": "GBP minor",
+      "paid_to_date": "GBP minor",
+      "revised_ultimate": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "case-reserve",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening outstanding",
+            "£120,000"
+          ],
+          [
+            "R2",
+            "paid to date",
+            "£90,000"
+          ],
+          [
+            "R3",
+            "revised ultimate",
+            "£180,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "closing outstanding",
+            "max(0, revised_ultimate - paid_to_date)",
+            "£90,000",
+            "R2, R3"
+          ],
+          [
+            "reserve movement",
+            "closing_outstanding - opening_outstanding",
+            "−£30,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "bridge-case-reserve",
+    "variation": "Original case"
+  },
+  "case-reserve-changed": {
+    "assumptions": "Closing outstanding excludes all cumulative payments. A release is negative. Do not confuse the reserve movement with the cash paid in the period.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "closing_outstanding",
+        "formula": "max(0, revised_ultimate - paid_to_date)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 12000000
+      },
+      {
+        "field": "reserve_movement",
+        "formula": "closing_outstanding - opening_outstanding",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "reserve movement = £0",
+    "input": {
+      "opening_outstanding": 12000000,
+      "paid_to_date": 9000000,
+      "revised_ultimate": 21000000
+    },
+    "input_units": {
+      "opening_outstanding": "GBP minor",
+      "paid_to_date": "GBP minor",
+      "revised_ultimate": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "case-reserve-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening outstanding",
+            "£120,000"
+          ],
+          [
+            "R2",
+            "paid to date",
+            "£90,000"
+          ],
+          [
+            "R3",
+            "revised ultimate",
+            "£210,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "closing outstanding",
+            "max(0, revised_ultimate - paid_to_date)",
+            "£120,000",
+            "R2, R3"
+          ],
+          [
+            "reserve movement",
+            "closing_outstanding - opening_outstanding",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "bridge-case-reserve",
+    "variation": "Change revised ultimate only"
+  },
+  "case-reserve-missing": {
+    "assumptions": "Closing outstanding excludes all cumulative payments. A release is negative. Do not confuse the reserve movement with the cash paid in the period.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "revised_ultimate"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "closing_outstanding",
+        "formula": "max(0, revised_ultimate - paid_to_date)",
+        "reason": "Confirm revised ultimate in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "reserve_movement",
+        "formula": "closing_outstanding - opening_outstanding",
+        "reason": "Confirm revised ultimate in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm revised ultimate in R3 before calculating.",
+    "input": {
+      "opening_outstanding": 12000000,
+      "paid_to_date": 9000000,
+      "revised_ultimate": null
+    },
+    "input_units": {
+      "opening_outstanding": "GBP minor",
+      "paid_to_date": "GBP minor",
+      "revised_ultimate": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "case-reserve-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening outstanding",
+            "£120,000"
+          ],
+          [
+            "R2",
+            "paid to date",
+            "£90,000"
+          ],
+          [
+            "R3",
+            "revised ultimate",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "closing outstanding",
+            "max(0, revised_ultimate - paid_to_date)",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "reserve movement",
+            "closing_outstanding - opening_outstanding",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "bridge-case-reserve",
+    "variation": "Withhold revised ultimate"
+  }
+}

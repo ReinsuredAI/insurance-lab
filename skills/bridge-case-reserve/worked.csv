@@ -1,0 +1,18 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+bridge-case-reserve,1.0.1,case-reserve,complete,Fictional source records,1,Source,R1
+bridge-case-reserve,1.0.1,case-reserve,complete,Fictional source records,1,Field,opening outstanding
+bridge-case-reserve,1.0.1,case-reserve,complete,Fictional source records,1,Value,"£120,000"
+bridge-case-reserve,1.0.1,case-reserve,complete,Fictional source records,2,Source,R2
+bridge-case-reserve,1.0.1,case-reserve,complete,Fictional source records,2,Field,paid to date
+bridge-case-reserve,1.0.1,case-reserve,complete,Fictional source records,2,Value,"£90,000"
+bridge-case-reserve,1.0.1,case-reserve,complete,Fictional source records,3,Source,R3
+bridge-case-reserve,1.0.1,case-reserve,complete,Fictional source records,3,Field,revised ultimate
+bridge-case-reserve,1.0.1,case-reserve,complete,Fictional source records,3,Value,"£180,000"
+bridge-case-reserve,1.0.1,case-reserve,complete,Calculation trace,1,Step,closing outstanding
+bridge-case-reserve,1.0.1,case-reserve,complete,Calculation trace,1,Rule,"max(0, revised_ultimate - paid_to_date)"
+bridge-case-reserve,1.0.1,case-reserve,complete,Calculation trace,1,Result,"£90,000"
+bridge-case-reserve,1.0.1,case-reserve,complete,Calculation trace,1,Evidence,"R2, R3"
+bridge-case-reserve,1.0.1,case-reserve,complete,Calculation trace,2,Step,reserve movement
+bridge-case-reserve,1.0.1,case-reserve,complete,Calculation trace,2,Rule,closing_outstanding - opening_outstanding
+bridge-case-reserve,1.0.1,case-reserve,complete,Calculation trace,2,Result,"−£30,000"
+bridge-case-reserve,1.0.1,case-reserve,complete,Calculation trace,2,Evidence,"R1, R2, R3"

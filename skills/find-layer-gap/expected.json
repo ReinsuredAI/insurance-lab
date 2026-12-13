@@ -1,0 +1,316 @@
+{
+  "layer-gap": {
+    "assumptions": "Assume the same peril, period and currency. Positive distance is a gap. A zero result does not rule out overlap or wording exclusions.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "lower_top",
+        "formula": "lower_attach + lower_limit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 500000000
+      },
+      {
+        "field": "gap",
+        "formula": "max(0, upper_attach - lower_top)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 150000000
+      }
+    ],
+    "headline": "gap = £1,500,000",
+    "input": {
+      "lower_attach": 100000000,
+      "lower_limit": 400000000,
+      "upper_attach": 650000000
+    },
+    "input_units": {
+      "lower_attach": "GBP minor",
+      "lower_limit": "GBP minor",
+      "upper_attach": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "layer-gap",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "lower attach",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "lower limit",
+            "£4,000,000"
+          ],
+          [
+            "R3",
+            "upper attach",
+            "£6,500,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "lower top",
+            "lower_attach + lower_limit",
+            "£5,000,000",
+            "R1, R2"
+          ],
+          [
+            "gap",
+            "max(0, upper_attach - lower_top)",
+            "£1,500,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "find-layer-gap",
+    "variation": "Original case"
+  },
+  "layer-gap-changed": {
+    "assumptions": "Assume the same peril, period and currency. Positive distance is a gap. A zero result does not rule out overlap or wording exclusions.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "lower_top",
+        "formula": "lower_attach + lower_limit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 500000000
+      },
+      {
+        "field": "gap",
+        "formula": "max(0, upper_attach - lower_top)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "gap = £0",
+    "input": {
+      "lower_attach": 100000000,
+      "lower_limit": 400000000,
+      "upper_attach": 500000000
+    },
+    "input_units": {
+      "lower_attach": "GBP minor",
+      "lower_limit": "GBP minor",
+      "upper_attach": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "layer-gap-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "lower attach",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "lower limit",
+            "£4,000,000"
+          ],
+          [
+            "R3",
+            "upper attach",
+            "£5,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "lower top",
+            "lower_attach + lower_limit",
+            "£5,000,000",
+            "R1, R2"
+          ],
+          [
+            "gap",
+            "max(0, upper_attach - lower_top)",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "find-layer-gap",
+    "variation": "Change upper attach only"
+  },
+  "layer-gap-missing": {
+    "assumptions": "Assume the same peril, period and currency. Positive distance is a gap. A zero result does not rule out overlap or wording exclusions.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "upper_attach"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "lower_top",
+        "formula": "lower_attach + lower_limit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 500000000
+      },
+      {
+        "field": "gap",
+        "formula": "max(0, upper_attach - lower_top)",
+        "reason": "Confirm upper attach in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm upper attach in R3 before calculating.",
+    "input": {
+      "lower_attach": 100000000,
+      "lower_limit": 400000000,
+      "upper_attach": null
+    },
+    "input_units": {
+      "lower_attach": "GBP minor",
+      "lower_limit": "GBP minor",
+      "upper_attach": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "layer-gap-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "lower attach",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "lower limit",
+            "£4,000,000"
+          ],
+          [
+            "R3",
+            "upper attach",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "lower top",
+            "lower_attach + lower_limit",
+            "£5,000,000",
+            "R1, R2"
+          ],
+          [
+            "gap",
+            "max(0, upper_attach - lower_top)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "find-layer-gap",
+    "variation": "Withhold upper attach"
+  }
+}

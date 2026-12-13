@@ -1,0 +1,394 @@
+{
+  "reinstatement-balance": {
+    "assumptions": "The original limit is excluded from restoration rights. Use actual prior restoration amounts and stop before charging premium.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "total_rights",
+        "formula": "base_limit * reinstatements",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 200000000
+      },
+      {
+        "field": "unused",
+        "formula": "max(0, total_rights - used_restoration)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 25000000
+      },
+      {
+        "field": "available",
+        "formula": "min(exhausted, unused)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 25000000
+      }
+    ],
+    "headline": "available = £250,000",
+    "input": {
+      "base_limit": 100000000,
+      "exhausted": 60000000,
+      "reinstatements": 2,
+      "used_restoration": 175000000
+    },
+    "input_units": {
+      "base_limit": "GBP minor",
+      "exhausted": "GBP minor",
+      "reinstatements": "count",
+      "used_restoration": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reinstatement-balance",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "base limit",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "reinstatements",
+            "2"
+          ],
+          [
+            "R3",
+            "used restoration",
+            "£1,750,000"
+          ],
+          [
+            "R4",
+            "exhausted",
+            "£600,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "total rights",
+            "base_limit * reinstatements",
+            "£2,000,000",
+            "R1, R2"
+          ],
+          [
+            "unused",
+            "max(0, total_rights - used_restoration)",
+            "£250,000",
+            "R1, R2, R3"
+          ],
+          [
+            "available",
+            "min(exhausted, unused)",
+            "£250,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "track-reinstatement-balance",
+    "variation": "Original case"
+  },
+  "reinstatement-balance-changed": {
+    "assumptions": "The original limit is excluded from restoration rights. Use actual prior restoration amounts and stop before charging premium.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "total_rights",
+        "formula": "base_limit * reinstatements",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 200000000
+      },
+      {
+        "field": "unused",
+        "formula": "max(0, total_rights - used_restoration)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "available",
+        "formula": "min(exhausted, unused)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "available = £0",
+    "input": {
+      "base_limit": 100000000,
+      "exhausted": 60000000,
+      "reinstatements": 2,
+      "used_restoration": 200000000
+    },
+    "input_units": {
+      "base_limit": "GBP minor",
+      "exhausted": "GBP minor",
+      "reinstatements": "count",
+      "used_restoration": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reinstatement-balance-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "base limit",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "reinstatements",
+            "2"
+          ],
+          [
+            "R3",
+            "used restoration",
+            "£2,000,000"
+          ],
+          [
+            "R4",
+            "exhausted",
+            "£600,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "total rights",
+            "base_limit * reinstatements",
+            "£2,000,000",
+            "R1, R2"
+          ],
+          [
+            "unused",
+            "max(0, total_rights - used_restoration)",
+            "£0",
+            "R1, R2, R3"
+          ],
+          [
+            "available",
+            "min(exhausted, unused)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "track-reinstatement-balance",
+    "variation": "Change used restoration only"
+  },
+  "reinstatement-balance-missing": {
+    "assumptions": "The original limit is excluded from restoration rights. Use actual prior restoration amounts and stop before charging premium.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "used_restoration"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "total_rights",
+        "formula": "base_limit * reinstatements",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 200000000
+      },
+      {
+        "field": "unused",
+        "formula": "max(0, total_rights - used_restoration)",
+        "reason": "Confirm used restoration in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "available",
+        "formula": "min(exhausted, unused)",
+        "reason": "Confirm used restoration in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm used restoration in R3 before calculating.",
+    "input": {
+      "base_limit": 100000000,
+      "exhausted": 60000000,
+      "reinstatements": 2,
+      "used_restoration": null
+    },
+    "input_units": {
+      "base_limit": "GBP minor",
+      "exhausted": "GBP minor",
+      "reinstatements": "count",
+      "used_restoration": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reinstatement-balance-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "base limit",
+            "£1,000,000"
+          ],
+          [
+            "R2",
+            "reinstatements",
+            "2"
+          ],
+          [
+            "R3",
+            "used restoration",
+            "Missing"
+          ],
+          [
+            "R4",
+            "exhausted",
+            "£600,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "total rights",
+            "base_limit * reinstatements",
+            "£2,000,000",
+            "R1, R2"
+          ],
+          [
+            "unused",
+            "max(0, total_rights - used_restoration)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "available",
+            "min(exhausted, unused)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "track-reinstatement-balance",
+    "variation": "Withhold used restoration"
+  }
+}

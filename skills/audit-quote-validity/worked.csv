@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,1,Source,R1
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,1,Field,quoted day
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,1,Value,100
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,2,Source,R2
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,2,Field,validity days
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,2,Value,21
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,3,Source,R3
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,3,Field,hold through
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,3,Value,119
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,4,Source,R4
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,4,Field,bind day
+audit-quote-validity,1.0.1,quote-validity,complete,Fictional source records,4,Value,125
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,1,Step,quote end
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,1,Rule,quoted_day + validity_days
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,1,Result,121
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,1,Evidence,"R1, R2"
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,2,Step,last day
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,2,Rule,"min(quote_end, hold_through)"
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,2,Result,119
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,3,Step,extension days
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,3,Rule,"max(0, bind_day - last_day)"
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,3,Result,6
+audit-quote-validity,1.0.1,quote-validity,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

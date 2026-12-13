@@ -1,0 +1,391 @@
+{
+  "flood-sublimit": {
+    "assumptions": "Prior payments erode only the flood sublimit. Apply the event excess first. Stop if other sections also consume the cap.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unused",
+        "formula": "max(0, annual_cap - prior_flood)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 9000000
+      },
+      {
+        "field": "net_event",
+        "formula": "max(0, new_loss - event_excess)",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 13000000
+      },
+      {
+        "field": "within_sublimit",
+        "formula": "min(unused, net_event)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 9000000
+      }
+    ],
+    "headline": "within sublimit = £90,000",
+    "input": {
+      "annual_cap": 30000000,
+      "event_excess": 500000,
+      "new_loss": 13500000,
+      "prior_flood": 21000000
+    },
+    "input_units": {
+      "annual_cap": "GBP minor",
+      "event_excess": "GBP minor",
+      "new_loss": "GBP minor",
+      "prior_flood": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "flood-sublimit",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "annual cap",
+            "£300,000"
+          ],
+          [
+            "R2",
+            "prior flood",
+            "£210,000"
+          ],
+          [
+            "R3",
+            "new loss",
+            "£135,000"
+          ],
+          [
+            "R4",
+            "event excess",
+            "£5,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unused",
+            "max(0, annual_cap - prior_flood)",
+            "£90,000",
+            "R1, R2"
+          ],
+          [
+            "net event",
+            "max(0, new_loss - event_excess)",
+            "£130,000",
+            "R3, R4"
+          ],
+          [
+            "within sublimit",
+            "min(unused, net_event)",
+            "£90,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-flood-sublimit",
+    "variation": "Original case"
+  },
+  "flood-sublimit-changed": {
+    "assumptions": "Prior payments erode only the flood sublimit. Apply the event excess first. Stop if other sections also consume the cap.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unused",
+        "formula": "max(0, annual_cap - prior_flood)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "net_event",
+        "formula": "max(0, new_loss - event_excess)",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 13000000
+      },
+      {
+        "field": "within_sublimit",
+        "formula": "min(unused, net_event)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "within sublimit = £0",
+    "input": {
+      "annual_cap": 30000000,
+      "event_excess": 500000,
+      "new_loss": 13500000,
+      "prior_flood": 30000000
+    },
+    "input_units": {
+      "annual_cap": "GBP minor",
+      "event_excess": "GBP minor",
+      "new_loss": "GBP minor",
+      "prior_flood": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "flood-sublimit-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "annual cap",
+            "£300,000"
+          ],
+          [
+            "R2",
+            "prior flood",
+            "£300,000"
+          ],
+          [
+            "R3",
+            "new loss",
+            "£135,000"
+          ],
+          [
+            "R4",
+            "event excess",
+            "£5,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unused",
+            "max(0, annual_cap - prior_flood)",
+            "£0",
+            "R1, R2"
+          ],
+          [
+            "net event",
+            "max(0, new_loss - event_excess)",
+            "£130,000",
+            "R3, R4"
+          ],
+          [
+            "within sublimit",
+            "min(unused, net_event)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-flood-sublimit",
+    "variation": "Change prior flood only"
+  },
+  "flood-sublimit-missing": {
+    "assumptions": "Prior payments erode only the flood sublimit. Apply the event excess first. Stop if other sections also consume the cap.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "prior_flood"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unused",
+        "formula": "max(0, annual_cap - prior_flood)",
+        "reason": "Confirm prior flood in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "net_event",
+        "formula": "max(0, new_loss - event_excess)",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 13000000
+      },
+      {
+        "field": "within_sublimit",
+        "formula": "min(unused, net_event)",
+        "reason": "Confirm prior flood in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm prior flood in R2 before calculating.",
+    "input": {
+      "annual_cap": 30000000,
+      "event_excess": 500000,
+      "new_loss": 13500000,
+      "prior_flood": null
+    },
+    "input_units": {
+      "annual_cap": "GBP minor",
+      "event_excess": "GBP minor",
+      "new_loss": "GBP minor",
+      "prior_flood": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "flood-sublimit-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "annual cap",
+            "£300,000"
+          ],
+          [
+            "R2",
+            "prior flood",
+            "Missing"
+          ],
+          [
+            "R3",
+            "new loss",
+            "£135,000"
+          ],
+          [
+            "R4",
+            "event excess",
+            "£5,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unused",
+            "max(0, annual_cap - prior_flood)",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "net event",
+            "max(0, new_loss - event_excess)",
+            "£130,000",
+            "R3, R4"
+          ],
+          [
+            "within sublimit",
+            "min(unused, net_event)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-flood-sublimit",
+    "variation": "Withhold prior flood"
+  }
+}

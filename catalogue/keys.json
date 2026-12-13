@@ -1,0 +1,770 @@
+{
+  "adjust-deposit-premium": {
+    "answers": [
+      10000000,
+      -2000000
+    ],
+    "field": "balance",
+    "unit": "GBP minor"
+  },
+  "age-delegated-debt": {
+    "answers": [
+      1300000,
+      900000
+    ],
+    "field": "overdue",
+    "unit": "GBP minor"
+  },
+  "allocate-panel-rounding": {
+    "answers": [
+      1,
+      0
+    ],
+    "field": "residual",
+    "unit": "GBP minor"
+  },
+  "allocate-subscription-recovery": {
+    "answers": [
+      5000000,
+      0
+    ],
+    "field": "unallocated",
+    "unit": "GBP minor"
+  },
+  "apply-aggregate-deductible": {
+    "answers": [
+      11000000,
+      0
+    ],
+    "field": "increment",
+    "unit": "GBP minor"
+  },
+  "apply-franchise-threshold": {
+    "answers": [
+      1000100,
+      0
+    ],
+    "field": "eligible",
+    "unit": "GBP minor"
+  },
+  "apply-risk-excess": {
+    "answers": [
+      40000000,
+      50000000
+    ],
+    "field": "combined",
+    "unit": "GBP minor"
+  },
+  "audit-binder-dates": {
+    "answers": [
+      15,
+      0
+    ],
+    "field": "outside_days",
+    "unit": "count"
+  },
+  "audit-claim-expenses": {
+    "answers": [
+      7000000,
+      0
+    ],
+    "field": "above_limit",
+    "unit": "GBP minor"
+  },
+  "audit-commission-clawback": {
+    "answers": [
+      168000,
+      420000
+    ],
+    "field": "clawback",
+    "unit": "GBP minor"
+  },
+  "audit-endorsement-price": {
+    "answers": [
+      200000,
+      0
+    ],
+    "field": "endorsement",
+    "unit": "GBP minor"
+  },
+  "audit-endorsement-sequence": {
+    "answers": [
+      2,
+      0
+    ],
+    "field": "missing",
+    "unit": "count"
+  },
+  "audit-premium-installments": {
+    "answers": [
+      200000,
+      0
+    ],
+    "field": "arrears",
+    "unit": "GBP minor"
+  },
+  "audit-premium-tax-base": {
+    "answers": [
+      144000,
+      0
+    ],
+    "field": "difference",
+    "unit": "GBP minor"
+  },
+  "audit-property-values": {
+    "answers": [
+      7000000,
+      0
+    ],
+    "field": "shortfall",
+    "unit": "GBP minor"
+  },
+  "audit-quote-validity": {
+    "answers": [
+      6,
+      0
+    ],
+    "field": "extension_days",
+    "unit": "count"
+  },
+  "bridge-case-reserve": {
+    "answers": [
+      -3000000,
+      0
+    ],
+    "field": "reserve_movement",
+    "unit": "GBP minor"
+  },
+  "bridge-foreign-quote": {
+    "answers": [
+      300000,
+      0
+    ],
+    "field": "fx_movement",
+    "unit": "GBP minor"
+  },
+  "bridge-recovery-ledger": {
+    "answers": [
+      15000000,
+      0
+    ],
+    "field": "closing",
+    "unit": "GBP minor"
+  },
+  "calculate-bi-indemnity": {
+    "answers": [
+      7500000,
+      6700000
+    ],
+    "field": "adjusted_loss",
+    "unit": "GBP minor"
+  },
+  "calculate-blended-premium": {
+    "answers": [
+      13200000,
+      12000000
+    ],
+    "field": "blended",
+    "unit": "GBP minor"
+  },
+  "calculate-ceding-commission": {
+    "answers": [
+      3000000,
+      4000000
+    ],
+    "field": "net_ceded",
+    "unit": "GBP minor"
+  },
+  "calculate-frequency-severity": {
+    "answers": [
+      30000,
+      0
+    ],
+    "field": "cost_per_year",
+    "unit": "GBP minor"
+  },
+  "calculate-order-uplift": {
+    "answers": [
+      250000000,
+      0
+    ],
+    "field": "remaining_need",
+    "unit": "GBP minor"
+  },
+  "calculate-profit-share": {
+    "answers": [
+      2000000,
+      0
+    ],
+    "field": "profit_share",
+    "unit": "GBP minor"
+  },
+  "calculate-quota-share": {
+    "answers": [
+      6500000,
+      10500000
+    ],
+    "field": "retained_premium",
+    "unit": "GBP minor"
+  },
+  "calculate-rate-on-line": {
+    "answers": [
+      600,
+      800
+    ],
+    "field": "rate_on_line",
+    "unit": "basis points"
+  },
+  "calculate-reinstatement-cost": {
+    "answers": [
+      1200000,
+      3000000
+    ],
+    "field": "time_charge",
+    "unit": "GBP minor"
+  },
+  "calculate-sample-expansion": {
+    "answers": [
+      47,
+      0
+    ],
+    "field": "additional",
+    "unit": "count"
+  },
+  "calculate-short-rate-return": {
+    "answers": [
+      900000,
+      1000000
+    ],
+    "field": "return_premium",
+    "unit": "GBP minor"
+  },
+  "calculate-sliding-commission": {
+    "answers": [
+      400,
+      -1000
+    ],
+    "field": "movement",
+    "unit": "percentage points (hundredths)"
+  },
+  "calculate-stop-loss": {
+    "answers": [
+      60000000,
+      100000000
+    ],
+    "field": "recovery",
+    "unit": "GBP minor"
+  },
+  "calculate-surplus-loss": {
+    "answers": [
+      12600000,
+      0
+    ],
+    "field": "recovery",
+    "unit": "GBP minor"
+  },
+  "calculate-tiered-commission": {
+    "answers": [
+      1920000,
+      1200000
+    ],
+    "field": "commission",
+    "unit": "GBP minor"
+  },
+  "check-attachment-evidence": {
+    "answers": [
+      11,
+      8
+    ],
+    "field": "incomplete",
+    "unit": "count"
+  },
+  "check-binder-capacity": {
+    "answers": [
+      -8000000,
+      5000000
+    ],
+    "field": "headroom",
+    "unit": "GBP minor"
+  },
+  "check-cancellation-reversal": {
+    "answers": [
+      30000,
+      0
+    ],
+    "field": "unreversed",
+    "unit": "GBP minor"
+  },
+  "check-certificate-limit": {
+    "answers": [
+      150000000,
+      0
+    ],
+    "field": "unsupported",
+    "unit": "GBP minor"
+  },
+  "check-claims-mandate": {
+    "answers": [
+      2,
+      1
+    ],
+    "field": "exceptions",
+    "unit": "count"
+  },
+  "check-deductible-corridor": {
+    "answers": [
+      1000000,
+      2500000
+    ],
+    "field": "deductible",
+    "unit": "GBP minor"
+  },
+  "check-flood-sublimit": {
+    "answers": [
+      9000000,
+      0
+    ],
+    "field": "within_sublimit",
+    "unit": "GBP minor"
+  },
+  "check-loss-run": {
+    "answers": [
+      5000,
+      0
+    ],
+    "field": "unexplained",
+    "unit": "GBP minor"
+  },
+  "check-market-concentration": {
+    "answers": [
+      4500,
+      3529
+    ],
+    "field": "group_share",
+    "unit": "basis points"
+  },
+  "check-named-insureds": {
+    "answers": [
+      2,
+      1
+    ],
+    "field": "missing",
+    "unit": "count"
+  },
+  "check-policy-interval": {
+    "answers": [
+      3,
+      0
+    ],
+    "field": "gap_hours",
+    "unit": "count"
+  },
+  "check-property-indexation": {
+    "answers": [
+      9600000,
+      -3200000
+    ],
+    "field": "movement",
+    "unit": "GBP minor"
+  },
+  "check-reporting-cadence": {
+    "answers": [
+      1,
+      0
+    ],
+    "field": "missing_periods",
+    "unit": "count"
+  },
+  "check-retroactive-date": {
+    "answers": [
+      60,
+      0
+    ],
+    "field": "lost_days",
+    "unit": "count"
+  },
+  "check-risk-attaching": {
+    "answers": [
+      65000000,
+      0
+    ],
+    "field": "difference",
+    "unit": "GBP minor"
+  },
+  "check-risk-authority": {
+    "answers": [
+      20000000,
+      0
+    ],
+    "field": "referral_excess",
+    "unit": "GBP minor"
+  },
+  "check-split-periods": {
+    "answers": [
+      400000,
+      0
+    ],
+    "field": "next_period",
+    "unit": "GBP minor"
+  },
+  "check-tail-period": {
+    "answers": [
+      16,
+      0
+    ],
+    "field": "late_days",
+    "unit": "count"
+  },
+  "check-treaty-notice": {
+    "answers": [
+      7000000,
+      0
+    ],
+    "field": "excess",
+    "unit": "GBP minor"
+  },
+  "compare-aggregate-headroom": {
+    "answers": [
+      100000000,
+      0
+    ],
+    "field": "unfunded",
+    "unit": "GBP minor"
+  },
+  "compare-brokerage-bases": {
+    "answers": [
+      -200000,
+      0
+    ],
+    "field": "difference",
+    "unit": "GBP minor"
+  },
+  "compare-claim-snapshots": {
+    "answers": [
+      -1000000,
+      0
+    ],
+    "field": "reserve_change",
+    "unit": "GBP minor"
+  },
+  "compare-deductible-options": {
+    "answers": [
+      3,
+      0
+    ],
+    "field": "losses",
+    "unit": "count"
+  },
+  "compare-sublimit-basis": {
+    "answers": [
+      6000000,
+      0
+    ],
+    "field": "difference",
+    "unit": "GBP minor"
+  },
+  "derive-exposure-rate": {
+    "answers": [
+      500,
+      480
+    ],
+    "field": "per_thousand",
+    "unit": "GBP minor"
+  },
+  "erode-annual-aggregate": {
+    "answers": [
+      20000000,
+      0
+    ],
+    "field": "exhausted",
+    "unit": "GBP minor"
+  },
+  "find-layer-gap": {
+    "answers": [
+      150000000,
+      0
+    ],
+    "field": "gap",
+    "unit": "GBP minor"
+  },
+  "gross-up-net-quote": {
+    "answers": [
+      10000000,
+      8500000
+    ],
+    "field": "gross",
+    "unit": "GBP minor"
+  },
+  "match-policy-register": {
+    "answers": [
+      13,
+      10
+    ],
+    "field": "unmatched",
+    "unit": "count"
+  },
+  "match-premium-cash": {
+    "answers": [
+      400000,
+      0
+    ],
+    "field": "unidentified",
+    "unit": "GBP minor"
+  },
+  "measure-claims-development": {
+    "answers": [
+      8000000,
+      0
+    ],
+    "field": "increment",
+    "unit": "GBP minor"
+  },
+  "measure-coinsurance-penalty": {
+    "answers": [
+      3000000,
+      0
+    ],
+    "field": "penalty",
+    "unit": "GBP minor"
+  },
+  "measure-collateral-gap": {
+    "answers": [
+      10000000,
+      0
+    ],
+    "field": "gap",
+    "unit": "GBP minor"
+  },
+  "measure-combined-ratio": {
+    "answers": [
+      9600,
+      10000
+    ],
+    "field": "combined",
+    "unit": "basis points"
+  },
+  "measure-data-defects": {
+    "answers": [
+      850,
+      600
+    ],
+    "field": "defect_rate",
+    "unit": "basis points"
+  },
+  "measure-earned-premium": {
+    "answers": [
+      2650000,
+      0
+    ],
+    "field": "unearned",
+    "unit": "GBP minor"
+  },
+  "measure-facultative-need": {
+    "answers": [
+      150000000,
+      0
+    ],
+    "field": "need",
+    "unit": "GBP minor"
+  },
+  "measure-hours-window": {
+    "answers": [
+      135000000,
+      100000000
+    ],
+    "field": "largest",
+    "unit": "GBP minor"
+  },
+  "measure-reporting-delay": {
+    "answers": [
+      12,
+      0
+    ],
+    "field": "overdue_days",
+    "unit": "count"
+  },
+  "measure-site-accumulation": {
+    "answers": [
+      60000000,
+      0
+    ],
+    "field": "excess",
+    "unit": "GBP minor"
+  },
+  "measure-territory-mix": {
+    "answers": [
+      20000000,
+      0
+    ],
+    "field": "additional",
+    "unit": "GBP minor"
+  },
+  "measure-tower-overlap": {
+    "answers": [
+      150000000,
+      0
+    ],
+    "field": "overlap",
+    "unit": "GBP minor"
+  },
+  "model-inuring-order": {
+    "answers": [
+      38000000,
+      0
+    ],
+    "field": "difference",
+    "unit": "GBP minor"
+  },
+  "normalise-rating-base": {
+    "answers": [
+      -200000,
+      1000000
+    ],
+    "field": "like_for_like",
+    "unit": "GBP minor"
+  },
+  "reconcile-binder-fees": {
+    "answers": [
+      300000,
+      500000
+    ],
+    "field": "adjustment",
+    "unit": "GBP minor"
+  },
+  "reconcile-carrier-remittance": {
+    "answers": [
+      50000,
+      0
+    ],
+    "field": "shortfall",
+    "unit": "GBP minor"
+  },
+  "reconcile-claims-count": {
+    "answers": [
+      3,
+      0
+    ],
+    "field": "unexplained",
+    "unit": "count"
+  },
+  "reconcile-claims-fund": {
+    "answers": [
+      3000000,
+      0
+    ],
+    "field": "top_up",
+    "unit": "GBP minor"
+  },
+  "reconcile-client-invoice": {
+    "answers": [
+      50000,
+      0
+    ],
+    "field": "variance",
+    "unit": "GBP minor"
+  },
+  "reconcile-commutation": {
+    "answers": [
+      1500000,
+      0
+    ],
+    "field": "difference",
+    "unit": "GBP minor"
+  },
+  "reconcile-funds-withheld": {
+    "answers": [
+      56000000,
+      54000000
+    ],
+    "field": "closing",
+    "unit": "GBP minor"
+  },
+  "reconcile-premium-audit": {
+    "answers": [
+      260000,
+      -200000
+    ],
+    "field": "adjustment",
+    "unit": "GBP minor"
+  },
+  "reconcile-premium-finance": {
+    "answers": [
+      55000,
+      5000
+    ],
+    "field": "extra",
+    "unit": "GBP minor"
+  },
+  "reconcile-salvage": {
+    "answers": [
+      6500000,
+      7300000
+    ],
+    "field": "net_cost",
+    "unit": "GBP minor"
+  },
+  "reconcile-signed-lines": {
+    "answers": [
+      500,
+      0
+    ],
+    "field": "gap",
+    "unit": "basis points"
+  },
+  "reconcile-treaty-cash-call": {
+    "answers": [
+      45000000,
+      0
+    ],
+    "field": "qualifying_balance",
+    "unit": "GBP minor"
+  },
+  "review-waiting-period": {
+    "answers": [
+      1920000,
+      0
+    ],
+    "field": "remaining_loss",
+    "unit": "GBP minor"
+  },
+  "scale-written-lines": {
+    "answers": [
+      3600,
+      4500
+    ],
+    "field": "signed_a",
+    "unit": "basis points"
+  },
+  "size-surplus-treaty": {
+    "answers": [
+      120000000,
+      0
+    ],
+    "field": "unplaced",
+    "unit": "GBP minor"
+  },
+  "test-delegated-line": {
+    "answers": [
+      30000000,
+      0
+    ],
+    "field": "overrun",
+    "unit": "GBP minor"
+  },
+  "track-reinstatement-balance": {
+    "answers": [
+      25000000,
+      0
+    ],
+    "field": "available",
+    "unit": "GBP minor"
+  },
+  "track-subjectivities": {
+    "answers": [
+      2,
+      0
+    ],
+    "field": "not_cleared",
+    "unit": "count"
+  }
+}

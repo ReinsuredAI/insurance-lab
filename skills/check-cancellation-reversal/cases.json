@@ -1,0 +1,50 @@
+{
+  "cancellation-reversal": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cancellation": -420000,
+      "original": 1200000,
+      "reinstatement": 390000
+    },
+    "input_units": {
+      "cancellation": "GBP minor",
+      "original": "GBP minor",
+      "reinstatement": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-cancellation-reversal",
+    "variation": "Original case"
+  },
+  "cancellation-reversal-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cancellation": -420000,
+      "original": 1200000,
+      "reinstatement": 420000
+    },
+    "input_units": {
+      "cancellation": "GBP minor",
+      "original": "GBP minor",
+      "reinstatement": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-cancellation-reversal",
+    "variation": "Change reinstatement only"
+  },
+  "cancellation-reversal-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cancellation": -420000,
+      "original": 1200000,
+      "reinstatement": null
+    },
+    "input_units": {
+      "cancellation": "GBP minor",
+      "original": "GBP minor",
+      "reinstatement": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-cancellation-reversal",
+    "variation": "Withhold reinstatement"
+  }
+}

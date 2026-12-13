@@ -1,0 +1,62 @@
+{
+  "policy-register": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "active": 550,
+      "cancellations": 5,
+      "duplicate_roots": 3,
+      "endorsements": 20,
+      "risk_rows": 565
+    },
+    "input_units": {
+      "active": "count",
+      "cancellations": "count",
+      "duplicate_roots": "count",
+      "endorsements": "count",
+      "risk_rows": "count"
+    },
+    "synthetic": true,
+    "task": "match-policy-register",
+    "variation": "Original case"
+  },
+  "policy-register-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "active": 550,
+      "cancellations": 5,
+      "duplicate_roots": 0,
+      "endorsements": 20,
+      "risk_rows": 565
+    },
+    "input_units": {
+      "active": "count",
+      "cancellations": "count",
+      "duplicate_roots": "count",
+      "endorsements": "count",
+      "risk_rows": "count"
+    },
+    "synthetic": true,
+    "task": "match-policy-register",
+    "variation": "Change duplicate roots only"
+  },
+  "policy-register-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "active": 550,
+      "cancellations": 5,
+      "duplicate_roots": null,
+      "endorsements": 20,
+      "risk_rows": 565
+    },
+    "input_units": {
+      "active": "count",
+      "cancellations": "count",
+      "duplicate_roots": "count",
+      "endorsements": "count",
+      "risk_rows": "count"
+    },
+    "synthetic": true,
+    "task": "match-policy-register",
+    "variation": "Withhold duplicate roots"
+  }
+}

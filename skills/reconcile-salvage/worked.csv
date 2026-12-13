@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,1,Source,R1
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,1,Field,claim paid
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,1,Value,"£85,000"
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,2,Source,R2
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,2,Field,salvage sale
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,2,Value,"£15,000"
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,3,Source,R3
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,3,Field,disposal cost
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,3,Value,"£3,000"
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,4,Source,R4
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,4,Field,subrogation
+reconcile-salvage,1.0.1,salvage,complete,Fictional source records,4,Value,"£8,000"
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,1,Step,net salvage
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,1,Rule,salvage_sale - disposal_cost
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,1,Result,"£12,000"
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,1,Evidence,"R2, R3"
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,2,Step,recoveries
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,2,Rule,net_salvage + subrogation
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,2,Result,"£20,000"
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,2,Evidence,"R2, R3, R4"
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,3,Step,net cost
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,3,Rule,claim_paid - recoveries
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,3,Result,"£65,000"
+reconcile-salvage,1.0.1,salvage,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

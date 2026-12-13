@@ -1,0 +1,499 @@
+{
+  "claims-mandate": {
+    "assumptions": "The last payment already forms part of paid indemnity. Check its cap separately. Reducing reserves cannot resolve the payment exception. No authority is granted.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "incurred",
+        "formula": "indemnity + expense + reserve",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 5450000
+      },
+      {
+        "field": "above_mandate",
+        "formula": "max(0, incurred - mandate)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 450000
+      },
+      {
+        "field": "above_payment",
+        "formula": "max(0, latest_payment - single_cap)",
+        "reason": null,
+        "sources": [
+          "R5",
+          "R6"
+        ],
+        "unit": "GBP minor",
+        "value": 300000
+      },
+      {
+        "field": "exceptions",
+        "formula": "int(above_mandate > 0) + int(above_payment > 0)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ],
+        "unit": "count",
+        "value": 2
+      }
+    ],
+    "headline": "exceptions = 2",
+    "input": {
+      "expense": 850000,
+      "indemnity": 4000000,
+      "latest_payment": 1800000,
+      "mandate": 5000000,
+      "reserve": 600000,
+      "single_cap": 1500000
+    },
+    "input_units": {
+      "expense": "GBP minor",
+      "indemnity": "GBP minor",
+      "latest_payment": "GBP minor",
+      "mandate": "GBP minor",
+      "reserve": "GBP minor",
+      "single_cap": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-mandate",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "indemnity",
+            "£40,000"
+          ],
+          [
+            "R2",
+            "expense",
+            "£8,500"
+          ],
+          [
+            "R3",
+            "reserve",
+            "£6,000"
+          ],
+          [
+            "R4",
+            "mandate",
+            "£50,000"
+          ],
+          [
+            "R5",
+            "latest payment",
+            "£18,000"
+          ],
+          [
+            "R6",
+            "single cap",
+            "£15,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "incurred",
+            "indemnity + expense + reserve",
+            "£54,500",
+            "R1, R2, R3"
+          ],
+          [
+            "above mandate",
+            "max(0, incurred - mandate)",
+            "£4,500",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "above payment",
+            "max(0, latest_payment - single_cap)",
+            "£3,000",
+            "R5, R6"
+          ],
+          [
+            "exceptions",
+            "int(above_mandate > 0) + int(above_payment > 0)",
+            "2",
+            "R1, R2, R3, R4, R5, R6"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-claims-mandate",
+    "variation": "Original case"
+  },
+  "claims-mandate-changed": {
+    "assumptions": "The last payment already forms part of paid indemnity. Check its cap separately. Reducing reserves cannot resolve the payment exception. No authority is granted.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "incurred",
+        "formula": "indemnity + expense + reserve",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 5000000
+      },
+      {
+        "field": "above_mandate",
+        "formula": "max(0, incurred - mandate)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "above_payment",
+        "formula": "max(0, latest_payment - single_cap)",
+        "reason": null,
+        "sources": [
+          "R5",
+          "R6"
+        ],
+        "unit": "GBP minor",
+        "value": 300000
+      },
+      {
+        "field": "exceptions",
+        "formula": "int(above_mandate > 0) + int(above_payment > 0)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ],
+        "unit": "count",
+        "value": 1
+      }
+    ],
+    "headline": "exceptions = 1",
+    "input": {
+      "expense": 850000,
+      "indemnity": 4000000,
+      "latest_payment": 1800000,
+      "mandate": 5000000,
+      "reserve": 150000,
+      "single_cap": 1500000
+    },
+    "input_units": {
+      "expense": "GBP minor",
+      "indemnity": "GBP minor",
+      "latest_payment": "GBP minor",
+      "mandate": "GBP minor",
+      "reserve": "GBP minor",
+      "single_cap": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-mandate-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "indemnity",
+            "£40,000"
+          ],
+          [
+            "R2",
+            "expense",
+            "£8,500"
+          ],
+          [
+            "R3",
+            "reserve",
+            "£1,500"
+          ],
+          [
+            "R4",
+            "mandate",
+            "£50,000"
+          ],
+          [
+            "R5",
+            "latest payment",
+            "£18,000"
+          ],
+          [
+            "R6",
+            "single cap",
+            "£15,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "incurred",
+            "indemnity + expense + reserve",
+            "£50,000",
+            "R1, R2, R3"
+          ],
+          [
+            "above mandate",
+            "max(0, incurred - mandate)",
+            "£0",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "above payment",
+            "max(0, latest_payment - single_cap)",
+            "£3,000",
+            "R5, R6"
+          ],
+          [
+            "exceptions",
+            "int(above_mandate > 0) + int(above_payment > 0)",
+            "1",
+            "R1, R2, R3, R4, R5, R6"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-claims-mandate",
+    "variation": "Change reserve only"
+  },
+  "claims-mandate-missing": {
+    "assumptions": "The last payment already forms part of paid indemnity. Check its cap separately. Reducing reserves cannot resolve the payment exception. No authority is granted.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "reserve"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "incurred",
+        "formula": "indemnity + expense + reserve",
+        "reason": "Confirm reserve in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "above_mandate",
+        "formula": "max(0, incurred - mandate)",
+        "reason": "Confirm reserve in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "above_payment",
+        "formula": "max(0, latest_payment - single_cap)",
+        "reason": null,
+        "sources": [
+          "R5",
+          "R6"
+        ],
+        "unit": "GBP minor",
+        "value": 300000
+      },
+      {
+        "field": "exceptions",
+        "formula": "int(above_mandate > 0) + int(above_payment > 0)",
+        "reason": "Confirm reserve in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm reserve in R3 before calculating.",
+    "input": {
+      "expense": 850000,
+      "indemnity": 4000000,
+      "latest_payment": 1800000,
+      "mandate": 5000000,
+      "reserve": null,
+      "single_cap": 1500000
+    },
+    "input_units": {
+      "expense": "GBP minor",
+      "indemnity": "GBP minor",
+      "latest_payment": "GBP minor",
+      "mandate": "GBP minor",
+      "reserve": "GBP minor",
+      "single_cap": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "claims-mandate-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "indemnity",
+            "£40,000"
+          ],
+          [
+            "R2",
+            "expense",
+            "£8,500"
+          ],
+          [
+            "R3",
+            "reserve",
+            "Missing"
+          ],
+          [
+            "R4",
+            "mandate",
+            "£50,000"
+          ],
+          [
+            "R5",
+            "latest payment",
+            "£18,000"
+          ],
+          [
+            "R6",
+            "single cap",
+            "£15,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "incurred",
+            "indemnity + expense + reserve",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "above mandate",
+            "max(0, incurred - mandate)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "above payment",
+            "max(0, latest_payment - single_cap)",
+            "£3,000",
+            "R5, R6"
+          ],
+          [
+            "exceptions",
+            "int(above_mandate > 0) + int(above_payment > 0)",
+            "Withheld",
+            "R1, R2, R3, R4, R5, R6"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-claims-mandate",
+    "variation": "Withhold reserve"
+  }
+}

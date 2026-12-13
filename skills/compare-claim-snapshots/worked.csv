@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,1,Source,R1
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,1,Field,prior paid
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,1,Value,"£100,000"
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,2,Source,R2
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,2,Field,current paid
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,2,Value,"£125,000"
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,3,Source,R3
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,3,Field,prior incurred
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,3,Value,"£180,000"
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,4,Source,R4
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,4,Field,current incurred
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Fictional source records,4,Value,"£195,000"
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,1,Step,paid change
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,1,Rule,current_paid - prior_paid
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,1,Result,"£25,000"
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,1,Evidence,"R1, R2"
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,2,Step,incurred change
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,2,Rule,current_incurred - prior_incurred
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,2,Result,"£15,000"
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,2,Evidence,"R3, R4"
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,3,Step,reserve change
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,3,Rule,incurred_change - paid_change
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,3,Result,"−£10,000"
+compare-claim-snapshots,1.0.1,claim-snapshots,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

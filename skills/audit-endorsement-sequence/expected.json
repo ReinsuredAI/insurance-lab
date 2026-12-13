@@ -1,0 +1,391 @@
+{
+  "endorsement-sequence": {
+    "assumptions": "All observed numbers lie within the interval. Repeated versions occupy one position. Count gaps without inferring which revision is effective.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "positions",
+        "formula": "last - first + 1",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 9
+      },
+      {
+        "field": "distinct",
+        "formula": "rows - duplicates",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 7
+      },
+      {
+        "field": "missing",
+        "formula": "positions - distinct",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 2
+      }
+    ],
+    "headline": "missing = 2",
+    "input": {
+      "duplicates": 2,
+      "first": 3,
+      "last": 11,
+      "rows": 9
+    },
+    "input_units": {
+      "duplicates": "count",
+      "first": "count",
+      "last": "count",
+      "rows": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "endorsement-sequence",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "first",
+            "3"
+          ],
+          [
+            "R2",
+            "last",
+            "11"
+          ],
+          [
+            "R3",
+            "rows",
+            "9"
+          ],
+          [
+            "R4",
+            "duplicates",
+            "2"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "positions",
+            "last - first + 1",
+            "9",
+            "R1, R2"
+          ],
+          [
+            "distinct",
+            "rows - duplicates",
+            "7",
+            "R3, R4"
+          ],
+          [
+            "missing",
+            "positions - distinct",
+            "2",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-endorsement-sequence",
+    "variation": "Original case"
+  },
+  "endorsement-sequence-changed": {
+    "assumptions": "All observed numbers lie within the interval. Repeated versions occupy one position. Count gaps without inferring which revision is effective.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "positions",
+        "formula": "last - first + 1",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 9
+      },
+      {
+        "field": "distinct",
+        "formula": "rows - duplicates",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 9
+      },
+      {
+        "field": "missing",
+        "formula": "positions - distinct",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "missing = 0",
+    "input": {
+      "duplicates": 0,
+      "first": 3,
+      "last": 11,
+      "rows": 9
+    },
+    "input_units": {
+      "duplicates": "count",
+      "first": "count",
+      "last": "count",
+      "rows": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "endorsement-sequence-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "first",
+            "3"
+          ],
+          [
+            "R2",
+            "last",
+            "11"
+          ],
+          [
+            "R3",
+            "rows",
+            "9"
+          ],
+          [
+            "R4",
+            "duplicates",
+            "0"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "positions",
+            "last - first + 1",
+            "9",
+            "R1, R2"
+          ],
+          [
+            "distinct",
+            "rows - duplicates",
+            "9",
+            "R3, R4"
+          ],
+          [
+            "missing",
+            "positions - distinct",
+            "0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-endorsement-sequence",
+    "variation": "Change duplicates only"
+  },
+  "endorsement-sequence-missing": {
+    "assumptions": "All observed numbers lie within the interval. Repeated versions occupy one position. Count gaps without inferring which revision is effective.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "duplicates"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "positions",
+        "formula": "last - first + 1",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 9
+      },
+      {
+        "field": "distinct",
+        "formula": "rows - duplicates",
+        "reason": "Confirm duplicates in R4 before calculating.",
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "missing",
+        "formula": "positions - distinct",
+        "reason": "Confirm duplicates in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm duplicates in R4 before calculating.",
+    "input": {
+      "duplicates": null,
+      "first": 3,
+      "last": 11,
+      "rows": 9
+    },
+    "input_units": {
+      "duplicates": "count",
+      "first": "count",
+      "last": "count",
+      "rows": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "endorsement-sequence-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "first",
+            "3"
+          ],
+          [
+            "R2",
+            "last",
+            "11"
+          ],
+          [
+            "R3",
+            "rows",
+            "9"
+          ],
+          [
+            "R4",
+            "duplicates",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "positions",
+            "last - first + 1",
+            "9",
+            "R1, R2"
+          ],
+          [
+            "distinct",
+            "rows - duplicates",
+            "Withheld",
+            "R3, R4"
+          ],
+          [
+            "missing",
+            "positions - distinct",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-endorsement-sequence",
+    "variation": "Withhold duplicates"
+  }
+}

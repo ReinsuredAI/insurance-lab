@@ -1,0 +1,18 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Fictional source records,1,Source,R1
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Fictional source records,1,Field,insured
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Fictional source records,1,Value,"£6,000,000"
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Fictional source records,2,Source,R2
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Fictional source records,2,Field,ceded amount
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Fictional source records,2,Value,"£4,200,000"
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Fictional source records,3,Source,R3
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Fictional source records,3,Field,covered loss
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Fictional source records,3,Value,"£180,000"
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Calculation trace,1,Step,cession pct
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Calculation trace,1,Rule,"rate(ceded_amount, insured)"
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Calculation trace,1,Result,70%
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Calculation trace,1,Evidence,"R1, R2"
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Calculation trace,2,Step,recovery
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Calculation trace,2,Rule,"pro(covered_loss, ceded_amount, insured)"
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Calculation trace,2,Result,"£126,000"
+calculate-surplus-loss,1.0.1,surplus-loss,complete,Calculation trace,2,Evidence,"R1, R2, R3"

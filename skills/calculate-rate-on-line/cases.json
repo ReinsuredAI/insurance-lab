@@ -1,0 +1,44 @@
+{
+  "rate-on-line": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "layer_premium": 18000000,
+      "limit": 300000000
+    },
+    "input_units": {
+      "layer_premium": "GBP minor",
+      "limit": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-rate-on-line",
+    "variation": "Original case"
+  },
+  "rate-on-line-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "layer_premium": 24000000,
+      "limit": 300000000
+    },
+    "input_units": {
+      "layer_premium": "GBP minor",
+      "limit": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-rate-on-line",
+    "variation": "Change layer premium only"
+  },
+  "rate-on-line-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "layer_premium": null,
+      "limit": 300000000
+    },
+    "input_units": {
+      "layer_premium": "GBP minor",
+      "limit": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-rate-on-line",
+    "variation": "Withhold layer premium"
+  }
+}

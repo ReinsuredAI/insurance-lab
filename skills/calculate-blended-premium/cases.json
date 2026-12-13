@@ -1,0 +1,56 @@
+{
+  "blended-premium": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "quote_a": 12000000,
+      "quote_b": 15000000,
+      "share_a": 6000,
+      "share_b": 4000
+    },
+    "input_units": {
+      "quote_a": "GBP minor",
+      "quote_b": "GBP minor",
+      "share_a": "basis points",
+      "share_b": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-blended-premium",
+    "variation": "Original case"
+  },
+  "blended-premium-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "quote_a": 12000000,
+      "quote_b": 12000000,
+      "share_a": 6000,
+      "share_b": 4000
+    },
+    "input_units": {
+      "quote_a": "GBP minor",
+      "quote_b": "GBP minor",
+      "share_a": "basis points",
+      "share_b": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-blended-premium",
+    "variation": "Change quote b only"
+  },
+  "blended-premium-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "quote_a": 12000000,
+      "quote_b": null,
+      "share_a": 6000,
+      "share_b": 4000
+    },
+    "input_units": {
+      "quote_a": "GBP minor",
+      "quote_b": "GBP minor",
+      "share_a": "basis points",
+      "share_b": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-blended-premium",
+    "variation": "Withhold quote b"
+  }
+}

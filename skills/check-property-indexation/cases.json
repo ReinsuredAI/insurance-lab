@@ -1,0 +1,50 @@
+{
+  "property-indexation": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "end_index": 140,
+      "original_limit": 80000000,
+      "start_index": 125
+    },
+    "input_units": {
+      "end_index": "count",
+      "original_limit": "GBP minor",
+      "start_index": "count"
+    },
+    "synthetic": true,
+    "task": "check-property-indexation",
+    "variation": "Original case"
+  },
+  "property-indexation-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "end_index": 120,
+      "original_limit": 80000000,
+      "start_index": 125
+    },
+    "input_units": {
+      "end_index": "count",
+      "original_limit": "GBP minor",
+      "start_index": "count"
+    },
+    "synthetic": true,
+    "task": "check-property-indexation",
+    "variation": "Change end index only"
+  },
+  "property-indexation-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "end_index": null,
+      "original_limit": 80000000,
+      "start_index": 125
+    },
+    "input_units": {
+      "end_index": "count",
+      "original_limit": "GBP minor",
+      "start_index": "count"
+    },
+    "synthetic": true,
+    "task": "check-property-indexation",
+    "variation": "Withhold end index"
+  }
+}

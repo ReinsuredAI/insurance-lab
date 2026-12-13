@@ -1,0 +1,50 @@
+{
+  "hours-window": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "first": 40000000,
+      "last": 75000000,
+      "middle": 60000000
+    },
+    "input_units": {
+      "first": "GBP minor",
+      "last": "GBP minor",
+      "middle": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-hours-window",
+    "variation": "Original case"
+  },
+  "hours-window-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "first": 40000000,
+      "last": 20000000,
+      "middle": 60000000
+    },
+    "input_units": {
+      "first": "GBP minor",
+      "last": "GBP minor",
+      "middle": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-hours-window",
+    "variation": "Change last only"
+  },
+  "hours-window-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "first": 40000000,
+      "last": null,
+      "middle": 60000000
+    },
+    "input_units": {
+      "first": "GBP minor",
+      "last": "GBP minor",
+      "middle": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-hours-window",
+    "variation": "Withhold last"
+  }
+}

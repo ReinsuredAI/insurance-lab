@@ -1,0 +1,50 @@
+{
+  "territory-mix": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "ceiling": 2500,
+      "domestic": 70000000,
+      "overseas": 30000000
+    },
+    "input_units": {
+      "ceiling": "basis points",
+      "domestic": "GBP minor",
+      "overseas": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-territory-mix",
+    "variation": "Original case"
+  },
+  "territory-mix-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "ceiling": 2500,
+      "domestic": 90000000,
+      "overseas": 30000000
+    },
+    "input_units": {
+      "ceiling": "basis points",
+      "domestic": "GBP minor",
+      "overseas": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-territory-mix",
+    "variation": "Change domestic only"
+  },
+  "territory-mix-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "ceiling": 2500,
+      "domestic": null,
+      "overseas": 30000000
+    },
+    "input_units": {
+      "ceiling": "basis points",
+      "domestic": "GBP minor",
+      "overseas": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-territory-mix",
+    "variation": "Withhold domestic"
+  }
+}

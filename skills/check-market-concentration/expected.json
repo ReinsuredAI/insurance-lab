@@ -1,0 +1,370 @@
+{
+  "market-concentration": {
+    "assumptions": "Assume documented common ownership and distinct signed amounts. Calculate on placed capacity. This is not a credit assessment.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "group_capacity",
+        "formula": "affiliate_a + affiliate_b",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 450000000
+      },
+      {
+        "field": "total",
+        "formula": "group_capacity + other_capacity",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1000000000
+      },
+      {
+        "field": "group_share",
+        "formula": "rate(group_capacity, total)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": 4500
+      }
+    ],
+    "headline": "group share = 45%",
+    "input": {
+      "affiliate_a": 300000000,
+      "affiliate_b": 150000000,
+      "other_capacity": 550000000
+    },
+    "input_units": {
+      "affiliate_a": "GBP minor",
+      "affiliate_b": "GBP minor",
+      "other_capacity": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "market-concentration",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "affiliate a",
+            "£3,000,000"
+          ],
+          [
+            "R2",
+            "affiliate b",
+            "£1,500,000"
+          ],
+          [
+            "R3",
+            "other capacity",
+            "£5,500,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "group capacity",
+            "affiliate_a + affiliate_b",
+            "£4,500,000",
+            "R1, R2"
+          ],
+          [
+            "total",
+            "group_capacity + other_capacity",
+            "£10,000,000",
+            "R1, R2, R3"
+          ],
+          [
+            "group share",
+            "rate(group_capacity, total)",
+            "45%",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-market-concentration",
+    "variation": "Original case"
+  },
+  "market-concentration-changed": {
+    "assumptions": "Assume documented common ownership and distinct signed amounts. Calculate on placed capacity. This is not a credit assessment.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "group_capacity",
+        "formula": "affiliate_a + affiliate_b",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 300000000
+      },
+      {
+        "field": "total",
+        "formula": "group_capacity + other_capacity",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 850000000
+      },
+      {
+        "field": "group_share",
+        "formula": "rate(group_capacity, total)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": 3529
+      }
+    ],
+    "headline": "group share = 35.29%",
+    "input": {
+      "affiliate_a": 300000000,
+      "affiliate_b": 0,
+      "other_capacity": 550000000
+    },
+    "input_units": {
+      "affiliate_a": "GBP minor",
+      "affiliate_b": "GBP minor",
+      "other_capacity": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "market-concentration-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "affiliate a",
+            "£3,000,000"
+          ],
+          [
+            "R2",
+            "affiliate b",
+            "£0"
+          ],
+          [
+            "R3",
+            "other capacity",
+            "£5,500,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "group capacity",
+            "affiliate_a + affiliate_b",
+            "£3,000,000",
+            "R1, R2"
+          ],
+          [
+            "total",
+            "group_capacity + other_capacity",
+            "£8,500,000",
+            "R1, R2, R3"
+          ],
+          [
+            "group share",
+            "rate(group_capacity, total)",
+            "35.29%",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-market-concentration",
+    "variation": "Change affiliate b only"
+  },
+  "market-concentration-missing": {
+    "assumptions": "Assume documented common ownership and distinct signed amounts. Calculate on placed capacity. This is not a credit assessment.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "affiliate_b"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "group_capacity",
+        "formula": "affiliate_a + affiliate_b",
+        "reason": "Confirm affiliate b in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "total",
+        "formula": "group_capacity + other_capacity",
+        "reason": "Confirm affiliate b in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "group_share",
+        "formula": "rate(group_capacity, total)",
+        "reason": "Confirm affiliate b in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": null
+      }
+    ],
+    "headline": "Confirm affiliate b in R2 before calculating.",
+    "input": {
+      "affiliate_a": 300000000,
+      "affiliate_b": null,
+      "other_capacity": 550000000
+    },
+    "input_units": {
+      "affiliate_a": "GBP minor",
+      "affiliate_b": "GBP minor",
+      "other_capacity": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "market-concentration-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "affiliate a",
+            "£3,000,000"
+          ],
+          [
+            "R2",
+            "affiliate b",
+            "Missing"
+          ],
+          [
+            "R3",
+            "other capacity",
+            "£5,500,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "group capacity",
+            "affiliate_a + affiliate_b",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "total",
+            "group_capacity + other_capacity",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "group share",
+            "rate(group_capacity, total)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-market-concentration",
+    "variation": "Withhold affiliate b"
+  }
+}

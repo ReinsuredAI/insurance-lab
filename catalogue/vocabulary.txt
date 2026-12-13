@@ -1,0 +1,96 @@
+claim listing, paid plus outstanding, case reserves
+SOV reconciliation, TIV roll-up, asset register
+average clause, insurance to value, required insurance
+BI margin, saved expenses, trading interruption
+time excess, downtime days, interruption delay
+tipping deductible, full loss trigger
+minimum and maximum excess, variable deductible
+depleted peril limit, flood aggregate, prior flood claims
+zone concentration, warehouse replacement
+net underwriting line, facultative credit
+wage declaration, premium true-up
+exposure pricing, risk premium, insurance rate
+unexpired policy premium, UPR, unearned portion, unexpired part, premium reserve
+short-period return, retained cancellation charge, short rate charge, retained premium
+reserve release, revised ultimate
+net disposal proceeds, subrogation recoveries
+costs inclusive, indemnity erosion
+notification target, reporting latency
+average claim size, loss cost per exposure
+loss and expense ratios, underwriting margin
+premiums overdue, overdue invoices
+building cost index, uplift factor
+age to age, LDF, loss projection
+closure counts, reopened file bridge
+signed order, line shortfall
+protected lead, follower reduction, oversubscribed order
+weighted market price, composite quotation
+vertical hole, layer discontinuity, uninsured band
+double counting, shared vertical capacity, tower intersection, overlapping layers, two layers, layer duplication
+market quote expiry, bind date, extension request
+outstanding conditions, formal waiver
+prior acts, retrospective continuity
+retention trade-off, premium savings
+constant turnover, turnover constant, like for like renewal, exposure adjusted price
+cash fee, embedded commission
+market net, gross equivalent
+evidence of insurance, endorsed cap
+time zone gap, start and end times
+additional premium, midterm limit increase, pro rata adjustment, extra premium, limit increase
+related carriers, common parent, market security mix
+currency conversion, FX impact
+allocated projects, blanket commitments
+instalment surcharge, payment plan
+extended reporting period, run-off notice
+invoice variance, credit note
+subsidiary list, unmatched entities
+extra market capacity, expanded order, increased participation
+pooled limits, location caps
+annual writings, facility utilisation
+delegated authority exception, class restriction
+policy end date, binder tail
+live risk count, policy root
+revision gaps, missing sequence numbers
+cancelled premium reinstatement, returned premium residual
+penny imbalance, allocation rounding
+net to carrier, remitted amount
+commission bands, incremental brokerage
+deficit carry forward, profit participation
+refundable brokerage, protected charge
+unapplied receipt, unmatched premium reference
+debt ageing, aged receivables
+return count, replaced bordereaux
+rationale and sign-off, referral documentation
+country concentration, domestic dilution
+claims float, imprest top-up
+handling authority, expense inclusive threshold
+claims movement, reserve versus cash
+exempt premium, specimen tax charge
+next reporting period, earning cut-off, month end close
+intersection of errors, affected records
+service minimum, accrued charges
+sample size, review trigger
+cedent share, subject premium
+net treaty account, proportional commission
+line capacity, surplus sum insured
+surplus cession, proportional claim
+special acceptance, additional facultative placement
+separate risk retention, risk XL
+exhausted annual limit, aggregate cap
+cumulative annual deductible, incremental eligible excess
+annual ratio protection, attachment and exit
+restoration charge, amount and time
+restoration entitlement, remaining reinstatements, reinstate, exhausted limit
+proportional cover first, net of quota share
+72 hour event, rolling window
+signed recovery allocation, subscription shortfall
+cash loss advice, ceded paid
+withheld balance, fund interest
+pledged assets, security requirement
+ROL, annual layer cost
+provisional deposit, treaty adjustment
+commission points, loss sensitive commission
+expected ultimate, internal reporting trigger
+lump sum balance, discounted outstanding
+underwriting year, loss occurring, inception basis
+receivable roll forward, outstanding collections

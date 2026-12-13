@@ -1,0 +1,50 @@
+{
+  "certificate-limit": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "endorsement_cap": 350000000,
+      "policy_limit": 600000000,
+      "requested": 500000000
+    },
+    "input_units": {
+      "endorsement_cap": "GBP minor",
+      "policy_limit": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-certificate-limit",
+    "variation": "Original case"
+  },
+  "certificate-limit-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "endorsement_cap": 500000000,
+      "policy_limit": 600000000,
+      "requested": 500000000
+    },
+    "input_units": {
+      "endorsement_cap": "GBP minor",
+      "policy_limit": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-certificate-limit",
+    "variation": "Change endorsement cap only"
+  },
+  "certificate-limit-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "endorsement_cap": null,
+      "policy_limit": 600000000,
+      "requested": 500000000
+    },
+    "input_units": {
+      "endorsement_cap": "GBP minor",
+      "policy_limit": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-certificate-limit",
+    "variation": "Withhold endorsement cap"
+  }
+}

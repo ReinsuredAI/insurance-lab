@@ -1,0 +1,56 @@
+{
+  "premium-cash": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "allocated": 4900000,
+      "opening_cash": 100000,
+      "received": 5400000,
+      "returned": 200000
+    },
+    "input_units": {
+      "allocated": "GBP minor",
+      "opening_cash": "GBP minor",
+      "received": "GBP minor",
+      "returned": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "match-premium-cash",
+    "variation": "Original case"
+  },
+  "premium-cash-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "allocated": 5300000,
+      "opening_cash": 100000,
+      "received": 5400000,
+      "returned": 200000
+    },
+    "input_units": {
+      "allocated": "GBP minor",
+      "opening_cash": "GBP minor",
+      "received": "GBP minor",
+      "returned": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "match-premium-cash",
+    "variation": "Change allocated only"
+  },
+  "premium-cash-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "allocated": null,
+      "opening_cash": 100000,
+      "received": 5400000,
+      "returned": 200000
+    },
+    "input_units": {
+      "allocated": "GBP minor",
+      "opening_cash": "GBP minor",
+      "received": "GBP minor",
+      "returned": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "match-premium-cash",
+    "variation": "Withhold allocated"
+  }
+}

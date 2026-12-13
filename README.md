@@ -23,7 +23,22 @@ Try the same question in a coding agent with the [skills installed](docs/SETUP.m
 
 [Free CSV](examples/orchard-renewal.csv) · [Next free exercise](skills/check-submission/README.md) · [Review renewal terms with my team](https://www.reinsured.ai/contact)
 
-## Find the right exercise
+## 100 skills for insurance and reinsurance teams
+
+[Browse all 100 skills](skills/README.md) · [Machine-readable catalogue](skills/index.json) · [IDE setup](docs/SETUP.md)
+
+Each team has 25 skills. These short paths follow one question through related checks. Pick any step independently. All 305 presets use synthetic records.
+
+| Team | Start with | Then check | When the work repeats |
+|---|---|---|---|
+| [Insurer](skills/README.md#insurer) | [Submission gaps](skills/check-submission/README.md) | [Property values](skills/audit-property-values/README.md) and [loss-run totals](skills/check-loss-run/README.md) | [Referral threshold](skills/check-risk-authority/README.md) |
+| [Broker](skills/README.md#broker) | [Renewal changes](skills/compare-renewal-quotes/README.md) | [Unfilled order](skills/reconcile-signed-lines/README.md) and [layer gaps](skills/find-layer-gap/README.md) | [Outstanding subjectivities](skills/track-subjectivities/README.md) |
+| [MGA](skills/README.md#mga) | [Premium exceptions](skills/reconcile-premium-bordereau/README.md) | [Capacity](skills/check-binder-capacity/README.md) and [referral evidence](skills/check-attachment-evidence/README.md) | [Carrier remittance](skills/reconcile-carrier-remittance/README.md) |
+| [Reinsurer](skills/README.md#reinsurer) | [Event grouping](skills/compare-occurrence-xol/README.md) | [Inuring order](skills/model-inuring-order/README.md) and [aggregate erosion](skills/erode-annual-aggregate/README.md) | [Recovery collections](skills/bridge-recovery-ledger/README.md) |
+
+Use the [team workflow guide](docs/WORKFLOWS.md) to decide when a standalone check is sufficient and when to discuss a managed process.
+
+## Four starting points
 
 | Team | Skill and common terms | Inspect and verify |
 |---|---|---|
@@ -32,11 +47,11 @@ Try the same question in a coding agent with the [skills installed](docs/SETUP.m
 | MGA | [Premium bordereau, premium statement, duplicate transaction, signed cancellation, delegated reporting](skills/reconcile-premium-bordereau/SKILL.md) | [Source](examples/orchard-premium.input.json) · [Answer](skills/reconcile-premium-bordereau/README.md) · [JSON](examples/orchard-premium.json) · [Tests](tests/reference.py) |
 | Reinsurer | [Occurrence XoL, per-event excess, retention, attachment, event grouping](skills/compare-occurrence-xol/SKILL.md) | [Source](examples/twelve-losses.input.json) · [Answer](skills/compare-occurrence-xol/README.md) · [JSON](examples/twelve-losses.json) · [Tests](tests/reference.py) |
 
-[Machine-readable index](skills/index.json) · [17 fictional presets](examples/README.md) · [CLI contract](docs/CLI.md) · [Agent instructions](AGENTS.md) · [Discovery evaluation](evals/README.md)
+[Machine-readable index](skills/index.json) · [17 introductory presets](examples/README.md) · [CLI contract](docs/CLI.md) · [Agent instructions](AGENTS.md) · [Discovery evaluation](evals/README.md)
 
-Each folder runs independently. Copy just one or use all four. The CLI returns 1 for missing evidence so scripts can handle partial answers. The [integration example](example.py) verifies the exact JSON before formatting it.
+Each folder runs independently. Copy just the folder for your task. The CLI returns 1 for missing evidence so scripts can handle partial answers. The [integration example](example.py) verifies the exact JSON before formatting it.
 
-The [additional Python examples](examples/ADJACENT.md) cover loss runs, placement shares, proportional cessions and commissions. These are calculation examples only. The four skills above are the full installable catalogue.
+The [additional Python examples](examples/ADJACENT.md) cover loss runs, placement shares, proportional cessions and commissions. These small functions are available separately for integration tests.
 
 All examples are fictional and free. Optional discussion links add no results, identifiers or prefilled fields. Keep private records out of prompts, issues and enquiries.
 
@@ -105,10 +120,10 @@ First verify that L01 through L12 appear exactly once in each alternative. For e
 
 ## Real work and existing customers
 
-Real portfolios, customer documents, integrations, managed workflows and approvals require separate commercial arrangements. This repository accepts only the included fictional presets and documented numeric choices. Existing customers should use their agreed service route. For general assistance, [email the published Reinsured.AI contact](mailto:hello@support.reinsured.ai). Do not attach customer data.
+The free Lab covers complete fictional checks. Talk to Reinsured.AI about paid work on real portfolios, customer documents, integrations, managed workflows and approvals. This repository accepts only the included fictional presets and documented numeric choices. Existing customers should use their agreed service route. For general assistance, [email the published Reinsured.AI contact](mailto:hello@support.reinsured.ai). Do not attach customer data.
 
 ## Verification and rights
 
-Run `python3 -I -S tests/check.py` from the repository root. See [verification and release status](docs/VERIFICATION.md) for coverage, limits and withdrawal policy. The local candidate proposes the [MIT licence](LICENSE) for the original code, documentation and synthetic fixtures. Owner confirmation and independent review are pending before distribution.
+**Publication requires at least 100 independently runnable, tested skills.** A variant, prompt, synonym, client adapter or extra persona never counts as another skill. This local candidate still needs independent review. Run `python3 -I -S tests/check.py` from the repository root. See [verification and release status](docs/VERIFICATION.md) for coverage, limits and withdrawal policy. The local candidate proposes the [MIT licence](LICENSE) for the original code, documentation and synthetic fixtures. Owner confirmation and independent review are pending before distribution.
 
 [Contribute an example](CONTRIBUTING.md) · [Release notes and roadmap](CHANGELOG.md)

@@ -1,0 +1,50 @@
+{
+  "claims-development": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "current_early": 32000000,
+      "prior_early": 40000000,
+      "prior_late": 50000000
+    },
+    "input_units": {
+      "current_early": "GBP minor",
+      "prior_early": "GBP minor",
+      "prior_late": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-claims-development",
+    "variation": "Original case"
+  },
+  "claims-development-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "current_early": 0,
+      "prior_early": 40000000,
+      "prior_late": 50000000
+    },
+    "input_units": {
+      "current_early": "GBP minor",
+      "prior_early": "GBP minor",
+      "prior_late": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-claims-development",
+    "variation": "Change current early only"
+  },
+  "claims-development-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "current_early": null,
+      "prior_early": 40000000,
+      "prior_late": 50000000
+    },
+    "input_units": {
+      "current_early": "GBP minor",
+      "prior_early": "GBP minor",
+      "prior_late": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-claims-development",
+    "variation": "Withhold current early"
+  }
+}

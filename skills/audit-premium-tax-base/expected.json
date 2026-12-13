@@ -1,0 +1,400 @@
+{
+  "premium-tax-base": {
+    "assumptions": "The rate and exemption are invented for reconciliation. They convey no jurisdictional tax rule. Seek an approved tax basis for real records.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "wrong",
+        "formula": "part(written + taxable_fee, specimen_rate)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 816000
+      },
+      {
+        "field": "correct",
+        "formula": "part(written - exempt + taxable_fee, specimen_rate)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 672000
+      },
+      {
+        "field": "difference",
+        "formula": "wrong - correct",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 144000
+      }
+    ],
+    "headline": "difference = £1,440",
+    "input": {
+      "exempt": 1800000,
+      "specimen_rate": 800,
+      "taxable_fee": 200000,
+      "written": 10000000
+    },
+    "input_units": {
+      "exempt": "GBP minor",
+      "specimen_rate": "basis points",
+      "taxable_fee": "GBP minor",
+      "written": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-tax-base",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "written",
+            "£100,000"
+          ],
+          [
+            "R2",
+            "exempt",
+            "£18,000"
+          ],
+          [
+            "R3",
+            "taxable fee",
+            "£2,000"
+          ],
+          [
+            "R4",
+            "specimen rate",
+            "8%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "wrong",
+            "part(written + taxable_fee, specimen_rate)",
+            "£8,160",
+            "R1, R3, R4"
+          ],
+          [
+            "correct",
+            "part(written - exempt + taxable_fee, specimen_rate)",
+            "£6,720",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "difference",
+            "wrong - correct",
+            "£1,440",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-premium-tax-base",
+    "variation": "Original case"
+  },
+  "premium-tax-base-changed": {
+    "assumptions": "The rate and exemption are invented for reconciliation. They convey no jurisdictional tax rule. Seek an approved tax basis for real records.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "wrong",
+        "formula": "part(written + taxable_fee, specimen_rate)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 816000
+      },
+      {
+        "field": "correct",
+        "formula": "part(written - exempt + taxable_fee, specimen_rate)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 816000
+      },
+      {
+        "field": "difference",
+        "formula": "wrong - correct",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "difference = £0",
+    "input": {
+      "exempt": 0,
+      "specimen_rate": 800,
+      "taxable_fee": 200000,
+      "written": 10000000
+    },
+    "input_units": {
+      "exempt": "GBP minor",
+      "specimen_rate": "basis points",
+      "taxable_fee": "GBP minor",
+      "written": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-tax-base-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "written",
+            "£100,000"
+          ],
+          [
+            "R2",
+            "exempt",
+            "£0"
+          ],
+          [
+            "R3",
+            "taxable fee",
+            "£2,000"
+          ],
+          [
+            "R4",
+            "specimen rate",
+            "8%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "wrong",
+            "part(written + taxable_fee, specimen_rate)",
+            "£8,160",
+            "R1, R3, R4"
+          ],
+          [
+            "correct",
+            "part(written - exempt + taxable_fee, specimen_rate)",
+            "£8,160",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "difference",
+            "wrong - correct",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-premium-tax-base",
+    "variation": "Change exempt only"
+  },
+  "premium-tax-base-missing": {
+    "assumptions": "The rate and exemption are invented for reconciliation. They convey no jurisdictional tax rule. Seek an approved tax basis for real records.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "exempt"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "wrong",
+        "formula": "part(written + taxable_fee, specimen_rate)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 816000
+      },
+      {
+        "field": "correct",
+        "formula": "part(written - exempt + taxable_fee, specimen_rate)",
+        "reason": "Confirm exempt in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "difference",
+        "formula": "wrong - correct",
+        "reason": "Confirm exempt in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm exempt in R2 before calculating.",
+    "input": {
+      "exempt": null,
+      "specimen_rate": 800,
+      "taxable_fee": 200000,
+      "written": 10000000
+    },
+    "input_units": {
+      "exempt": "GBP minor",
+      "specimen_rate": "basis points",
+      "taxable_fee": "GBP minor",
+      "written": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-tax-base-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "written",
+            "£100,000"
+          ],
+          [
+            "R2",
+            "exempt",
+            "Missing"
+          ],
+          [
+            "R3",
+            "taxable fee",
+            "£2,000"
+          ],
+          [
+            "R4",
+            "specimen rate",
+            "8%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "wrong",
+            "part(written + taxable_fee, specimen_rate)",
+            "£8,160",
+            "R1, R3, R4"
+          ],
+          [
+            "correct",
+            "part(written - exempt + taxable_fee, specimen_rate)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "difference",
+            "wrong - correct",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-premium-tax-base",
+    "variation": "Withhold exempt"
+  }
+}

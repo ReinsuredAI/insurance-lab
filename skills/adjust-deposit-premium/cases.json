@@ -1,0 +1,62 @@
+{
+  "deposit-premium": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "declared": 1300000000,
+      "deposit": 26000000,
+      "excluded": 100000000,
+      "minimum": 24000000,
+      "treaty_rate": 300
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "deposit": "GBP minor",
+      "excluded": "GBP minor",
+      "minimum": "GBP minor",
+      "treaty_rate": "basis points"
+    },
+    "synthetic": true,
+    "task": "adjust-deposit-premium",
+    "variation": "Original case"
+  },
+  "deposit-premium-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "declared": 700000000,
+      "deposit": 26000000,
+      "excluded": 100000000,
+      "minimum": 24000000,
+      "treaty_rate": 300
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "deposit": "GBP minor",
+      "excluded": "GBP minor",
+      "minimum": "GBP minor",
+      "treaty_rate": "basis points"
+    },
+    "synthetic": true,
+    "task": "adjust-deposit-premium",
+    "variation": "Change declared only"
+  },
+  "deposit-premium-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "declared": null,
+      "deposit": 26000000,
+      "excluded": 100000000,
+      "minimum": 24000000,
+      "treaty_rate": 300
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "deposit": "GBP minor",
+      "excluded": "GBP minor",
+      "minimum": "GBP minor",
+      "treaty_rate": "basis points"
+    },
+    "synthetic": true,
+    "task": "adjust-deposit-premium",
+    "variation": "Withhold declared"
+  }
+}

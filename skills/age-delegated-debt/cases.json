@@ -1,0 +1,62 @@
+{
+  "delegated-debt": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "age_a": 45,
+      "age_b": 31,
+      "balance_a": 900000,
+      "balance_b": 400000,
+      "cutoff": 30
+    },
+    "input_units": {
+      "age_a": "count",
+      "age_b": "count",
+      "balance_a": "GBP minor",
+      "balance_b": "GBP minor",
+      "cutoff": "count"
+    },
+    "synthetic": true,
+    "task": "age-delegated-debt",
+    "variation": "Original case"
+  },
+  "delegated-debt-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "age_a": 45,
+      "age_b": 30,
+      "balance_a": 900000,
+      "balance_b": 400000,
+      "cutoff": 30
+    },
+    "input_units": {
+      "age_a": "count",
+      "age_b": "count",
+      "balance_a": "GBP minor",
+      "balance_b": "GBP minor",
+      "cutoff": "count"
+    },
+    "synthetic": true,
+    "task": "age-delegated-debt",
+    "variation": "Change age b only"
+  },
+  "delegated-debt-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "age_a": 45,
+      "age_b": null,
+      "balance_a": 900000,
+      "balance_b": 400000,
+      "cutoff": 30
+    },
+    "input_units": {
+      "age_a": "count",
+      "age_b": "count",
+      "balance_a": "GBP minor",
+      "balance_b": "GBP minor",
+      "cutoff": "count"
+    },
+    "synthetic": true,
+    "task": "age-delegated-debt",
+    "variation": "Withhold age b"
+  }
+}

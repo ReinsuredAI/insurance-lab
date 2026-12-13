@@ -1,0 +1,56 @@
+{
+  "tower-overlap": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "a_attach": 100000000,
+      "a_limit": 500000000,
+      "b_attach": 450000000,
+      "b_limit": 300000000
+    },
+    "input_units": {
+      "a_attach": "GBP minor",
+      "a_limit": "GBP minor",
+      "b_attach": "GBP minor",
+      "b_limit": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-tower-overlap",
+    "variation": "Original case"
+  },
+  "tower-overlap-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "a_attach": 100000000,
+      "a_limit": 500000000,
+      "b_attach": 600000000,
+      "b_limit": 300000000
+    },
+    "input_units": {
+      "a_attach": "GBP minor",
+      "a_limit": "GBP minor",
+      "b_attach": "GBP minor",
+      "b_limit": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-tower-overlap",
+    "variation": "Change b attach only"
+  },
+  "tower-overlap-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "a_attach": 100000000,
+      "a_limit": 500000000,
+      "b_attach": null,
+      "b_limit": 300000000
+    },
+    "input_units": {
+      "a_attach": "GBP minor",
+      "a_limit": "GBP minor",
+      "b_attach": "GBP minor",
+      "b_limit": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-tower-overlap",
+    "variation": "Withhold b attach"
+  }
+}

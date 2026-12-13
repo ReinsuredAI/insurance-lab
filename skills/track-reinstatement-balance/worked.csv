@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,1,Source,R1
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,1,Field,base limit
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,1,Value,"£1,000,000"
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,2,Source,R2
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,2,Field,reinstatements
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,2,Value,2
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,3,Source,R3
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,3,Field,used restoration
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,3,Value,"£1,750,000"
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,4,Source,R4
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,4,Field,exhausted
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Fictional source records,4,Value,"£600,000"
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,1,Step,total rights
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,1,Rule,base_limit * reinstatements
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,1,Result,"£2,000,000"
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,1,Evidence,"R1, R2"
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,2,Step,unused
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,2,Rule,"max(0, total_rights - used_restoration)"
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,2,Result,"£250,000"
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,3,Step,available
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,3,Rule,"min(exhausted, unused)"
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,3,Result,"£250,000"
+track-reinstatement-balance,1.0.1,reinstatement-balance,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

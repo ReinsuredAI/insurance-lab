@@ -1,0 +1,56 @@
+{
+  "deductible-options": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "new_deductible": 350000,
+      "new_premium": 3600000,
+      "old_deductible": 100000,
+      "old_premium": 4200000
+    },
+    "input_units": {
+      "new_deductible": "GBP minor",
+      "new_premium": "GBP minor",
+      "old_deductible": "GBP minor",
+      "old_premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-deductible-options",
+    "variation": "Original case"
+  },
+  "deductible-options-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "new_deductible": 350000,
+      "new_premium": 4200000,
+      "old_deductible": 100000,
+      "old_premium": 4200000
+    },
+    "input_units": {
+      "new_deductible": "GBP minor",
+      "new_premium": "GBP minor",
+      "old_deductible": "GBP minor",
+      "old_premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-deductible-options",
+    "variation": "Change new premium only"
+  },
+  "deductible-options-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "new_deductible": 350000,
+      "new_premium": null,
+      "old_deductible": 100000,
+      "old_premium": 4200000
+    },
+    "input_units": {
+      "new_deductible": "GBP minor",
+      "new_premium": "GBP minor",
+      "old_deductible": "GBP minor",
+      "old_premium": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-deductible-options",
+    "variation": "Withhold new premium"
+  }
+}

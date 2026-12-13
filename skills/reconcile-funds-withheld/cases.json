@@ -1,0 +1,56 @@
+{
+  "funds-withheld": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "additions": 12000000,
+      "interest_pct": 400,
+      "opening": 50000000,
+      "releases": 8000000
+    },
+    "input_units": {
+      "additions": "GBP minor",
+      "interest_pct": "basis points",
+      "opening": "GBP minor",
+      "releases": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-funds-withheld",
+    "variation": "Original case"
+  },
+  "funds-withheld-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "additions": 12000000,
+      "interest_pct": 0,
+      "opening": 50000000,
+      "releases": 8000000
+    },
+    "input_units": {
+      "additions": "GBP minor",
+      "interest_pct": "basis points",
+      "opening": "GBP minor",
+      "releases": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-funds-withheld",
+    "variation": "Change interest pct only"
+  },
+  "funds-withheld-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "additions": 12000000,
+      "interest_pct": null,
+      "opening": 50000000,
+      "releases": 8000000
+    },
+    "input_units": {
+      "additions": "GBP minor",
+      "interest_pct": "basis points",
+      "opening": "GBP minor",
+      "releases": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-funds-withheld",
+    "variation": "Withhold interest pct"
+  }
+}

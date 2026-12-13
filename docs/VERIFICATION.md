@@ -2,11 +2,11 @@
 
 Local review candidate · 13 December 2026 · Dataset 1.0.1 · Schema 1.0
 
-All examples are synthetic. The four exercise definitions follow the Insurance Lab requirements. The implementation uses signed addition, exact differences, transaction matching and per-event excess arithmetic. Results are educational and confer no authority.
+All examples are synthetic. The catalogue includes four introductory exercises and 96 specialist decision checks. The implementation uses signed addition, exact differences, transaction matching and per-event excess arithmetic. Results are educational and confer no authority.
 
 ## Reproduce the checks
 
-Run `python3 -I -S tests/check.py` from a fresh checkout. The suite compares 17 presets with versioned fixtures, expected JSON and CSV. It checks the original arithmetic separately, including negative premiums, exact event membership and missing evidence. It checks invalid requests, execution failure, offline restrictions, local link targets, opt-in destinations and 16 folder and skill combinations. Tests do not open external links or run assistant clients.
+Run `python3 -I -S tests/check.py` from a fresh checkout. The suite compares 305 presets with versioned fixtures, expected JSON and CSV. It checks the original arithmetic separately, including negative premiums, exact event membership and missing evidence. It checks invalid requests, execution failure, offline restrictions, local link targets, opt-in destinations and 400 skill and client-folder combinations. Tests do not open external links or run assistant clients.
 
 The reference environment is Python 3.9.6 on macOS. Shell instructions use POSIX utilities. Other operating systems and Python versions remain unverified.
 
@@ -24,6 +24,18 @@ The runner has no network integration. The optional links in the Markdown use th
 
 ## Source inventory
 
-The synthetic reference inputs for Orchard Foods and the twelve-loss scenario are adapted from the Insurance Lab exercise brief. Additional variants, adjacent examples and grading prompts were authored for this project. All Python modules use the standard library. The four skill copies include byte-identical local runners. The MIT text follows the SPDX licence template. Client guidance links to the corresponding vendor documentation. The CI workflow pins the checkout action by commit. No run of hosted CI or live agent integration is claimed.
+The synthetic reference inputs for Orchard Foods and the twelve-loss scenario are adapted from the Insurance Lab exercise brief. Additional variants, adjacent examples and grading prompts were authored for this project. All Python modules use the standard library. The skills share a small local runner. Each additional calculation engine is generated from its own declared rule and evidence. The MIT text follows the SPDX licence template. Client guidance links to the corresponding vendor documentation. The CI workflow pins the checkout action by commit. No run of hosted CI or live agent integration is claimed.
 
-The lexical diagnostic initially matched 18/20 positive and 10/10 negative prompts. Two failed prompts used “premium statement”. After that synonym was added to the skill index, it matched 20/20 and 10/10 on the same set. This is in-sample tuning, not independent evidence of selection quality. See the [evaluation protocol](../evals/README.md).
+## Publication floor
+
+A minimum of 100 distinct, runnable, tested skills is required. A folder alone does not qualify. Each skill needs a unique decision, a complete standalone runner, source and expected fixtures, a usable answer, stops and a free download. A preset, alternate wording or second audience adds no count. The local test fails below 100. Reviewers must independently reject duplicated outcomes, implausible assumptions and incorrect answers even if the mechanics pass. All other approval requirements remain in force.
+
+## Reproduce the specialist rules
+
+The four text rule sheets under catalogue each contain 24 authored cases. Each row gives an ID, title, question, input values, calculation steps, two independently specified final targets, scope and recurring team problem. Mark counts with #, percentage rates with % and percentage point movements with ~. Other values use whole pounds or decimal pounds. A slash marks the one changed input. Its absence is the third case. Calculations use pennies, basis points and integers. Only arithmetic and a fixed set of helpers are accepted by the builder.
+
+Use `python3 -I -S catalogue/build.py NEW_DIRECTORY` to reproduce the specialist packages and indexes in a new folder. This command never edits the checkout. Compare the output and resolve differences independently. Do not overwrite a published answer or change a declared target simply to match a result. Git preserves the original dataset and the original four skill folders.
+
+## Selection evidence
+
+The lexical matcher is an in-sample diagnostic over authored prompts, including phrasing from the index. It is not an agent or a source of authority. Run `python3 -I -S evals/baseline.py` to view remaining misses. The [evaluation protocol](../evals/README.md) requires 2,000 positive and 40 negative trials across four real clients. All are pending.

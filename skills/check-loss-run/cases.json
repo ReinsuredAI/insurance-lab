@@ -1,0 +1,62 @@
+{
+  "loss-run": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "paid_a": 125000,
+      "paid_b": 50000,
+      "reported": 230000,
+      "reserve_a": 50000,
+      "reserve_b": 0
+    },
+    "input_units": {
+      "paid_a": "GBP minor",
+      "paid_b": "GBP minor",
+      "reported": "GBP minor",
+      "reserve_a": "GBP minor",
+      "reserve_b": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-loss-run",
+    "variation": "Original case"
+  },
+  "loss-run-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "paid_a": 125000,
+      "paid_b": 50000,
+      "reported": 225000,
+      "reserve_a": 50000,
+      "reserve_b": 0
+    },
+    "input_units": {
+      "paid_a": "GBP minor",
+      "paid_b": "GBP minor",
+      "reported": "GBP minor",
+      "reserve_a": "GBP minor",
+      "reserve_b": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-loss-run",
+    "variation": "Change reported only"
+  },
+  "loss-run-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "paid_a": 125000,
+      "paid_b": 50000,
+      "reported": null,
+      "reserve_a": 50000,
+      "reserve_b": 0
+    },
+    "input_units": {
+      "paid_a": "GBP minor",
+      "paid_b": "GBP minor",
+      "reported": "GBP minor",
+      "reserve_a": "GBP minor",
+      "reserve_b": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-loss-run",
+    "variation": "Withhold reported"
+  }
+}

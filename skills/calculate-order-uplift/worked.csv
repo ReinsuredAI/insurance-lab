@@ -1,0 +1,21 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,1,Source,R1
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,1,Field,programme
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,1,Value,"£20,000,000"
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,2,Source,R2
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,2,Field,old order
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,2,Value,70%
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,3,Source,R3
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,3,Field,new order
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,3,Value,90%
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,4,Source,R4
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,4,Field,available extra
+calculate-order-uplift,1.0.1,order-uplift,complete,Fictional source records,4,Value,"£1,500,000"
+calculate-order-uplift,1.0.1,order-uplift,complete,Calculation trace,1,Step,increment
+calculate-order-uplift,1.0.1,order-uplift,complete,Calculation trace,1,Rule,"part(programme, new_order - old_order)"
+calculate-order-uplift,1.0.1,order-uplift,complete,Calculation trace,1,Result,"£4,000,000"
+calculate-order-uplift,1.0.1,order-uplift,complete,Calculation trace,1,Evidence,"R1, R2, R3"
+calculate-order-uplift,1.0.1,order-uplift,complete,Calculation trace,2,Step,remaining need
+calculate-order-uplift,1.0.1,order-uplift,complete,Calculation trace,2,Rule,"max(0, increment - available_extra)"
+calculate-order-uplift,1.0.1,order-uplift,complete,Calculation trace,2,Result,"£2,500,000"
+calculate-order-uplift,1.0.1,order-uplift,complete,Calculation trace,2,Evidence,"R1, R2, R3, R4"

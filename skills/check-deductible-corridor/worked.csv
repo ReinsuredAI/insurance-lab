@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,1,Source,R1
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,1,Field,insured value
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,1,Value,"£400,000"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,2,Source,R2
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,2,Field,rate pct
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,2,Value,2%
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,3,Source,R3
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,3,Field,minimum
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,3,Value,"£10,000"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,4,Source,R4
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,4,Field,maximum
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Fictional source records,4,Value,"£25,000"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,1,Step,raw
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,1,Rule,"part(insured_value, rate_pct)"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,1,Result,"£8,000"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,1,Evidence,"R1, R2"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,2,Step,after floor
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,2,Rule,"max(raw, minimum)"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,2,Result,"£10,000"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,3,Step,deductible
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,3,Rule,"min(maximum, after_floor)"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,3,Result,"£10,000"
+check-deductible-corridor,1.0.1,deductible-corridor,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

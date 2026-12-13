@@ -1,0 +1,427 @@
+{
+  "risk-attaching": {
+    "assumptions": "Start is inclusive and end exclusive on one day scale. Compare alternative bases only. Signed cut-off or run-off terms may change the result.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "risks_attaching",
+        "formula": "loss * int(year_start <= risk_start < year_end)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "losses_occurring",
+        "formula": "loss * int(year_start <= loss_day < year_end)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 65000000
+      },
+      {
+        "field": "difference",
+        "formula": "losses_occurring - risks_attaching",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 65000000
+      }
+    ],
+    "headline": "difference = £650,000",
+    "input": {
+      "loss": 65000000,
+      "loss_day": 160,
+      "risk_start": 80,
+      "year_end": 465,
+      "year_start": 100
+    },
+    "input_units": {
+      "loss": "GBP minor",
+      "loss_day": "count",
+      "risk_start": "count",
+      "year_end": "count",
+      "year_start": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "risk-attaching",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "year start",
+            "100"
+          ],
+          [
+            "R2",
+            "year end",
+            "465"
+          ],
+          [
+            "R3",
+            "risk start",
+            "80"
+          ],
+          [
+            "R4",
+            "loss day",
+            "160"
+          ],
+          [
+            "R5",
+            "loss",
+            "£650,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "risks attaching",
+            "loss * int(year_start <= risk_start < year_end)",
+            "£0",
+            "R1, R2, R3, R5"
+          ],
+          [
+            "losses occurring",
+            "loss * int(year_start <= loss_day < year_end)",
+            "£650,000",
+            "R1, R2, R4, R5"
+          ],
+          [
+            "difference",
+            "losses_occurring - risks_attaching",
+            "£650,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-risk-attaching",
+    "variation": "Original case"
+  },
+  "risk-attaching-changed": {
+    "assumptions": "Start is inclusive and end exclusive on one day scale. Compare alternative bases only. Signed cut-off or run-off terms may change the result.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "risks_attaching",
+        "formula": "loss * int(year_start <= risk_start < year_end)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 65000000
+      },
+      {
+        "field": "losses_occurring",
+        "formula": "loss * int(year_start <= loss_day < year_end)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 65000000
+      },
+      {
+        "field": "difference",
+        "formula": "losses_occurring - risks_attaching",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "difference = £0",
+    "input": {
+      "loss": 65000000,
+      "loss_day": 160,
+      "risk_start": 100,
+      "year_end": 465,
+      "year_start": 100
+    },
+    "input_units": {
+      "loss": "GBP minor",
+      "loss_day": "count",
+      "risk_start": "count",
+      "year_end": "count",
+      "year_start": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "risk-attaching-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "year start",
+            "100"
+          ],
+          [
+            "R2",
+            "year end",
+            "465"
+          ],
+          [
+            "R3",
+            "risk start",
+            "100"
+          ],
+          [
+            "R4",
+            "loss day",
+            "160"
+          ],
+          [
+            "R5",
+            "loss",
+            "£650,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "risks attaching",
+            "loss * int(year_start <= risk_start < year_end)",
+            "£650,000",
+            "R1, R2, R3, R5"
+          ],
+          [
+            "losses occurring",
+            "loss * int(year_start <= loss_day < year_end)",
+            "£650,000",
+            "R1, R2, R4, R5"
+          ],
+          [
+            "difference",
+            "losses_occurring - risks_attaching",
+            "£0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-risk-attaching",
+    "variation": "Change risk start only"
+  },
+  "risk-attaching-missing": {
+    "assumptions": "Start is inclusive and end exclusive on one day scale. Compare alternative bases only. Signed cut-off or run-off terms may change the result.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "risk_start"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "risks_attaching",
+        "formula": "loss * int(year_start <= risk_start < year_end)",
+        "reason": "Confirm risk start in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "losses_occurring",
+        "formula": "loss * int(year_start <= loss_day < year_end)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 65000000
+      },
+      {
+        "field": "difference",
+        "formula": "losses_occurring - risks_attaching",
+        "reason": "Confirm risk start in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm risk start in R3 before calculating.",
+    "input": {
+      "loss": 65000000,
+      "loss_day": 160,
+      "risk_start": null,
+      "year_end": 465,
+      "year_start": 100
+    },
+    "input_units": {
+      "loss": "GBP minor",
+      "loss_day": "count",
+      "risk_start": "count",
+      "year_end": "count",
+      "year_start": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "risk-attaching-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "year start",
+            "100"
+          ],
+          [
+            "R2",
+            "year end",
+            "465"
+          ],
+          [
+            "R3",
+            "risk start",
+            "Missing"
+          ],
+          [
+            "R4",
+            "loss day",
+            "160"
+          ],
+          [
+            "R5",
+            "loss",
+            "£650,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "risks attaching",
+            "loss * int(year_start <= risk_start < year_end)",
+            "Withheld",
+            "R1, R2, R3, R5"
+          ],
+          [
+            "losses occurring",
+            "loss * int(year_start <= loss_day < year_end)",
+            "£650,000",
+            "R1, R2, R4, R5"
+          ],
+          [
+            "difference",
+            "losses_occurring - risks_attaching",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-risk-attaching",
+    "variation": "Withhold risk start"
+  }
+}

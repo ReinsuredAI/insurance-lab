@@ -1,0 +1,24 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,1,Source,R1
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,1,Field,annual premium
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,1,Value,"£120,000"
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,2,Source,R2
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,2,Field,restored
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,2,Value,"£400,000"
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,3,Source,R3
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,3,Field,limit
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,3,Value,"£1,000,000"
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,4,Source,R4
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,4,Field,days left
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,4,Value,90
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,5,Source,R5
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,5,Field,year days
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Fictional source records,5,Value,360
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Calculation trace,1,Step,amount charge
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Calculation trace,1,Rule,"pro(annual_premium, restored, limit)"
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Calculation trace,1,Result,"£48,000"
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Calculation trace,1,Evidence,"R1, R2, R3"
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Calculation trace,2,Step,time charge
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Calculation trace,2,Rule,"pro(amount_charge, days_left, year_days)"
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Calculation trace,2,Result,"£12,000"
+calculate-reinstatement-cost,1.0.1,reinstatement-cost,complete,Calculation trace,2,Evidence,"R1, R2, R3, R4, R5"

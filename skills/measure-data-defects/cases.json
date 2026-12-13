@@ -1,0 +1,56 @@
+{
+  "data-defects": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "both": 4,
+      "invalid_postcode": 12,
+      "missing_class": 9,
+      "rows": 200
+    },
+    "input_units": {
+      "both": "count",
+      "invalid_postcode": "count",
+      "missing_class": "count",
+      "rows": "count"
+    },
+    "synthetic": true,
+    "task": "measure-data-defects",
+    "variation": "Original case"
+  },
+  "data-defects-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "both": 9,
+      "invalid_postcode": 12,
+      "missing_class": 9,
+      "rows": 200
+    },
+    "input_units": {
+      "both": "count",
+      "invalid_postcode": "count",
+      "missing_class": "count",
+      "rows": "count"
+    },
+    "synthetic": true,
+    "task": "measure-data-defects",
+    "variation": "Change both only"
+  },
+  "data-defects-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "both": null,
+      "invalid_postcode": 12,
+      "missing_class": 9,
+      "rows": 200
+    },
+    "input_units": {
+      "both": "count",
+      "invalid_postcode": "count",
+      "missing_class": "count",
+      "rows": "count"
+    },
+    "synthetic": true,
+    "task": "measure-data-defects",
+    "variation": "Withhold both"
+  }
+}

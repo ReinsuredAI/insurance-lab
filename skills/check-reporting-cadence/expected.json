@@ -1,0 +1,475 @@
+{
+  "reporting-cadence": {
+    "assumptions": "Current files refer to distinct periods. A nil return covers a separate period. Only current files can be rejected. Verify the month identifiers before escalation.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "current",
+        "formula": "files - superseded",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 11
+      },
+      {
+        "field": "accepted",
+        "formula": "current - rejected",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 10
+      },
+      {
+        "field": "covered",
+        "formula": "accepted + nil_returns",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 11
+      },
+      {
+        "field": "missing_periods",
+        "formula": "expected_periods - covered",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 1
+      }
+    ],
+    "headline": "missing periods = 1",
+    "input": {
+      "expected_periods": 12,
+      "files": 14,
+      "nil_returns": 1,
+      "rejected": 1,
+      "superseded": 3
+    },
+    "input_units": {
+      "expected_periods": "count",
+      "files": "count",
+      "nil_returns": "count",
+      "rejected": "count",
+      "superseded": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reporting-cadence",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "expected periods",
+            "12"
+          ],
+          [
+            "R2",
+            "files",
+            "14"
+          ],
+          [
+            "R3",
+            "superseded",
+            "3"
+          ],
+          [
+            "R4",
+            "rejected",
+            "1"
+          ],
+          [
+            "R5",
+            "nil returns",
+            "1"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "current",
+            "files - superseded",
+            "11",
+            "R2, R3"
+          ],
+          [
+            "accepted",
+            "current - rejected",
+            "10",
+            "R2, R3, R4"
+          ],
+          [
+            "covered",
+            "accepted + nil_returns",
+            "11",
+            "R2, R3, R4, R5"
+          ],
+          [
+            "missing periods",
+            "expected_periods - covered",
+            "1",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-reporting-cadence",
+    "variation": "Original case"
+  },
+  "reporting-cadence-changed": {
+    "assumptions": "Current files refer to distinct periods. A nil return covers a separate period. Only current files can be rejected. Verify the month identifiers before escalation.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "current",
+        "formula": "files - superseded",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 11
+      },
+      {
+        "field": "accepted",
+        "formula": "current - rejected",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 11
+      },
+      {
+        "field": "covered",
+        "formula": "accepted + nil_returns",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 12
+      },
+      {
+        "field": "missing_periods",
+        "formula": "expected_periods - covered",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "missing periods = 0",
+    "input": {
+      "expected_periods": 12,
+      "files": 14,
+      "nil_returns": 1,
+      "rejected": 0,
+      "superseded": 3
+    },
+    "input_units": {
+      "expected_periods": "count",
+      "files": "count",
+      "nil_returns": "count",
+      "rejected": "count",
+      "superseded": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reporting-cadence-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "expected periods",
+            "12"
+          ],
+          [
+            "R2",
+            "files",
+            "14"
+          ],
+          [
+            "R3",
+            "superseded",
+            "3"
+          ],
+          [
+            "R4",
+            "rejected",
+            "0"
+          ],
+          [
+            "R5",
+            "nil returns",
+            "1"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "current",
+            "files - superseded",
+            "11",
+            "R2, R3"
+          ],
+          [
+            "accepted",
+            "current - rejected",
+            "11",
+            "R2, R3, R4"
+          ],
+          [
+            "covered",
+            "accepted + nil_returns",
+            "12",
+            "R2, R3, R4, R5"
+          ],
+          [
+            "missing periods",
+            "expected_periods - covered",
+            "0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-reporting-cadence",
+    "variation": "Change rejected only"
+  },
+  "reporting-cadence-missing": {
+    "assumptions": "Current files refer to distinct periods. A nil return covers a separate period. Only current files can be rejected. Verify the month identifiers before escalation.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "rejected"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "current",
+        "formula": "files - superseded",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 11
+      },
+      {
+        "field": "accepted",
+        "formula": "current - rejected",
+        "reason": "Confirm rejected in R4 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "covered",
+        "formula": "accepted + nil_returns",
+        "reason": "Confirm rejected in R4 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "missing_periods",
+        "formula": "expected_periods - covered",
+        "reason": "Confirm rejected in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm rejected in R4 before calculating.",
+    "input": {
+      "expected_periods": 12,
+      "files": 14,
+      "nil_returns": 1,
+      "rejected": null,
+      "superseded": 3
+    },
+    "input_units": {
+      "expected_periods": "count",
+      "files": "count",
+      "nil_returns": "count",
+      "rejected": "count",
+      "superseded": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "reporting-cadence-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "expected periods",
+            "12"
+          ],
+          [
+            "R2",
+            "files",
+            "14"
+          ],
+          [
+            "R3",
+            "superseded",
+            "3"
+          ],
+          [
+            "R4",
+            "rejected",
+            "Missing"
+          ],
+          [
+            "R5",
+            "nil returns",
+            "1"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "current",
+            "files - superseded",
+            "11",
+            "R2, R3"
+          ],
+          [
+            "accepted",
+            "current - rejected",
+            "Withheld",
+            "R2, R3, R4"
+          ],
+          [
+            "covered",
+            "accepted + nil_returns",
+            "Withheld",
+            "R2, R3, R4, R5"
+          ],
+          [
+            "missing periods",
+            "expected_periods - covered",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-reporting-cadence",
+    "variation": "Withhold rejected"
+  }
+}

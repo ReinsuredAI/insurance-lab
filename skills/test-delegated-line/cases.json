@@ -1,0 +1,56 @@
+{
+  "delegated-line": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "binder_max": 300000000,
+      "class_max": 180000000,
+      "gross": 600000000,
+      "line_pct": 3500
+    },
+    "input_units": {
+      "binder_max": "GBP minor",
+      "class_max": "GBP minor",
+      "gross": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "test-delegated-line",
+    "variation": "Original case"
+  },
+  "delegated-line-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "binder_max": 300000000,
+      "class_max": 180000000,
+      "gross": 600000000,
+      "line_pct": 3000
+    },
+    "input_units": {
+      "binder_max": "GBP minor",
+      "class_max": "GBP minor",
+      "gross": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "test-delegated-line",
+    "variation": "Change line pct only"
+  },
+  "delegated-line-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "binder_max": 300000000,
+      "class_max": 180000000,
+      "gross": 600000000,
+      "line_pct": null
+    },
+    "input_units": {
+      "binder_max": "GBP minor",
+      "class_max": "GBP minor",
+      "gross": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "test-delegated-line",
+    "variation": "Withhold line pct"
+  }
+}

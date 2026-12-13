@@ -1,0 +1,391 @@
+{
+  "delegated-line": {
+    "assumptions": "Apply both gross caps before reinsurance. Never assume that a referral grants binding authority.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "effective_cap",
+        "formula": "min(binder_max, class_max)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 180000000
+      },
+      {
+        "field": "line",
+        "formula": "part(gross, line_pct)",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 210000000
+      },
+      {
+        "field": "overrun",
+        "formula": "max(0, line - effective_cap)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 30000000
+      }
+    ],
+    "headline": "overrun = £300,000",
+    "input": {
+      "binder_max": 300000000,
+      "class_max": 180000000,
+      "gross": 600000000,
+      "line_pct": 3500
+    },
+    "input_units": {
+      "binder_max": "GBP minor",
+      "class_max": "GBP minor",
+      "gross": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "delegated-line",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "binder max",
+            "£3,000,000"
+          ],
+          [
+            "R2",
+            "class max",
+            "£1,800,000"
+          ],
+          [
+            "R3",
+            "gross",
+            "£6,000,000"
+          ],
+          [
+            "R4",
+            "line pct",
+            "35%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "effective cap",
+            "min(binder_max, class_max)",
+            "£1,800,000",
+            "R1, R2"
+          ],
+          [
+            "line",
+            "part(gross, line_pct)",
+            "£2,100,000",
+            "R3, R4"
+          ],
+          [
+            "overrun",
+            "max(0, line - effective_cap)",
+            "£300,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "test-delegated-line",
+    "variation": "Original case"
+  },
+  "delegated-line-changed": {
+    "assumptions": "Apply both gross caps before reinsurance. Never assume that a referral grants binding authority.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "effective_cap",
+        "formula": "min(binder_max, class_max)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 180000000
+      },
+      {
+        "field": "line",
+        "formula": "part(gross, line_pct)",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 180000000
+      },
+      {
+        "field": "overrun",
+        "formula": "max(0, line - effective_cap)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "overrun = £0",
+    "input": {
+      "binder_max": 300000000,
+      "class_max": 180000000,
+      "gross": 600000000,
+      "line_pct": 3000
+    },
+    "input_units": {
+      "binder_max": "GBP minor",
+      "class_max": "GBP minor",
+      "gross": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "delegated-line-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "binder max",
+            "£3,000,000"
+          ],
+          [
+            "R2",
+            "class max",
+            "£1,800,000"
+          ],
+          [
+            "R3",
+            "gross",
+            "£6,000,000"
+          ],
+          [
+            "R4",
+            "line pct",
+            "30%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "effective cap",
+            "min(binder_max, class_max)",
+            "£1,800,000",
+            "R1, R2"
+          ],
+          [
+            "line",
+            "part(gross, line_pct)",
+            "£1,800,000",
+            "R3, R4"
+          ],
+          [
+            "overrun",
+            "max(0, line - effective_cap)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "test-delegated-line",
+    "variation": "Change line pct only"
+  },
+  "delegated-line-missing": {
+    "assumptions": "Apply both gross caps before reinsurance. Never assume that a referral grants binding authority.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "line_pct"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "effective_cap",
+        "formula": "min(binder_max, class_max)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 180000000
+      },
+      {
+        "field": "line",
+        "formula": "part(gross, line_pct)",
+        "reason": "Confirm line pct in R4 before calculating.",
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "overrun",
+        "formula": "max(0, line - effective_cap)",
+        "reason": "Confirm line pct in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm line pct in R4 before calculating.",
+    "input": {
+      "binder_max": 300000000,
+      "class_max": 180000000,
+      "gross": 600000000,
+      "line_pct": null
+    },
+    "input_units": {
+      "binder_max": "GBP minor",
+      "class_max": "GBP minor",
+      "gross": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "delegated-line-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "binder max",
+            "£3,000,000"
+          ],
+          [
+            "R2",
+            "class max",
+            "£1,800,000"
+          ],
+          [
+            "R3",
+            "gross",
+            "£6,000,000"
+          ],
+          [
+            "R4",
+            "line pct",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "effective cap",
+            "min(binder_max, class_max)",
+            "£1,800,000",
+            "R1, R2"
+          ],
+          [
+            "line",
+            "part(gross, line_pct)",
+            "Withheld",
+            "R3, R4"
+          ],
+          [
+            "overrun",
+            "max(0, line - effective_cap)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "test-delegated-line",
+    "variation": "Withhold line pct"
+  }
+}

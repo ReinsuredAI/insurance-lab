@@ -1,0 +1,50 @@
+{
+  "waiting-period": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "daily_loss": 240000,
+      "outage_days": 11,
+      "waiting_days": 3
+    },
+    "input_units": {
+      "daily_loss": "GBP minor",
+      "outage_days": "count",
+      "waiting_days": "count"
+    },
+    "synthetic": true,
+    "task": "review-waiting-period",
+    "variation": "Original case"
+  },
+  "waiting-period-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "daily_loss": 240000,
+      "outage_days": 3,
+      "waiting_days": 3
+    },
+    "input_units": {
+      "daily_loss": "GBP minor",
+      "outage_days": "count",
+      "waiting_days": "count"
+    },
+    "synthetic": true,
+    "task": "review-waiting-period",
+    "variation": "Change outage days only"
+  },
+  "waiting-period-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "daily_loss": 240000,
+      "outage_days": null,
+      "waiting_days": 3
+    },
+    "input_units": {
+      "daily_loss": "GBP minor",
+      "outage_days": "count",
+      "waiting_days": "count"
+    },
+    "synthetic": true,
+    "task": "review-waiting-period",
+    "variation": "Withhold outage days"
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "aggregate-headroom": {
+    "assumptions": "Assume two distinct project allocations under a hard internal aggregate. These are commitments, not incurred losses. Do not reserve capacity.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "committed",
+        "formula": "committed_a + committed_b",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 700000000
+      },
+      {
+        "field": "remaining",
+        "formula": "aggregate - committed",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 300000000
+      },
+      {
+        "field": "unfunded",
+        "formula": "max(0, requested - remaining)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 100000000
+      }
+    ],
+    "headline": "unfunded = £1,000,000",
+    "input": {
+      "aggregate": 1000000000,
+      "committed_a": 450000000,
+      "committed_b": 250000000,
+      "requested": 400000000
+    },
+    "input_units": {
+      "aggregate": "GBP minor",
+      "committed_a": "GBP minor",
+      "committed_b": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "aggregate-headroom",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "aggregate",
+            "£10,000,000"
+          ],
+          [
+            "R2",
+            "committed a",
+            "£4,500,000"
+          ],
+          [
+            "R3",
+            "committed b",
+            "£2,500,000"
+          ],
+          [
+            "R4",
+            "requested",
+            "£4,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "committed",
+            "committed_a + committed_b",
+            "£7,000,000",
+            "R2, R3"
+          ],
+          [
+            "remaining",
+            "aggregate - committed",
+            "£3,000,000",
+            "R1, R2, R3"
+          ],
+          [
+            "unfunded",
+            "max(0, requested - remaining)",
+            "£1,000,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "compare-aggregate-headroom",
+    "variation": "Original case"
+  },
+  "aggregate-headroom-changed": {
+    "assumptions": "Assume two distinct project allocations under a hard internal aggregate. These are commitments, not incurred losses. Do not reserve capacity.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "committed",
+        "formula": "committed_a + committed_b",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 700000000
+      },
+      {
+        "field": "remaining",
+        "formula": "aggregate - committed",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 300000000
+      },
+      {
+        "field": "unfunded",
+        "formula": "max(0, requested - remaining)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "unfunded = £0",
+    "input": {
+      "aggregate": 1000000000,
+      "committed_a": 450000000,
+      "committed_b": 250000000,
+      "requested": 300000000
+    },
+    "input_units": {
+      "aggregate": "GBP minor",
+      "committed_a": "GBP minor",
+      "committed_b": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "aggregate-headroom-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "aggregate",
+            "£10,000,000"
+          ],
+          [
+            "R2",
+            "committed a",
+            "£4,500,000"
+          ],
+          [
+            "R3",
+            "committed b",
+            "£2,500,000"
+          ],
+          [
+            "R4",
+            "requested",
+            "£3,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "committed",
+            "committed_a + committed_b",
+            "£7,000,000",
+            "R2, R3"
+          ],
+          [
+            "remaining",
+            "aggregate - committed",
+            "£3,000,000",
+            "R1, R2, R3"
+          ],
+          [
+            "unfunded",
+            "max(0, requested - remaining)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "compare-aggregate-headroom",
+    "variation": "Change requested only"
+  },
+  "aggregate-headroom-missing": {
+    "assumptions": "Assume two distinct project allocations under a hard internal aggregate. These are commitments, not incurred losses. Do not reserve capacity.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "requested"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "committed",
+        "formula": "committed_a + committed_b",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 700000000
+      },
+      {
+        "field": "remaining",
+        "formula": "aggregate - committed",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 300000000
+      },
+      {
+        "field": "unfunded",
+        "formula": "max(0, requested - remaining)",
+        "reason": "Confirm requested in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm requested in R4 before calculating.",
+    "input": {
+      "aggregate": 1000000000,
+      "committed_a": 450000000,
+      "committed_b": 250000000,
+      "requested": null
+    },
+    "input_units": {
+      "aggregate": "GBP minor",
+      "committed_a": "GBP minor",
+      "committed_b": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "aggregate-headroom-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "aggregate",
+            "£10,000,000"
+          ],
+          [
+            "R2",
+            "committed a",
+            "£4,500,000"
+          ],
+          [
+            "R3",
+            "committed b",
+            "£2,500,000"
+          ],
+          [
+            "R4",
+            "requested",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "committed",
+            "committed_a + committed_b",
+            "£7,000,000",
+            "R2, R3"
+          ],
+          [
+            "remaining",
+            "aggregate - committed",
+            "£3,000,000",
+            "R1, R2, R3"
+          ],
+          [
+            "unfunded",
+            "max(0, requested - remaining)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "compare-aggregate-headroom",
+    "variation": "Withhold requested"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "rating-base": {
+    "assumptions": "Assume premium scales linearly with turnover. Use equal policy periods and currencies. Minimum premiums invalidate the illustration.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "normalised",
+        "formula": "pro(quote, expiring_turnover, renewal_turnover)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 4800000
+      },
+      {
+        "field": "like_for_like",
+        "formula": "normalised - expiring_cost",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": -200000
+      }
+    ],
+    "headline": "like for like = −£2,000",
+    "input": {
+      "expiring_cost": 5000000,
+      "expiring_turnover": 800000000,
+      "quote": 6000000,
+      "renewal_turnover": 1000000000
+    },
+    "input_units": {
+      "expiring_cost": "GBP minor",
+      "expiring_turnover": "GBP minor",
+      "quote": "GBP minor",
+      "renewal_turnover": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "rating-base",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "quote",
+            "£60,000"
+          ],
+          [
+            "R2",
+            "expiring turnover",
+            "£8,000,000"
+          ],
+          [
+            "R3",
+            "renewal turnover",
+            "£10,000,000"
+          ],
+          [
+            "R4",
+            "expiring cost",
+            "£50,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "normalised",
+            "pro(quote, expiring_turnover, renewal_turnover)",
+            "£48,000",
+            "R1, R2, R3"
+          ],
+          [
+            "like for like",
+            "normalised - expiring_cost",
+            "−£2,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "normalise-rating-base",
+    "variation": "Original case"
+  },
+  "rating-base-changed": {
+    "assumptions": "Assume premium scales linearly with turnover. Use equal policy periods and currencies. Minimum premiums invalidate the illustration.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "normalised",
+        "formula": "pro(quote, expiring_turnover, renewal_turnover)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 6000000
+      },
+      {
+        "field": "like_for_like",
+        "formula": "normalised - expiring_cost",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 1000000
+      }
+    ],
+    "headline": "like for like = £10,000",
+    "input": {
+      "expiring_cost": 5000000,
+      "expiring_turnover": 800000000,
+      "quote": 6000000,
+      "renewal_turnover": 800000000
+    },
+    "input_units": {
+      "expiring_cost": "GBP minor",
+      "expiring_turnover": "GBP minor",
+      "quote": "GBP minor",
+      "renewal_turnover": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "rating-base-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "quote",
+            "£60,000"
+          ],
+          [
+            "R2",
+            "expiring turnover",
+            "£8,000,000"
+          ],
+          [
+            "R3",
+            "renewal turnover",
+            "£8,000,000"
+          ],
+          [
+            "R4",
+            "expiring cost",
+            "£50,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "normalised",
+            "pro(quote, expiring_turnover, renewal_turnover)",
+            "£60,000",
+            "R1, R2, R3"
+          ],
+          [
+            "like for like",
+            "normalised - expiring_cost",
+            "£10,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "normalise-rating-base",
+    "variation": "Change renewal turnover only"
+  },
+  "rating-base-missing": {
+    "assumptions": "Assume premium scales linearly with turnover. Use equal policy periods and currencies. Minimum premiums invalidate the illustration.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "renewal_turnover"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "normalised",
+        "formula": "pro(quote, expiring_turnover, renewal_turnover)",
+        "reason": "Confirm renewal turnover in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "like_for_like",
+        "formula": "normalised - expiring_cost",
+        "reason": "Confirm renewal turnover in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm renewal turnover in R3 before calculating.",
+    "input": {
+      "expiring_cost": 5000000,
+      "expiring_turnover": 800000000,
+      "quote": 6000000,
+      "renewal_turnover": null
+    },
+    "input_units": {
+      "expiring_cost": "GBP minor",
+      "expiring_turnover": "GBP minor",
+      "quote": "GBP minor",
+      "renewal_turnover": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "rating-base-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "quote",
+            "£60,000"
+          ],
+          [
+            "R2",
+            "expiring turnover",
+            "£8,000,000"
+          ],
+          [
+            "R3",
+            "renewal turnover",
+            "Missing"
+          ],
+          [
+            "R4",
+            "expiring cost",
+            "£50,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "normalised",
+            "pro(quote, expiring_turnover, renewal_turnover)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "like for like",
+            "normalised - expiring_cost",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "normalise-rating-base",
+    "variation": "Withhold renewal turnover"
+  }
+}

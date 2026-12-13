@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,1,Source,R1
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,1,Field,first
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,1,Value,3
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,2,Source,R2
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,2,Field,last
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,2,Value,11
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,3,Source,R3
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,3,Field,rows
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,3,Value,9
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,4,Source,R4
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,4,Field,duplicates
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Fictional source records,4,Value,2
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,1,Step,positions
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,1,Rule,last - first + 1
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,1,Result,9
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,1,Evidence,"R1, R2"
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,2,Step,distinct
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,2,Rule,rows - duplicates
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,2,Result,7
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,2,Evidence,"R3, R4"
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,3,Step,missing
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,3,Rule,positions - distinct
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,3,Result,2
+audit-endorsement-sequence,1.0.1,endorsement-sequence,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

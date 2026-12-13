@@ -1,0 +1,50 @@
+{
+  "aggregate-deductible": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "batch": 26000000,
+      "deductible": 100000000,
+      "prior_eligible": 85000000
+    },
+    "input_units": {
+      "batch": "GBP minor",
+      "deductible": "GBP minor",
+      "prior_eligible": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "apply-aggregate-deductible",
+    "variation": "Original case"
+  },
+  "aggregate-deductible-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "batch": 15000000,
+      "deductible": 100000000,
+      "prior_eligible": 85000000
+    },
+    "input_units": {
+      "batch": "GBP minor",
+      "deductible": "GBP minor",
+      "prior_eligible": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "apply-aggregate-deductible",
+    "variation": "Change batch only"
+  },
+  "aggregate-deductible-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "batch": null,
+      "deductible": 100000000,
+      "prior_eligible": 85000000
+    },
+    "input_units": {
+      "batch": "GBP minor",
+      "deductible": "GBP minor",
+      "prior_eligible": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "apply-aggregate-deductible",
+    "variation": "Withhold batch"
+  }
+}

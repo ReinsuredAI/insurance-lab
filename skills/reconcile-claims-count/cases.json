@@ -1,0 +1,62 @@
+{
+  "claims-count": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "closed": 20,
+      "new": 18,
+      "opening": 70,
+      "reopened": 4,
+      "reported": 75
+    },
+    "input_units": {
+      "closed": "count",
+      "new": "count",
+      "opening": "count",
+      "reopened": "count",
+      "reported": "count"
+    },
+    "synthetic": true,
+    "task": "reconcile-claims-count",
+    "variation": "Original case"
+  },
+  "claims-count-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "closed": 20,
+      "new": 18,
+      "opening": 70,
+      "reopened": 4,
+      "reported": 72
+    },
+    "input_units": {
+      "closed": "count",
+      "new": "count",
+      "opening": "count",
+      "reopened": "count",
+      "reported": "count"
+    },
+    "synthetic": true,
+    "task": "reconcile-claims-count",
+    "variation": "Change reported only"
+  },
+  "claims-count-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "closed": 20,
+      "new": 18,
+      "opening": 70,
+      "reopened": 4,
+      "reported": null
+    },
+    "input_units": {
+      "closed": "count",
+      "new": "count",
+      "opening": "count",
+      "reopened": "count",
+      "reported": "count"
+    },
+    "synthetic": true,
+    "task": "reconcile-claims-count",
+    "variation": "Withhold reported"
+  }
+}

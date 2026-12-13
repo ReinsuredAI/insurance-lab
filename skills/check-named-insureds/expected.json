@@ -1,0 +1,394 @@
+{
+  "named-insureds": {
+    "assumptions": "Assume identity matching is independently established and the out-of-scope count is already deduplicated. Never invent names.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unique",
+        "formula": "listed_rows - duplicate_rows",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 8
+      },
+      {
+        "field": "in_scope",
+        "formula": "unique - out_of_scope",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 7
+      },
+      {
+        "field": "missing",
+        "formula": "requested - in_scope",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 2
+      }
+    ],
+    "headline": "missing = 2",
+    "input": {
+      "duplicate_rows": 2,
+      "listed_rows": 10,
+      "out_of_scope": 1,
+      "requested": 9
+    },
+    "input_units": {
+      "duplicate_rows": "count",
+      "listed_rows": "count",
+      "out_of_scope": "count",
+      "requested": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "named-insureds",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "requested",
+            "9"
+          ],
+          [
+            "R2",
+            "listed rows",
+            "10"
+          ],
+          [
+            "R3",
+            "duplicate rows",
+            "2"
+          ],
+          [
+            "R4",
+            "out of scope",
+            "1"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unique",
+            "listed_rows - duplicate_rows",
+            "8",
+            "R2, R3"
+          ],
+          [
+            "in scope",
+            "unique - out_of_scope",
+            "7",
+            "R2, R3, R4"
+          ],
+          [
+            "missing",
+            "requested - in_scope",
+            "2",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-named-insureds",
+    "variation": "Original case"
+  },
+  "named-insureds-changed": {
+    "assumptions": "Assume identity matching is independently established and the out-of-scope count is already deduplicated. Never invent names.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unique",
+        "formula": "listed_rows - duplicate_rows",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 9
+      },
+      {
+        "field": "in_scope",
+        "formula": "unique - out_of_scope",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 8
+      },
+      {
+        "field": "missing",
+        "formula": "requested - in_scope",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 1
+      }
+    ],
+    "headline": "missing = 1",
+    "input": {
+      "duplicate_rows": 1,
+      "listed_rows": 10,
+      "out_of_scope": 1,
+      "requested": 9
+    },
+    "input_units": {
+      "duplicate_rows": "count",
+      "listed_rows": "count",
+      "out_of_scope": "count",
+      "requested": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "named-insureds-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "requested",
+            "9"
+          ],
+          [
+            "R2",
+            "listed rows",
+            "10"
+          ],
+          [
+            "R3",
+            "duplicate rows",
+            "1"
+          ],
+          [
+            "R4",
+            "out of scope",
+            "1"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unique",
+            "listed_rows - duplicate_rows",
+            "9",
+            "R2, R3"
+          ],
+          [
+            "in scope",
+            "unique - out_of_scope",
+            "8",
+            "R2, R3, R4"
+          ],
+          [
+            "missing",
+            "requested - in_scope",
+            "1",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-named-insureds",
+    "variation": "Change duplicate rows only"
+  },
+  "named-insureds-missing": {
+    "assumptions": "Assume identity matching is independently established and the out-of-scope count is already deduplicated. Never invent names.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "duplicate_rows"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unique",
+        "formula": "listed_rows - duplicate_rows",
+        "reason": "Confirm duplicate rows in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "in_scope",
+        "formula": "unique - out_of_scope",
+        "reason": "Confirm duplicate rows in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "missing",
+        "formula": "requested - in_scope",
+        "reason": "Confirm duplicate rows in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm duplicate rows in R3 before calculating.",
+    "input": {
+      "duplicate_rows": null,
+      "listed_rows": 10,
+      "out_of_scope": 1,
+      "requested": 9
+    },
+    "input_units": {
+      "duplicate_rows": "count",
+      "listed_rows": "count",
+      "out_of_scope": "count",
+      "requested": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "named-insureds-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "requested",
+            "9"
+          ],
+          [
+            "R2",
+            "listed rows",
+            "10"
+          ],
+          [
+            "R3",
+            "duplicate rows",
+            "Missing"
+          ],
+          [
+            "R4",
+            "out of scope",
+            "1"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unique",
+            "listed_rows - duplicate_rows",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "in scope",
+            "unique - out_of_scope",
+            "Withheld",
+            "R2, R3, R4"
+          ],
+          [
+            "missing",
+            "requested - in_scope",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-named-insureds",
+    "variation": "Withhold duplicate rows"
+  }
+}

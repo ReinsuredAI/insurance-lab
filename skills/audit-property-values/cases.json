@@ -1,0 +1,56 @@
+{
+  "property-values": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "buildings": 65000000,
+      "declared": 83000000,
+      "equipment": 7000000,
+      "stock": 18000000
+    },
+    "input_units": {
+      "buildings": "GBP minor",
+      "declared": "GBP minor",
+      "equipment": "GBP minor",
+      "stock": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-property-values",
+    "variation": "Original case"
+  },
+  "property-values-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "buildings": 65000000,
+      "declared": 90000000,
+      "equipment": 7000000,
+      "stock": 18000000
+    },
+    "input_units": {
+      "buildings": "GBP minor",
+      "declared": "GBP minor",
+      "equipment": "GBP minor",
+      "stock": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-property-values",
+    "variation": "Change declared only"
+  },
+  "property-values-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "buildings": 65000000,
+      "declared": null,
+      "equipment": 7000000,
+      "stock": 18000000
+    },
+    "input_units": {
+      "buildings": "GBP minor",
+      "declared": "GBP minor",
+      "equipment": "GBP minor",
+      "stock": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-property-values",
+    "variation": "Withhold declared"
+  }
+}

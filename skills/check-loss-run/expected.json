@@ -1,0 +1,415 @@
+{
+  "loss-run": {
+    "assumptions": "Two distinct claim IDs share one valuation date. Exclude expenses and salvage. Ask for a reserve movement if the signed gap remains.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "claim_a",
+        "formula": "paid_a + reserve_a",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 175000
+      },
+      {
+        "field": "claim_b",
+        "formula": "paid_b + reserve_b",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 50000
+      },
+      {
+        "field": "unexplained",
+        "formula": "reported - claim_a - claim_b",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 5000
+      }
+    ],
+    "headline": "unexplained = £50",
+    "input": {
+      "paid_a": 125000,
+      "paid_b": 50000,
+      "reported": 230000,
+      "reserve_a": 50000,
+      "reserve_b": 0
+    },
+    "input_units": {
+      "paid_a": "GBP minor",
+      "paid_b": "GBP minor",
+      "reported": "GBP minor",
+      "reserve_a": "GBP minor",
+      "reserve_b": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "loss-run",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "paid a",
+            "£1,250"
+          ],
+          [
+            "R2",
+            "reserve a",
+            "£500"
+          ],
+          [
+            "R3",
+            "paid b",
+            "£500"
+          ],
+          [
+            "R4",
+            "reserve b",
+            "£0"
+          ],
+          [
+            "R5",
+            "reported",
+            "£2,300"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "claim a",
+            "paid_a + reserve_a",
+            "£1,750",
+            "R1, R2"
+          ],
+          [
+            "claim b",
+            "paid_b + reserve_b",
+            "£500",
+            "R3, R4"
+          ],
+          [
+            "unexplained",
+            "reported - claim_a - claim_b",
+            "£50",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-loss-run",
+    "variation": "Original case"
+  },
+  "loss-run-changed": {
+    "assumptions": "Two distinct claim IDs share one valuation date. Exclude expenses and salvage. Ask for a reserve movement if the signed gap remains.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "claim_a",
+        "formula": "paid_a + reserve_a",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 175000
+      },
+      {
+        "field": "claim_b",
+        "formula": "paid_b + reserve_b",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 50000
+      },
+      {
+        "field": "unexplained",
+        "formula": "reported - claim_a - claim_b",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "unexplained = £0",
+    "input": {
+      "paid_a": 125000,
+      "paid_b": 50000,
+      "reported": 225000,
+      "reserve_a": 50000,
+      "reserve_b": 0
+    },
+    "input_units": {
+      "paid_a": "GBP minor",
+      "paid_b": "GBP minor",
+      "reported": "GBP minor",
+      "reserve_a": "GBP minor",
+      "reserve_b": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "loss-run-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "paid a",
+            "£1,250"
+          ],
+          [
+            "R2",
+            "reserve a",
+            "£500"
+          ],
+          [
+            "R3",
+            "paid b",
+            "£500"
+          ],
+          [
+            "R4",
+            "reserve b",
+            "£0"
+          ],
+          [
+            "R5",
+            "reported",
+            "£2,250"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "claim a",
+            "paid_a + reserve_a",
+            "£1,750",
+            "R1, R2"
+          ],
+          [
+            "claim b",
+            "paid_b + reserve_b",
+            "£500",
+            "R3, R4"
+          ],
+          [
+            "unexplained",
+            "reported - claim_a - claim_b",
+            "£0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-loss-run",
+    "variation": "Change reported only"
+  },
+  "loss-run-missing": {
+    "assumptions": "Two distinct claim IDs share one valuation date. Exclude expenses and salvage. Ask for a reserve movement if the signed gap remains.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "reported"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "claim_a",
+        "formula": "paid_a + reserve_a",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 175000
+      },
+      {
+        "field": "claim_b",
+        "formula": "paid_b + reserve_b",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 50000
+      },
+      {
+        "field": "unexplained",
+        "formula": "reported - claim_a - claim_b",
+        "reason": "Confirm reported in R5 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm reported in R5 before calculating.",
+    "input": {
+      "paid_a": 125000,
+      "paid_b": 50000,
+      "reported": null,
+      "reserve_a": 50000,
+      "reserve_b": 0
+    },
+    "input_units": {
+      "paid_a": "GBP minor",
+      "paid_b": "GBP minor",
+      "reported": "GBP minor",
+      "reserve_a": "GBP minor",
+      "reserve_b": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "loss-run-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "paid a",
+            "£1,250"
+          ],
+          [
+            "R2",
+            "reserve a",
+            "£500"
+          ],
+          [
+            "R3",
+            "paid b",
+            "£500"
+          ],
+          [
+            "R4",
+            "reserve b",
+            "£0"
+          ],
+          [
+            "R5",
+            "reported",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "claim a",
+            "paid_a + reserve_a",
+            "£1,750",
+            "R1, R2"
+          ],
+          [
+            "claim b",
+            "paid_b + reserve_b",
+            "£500",
+            "R3, R4"
+          ],
+          [
+            "unexplained",
+            "reported - claim_a - claim_b",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-loss-run",
+    "variation": "Withhold reported"
+  }
+}

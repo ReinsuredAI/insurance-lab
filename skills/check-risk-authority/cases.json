@@ -1,0 +1,56 @@
+{
+  "risk-authority": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "authority": 40000000,
+      "facultative_credit": 10000000,
+      "gross_limit": 200000000,
+      "line_pct": 3500
+    },
+    "input_units": {
+      "authority": "GBP minor",
+      "facultative_credit": "GBP minor",
+      "gross_limit": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "check-risk-authority",
+    "variation": "Original case"
+  },
+  "risk-authority-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "authority": 40000000,
+      "facultative_credit": 10000000,
+      "gross_limit": 200000000,
+      "line_pct": 2500
+    },
+    "input_units": {
+      "authority": "GBP minor",
+      "facultative_credit": "GBP minor",
+      "gross_limit": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "check-risk-authority",
+    "variation": "Change line pct only"
+  },
+  "risk-authority-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "authority": 40000000,
+      "facultative_credit": 10000000,
+      "gross_limit": 200000000,
+      "line_pct": null
+    },
+    "input_units": {
+      "authority": "GBP minor",
+      "facultative_credit": "GBP minor",
+      "gross_limit": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "check-risk-authority",
+    "variation": "Withhold line pct"
+  }
+}

@@ -1,0 +1,32 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,1,Source,R1
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,1,Field,annual limit
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,1,Value,"£2,000,000"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,2,Source,R2
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,2,Field,paid recoveries
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,2,Value,"£1,600,000"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,3,Source,R3
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,3,Field,reserved capacity
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,3,Value,"£200,000"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,4,Source,R4
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,4,Field,released
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,4,Value,"£50,000"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,5,Source,R5
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,5,Field,current
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Fictional source records,5,Value,"£450,000"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,1,Step,still reserved
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,1,Rule,reserved_capacity - released
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,1,Result,"£150,000"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,1,Evidence,"R3, R4"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,2,Step,unused
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,2,Rule,"max(0, annual_limit - paid_recoveries - still_reserved)"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,2,Result,"£250,000"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,2,Evidence,"R1, R2, R3, R4"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,3,Step,allowed
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,3,Rule,"min(current, unused)"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,3,Result,"£250,000"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4, R5"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,4,Step,exhausted
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,4,Rule,current - allowed
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,4,Result,"£200,000"
+erode-annual-aggregate,1.0.1,annual-aggregate,complete,Calculation trace,4,Evidence,"R1, R2, R3, R4, R5"

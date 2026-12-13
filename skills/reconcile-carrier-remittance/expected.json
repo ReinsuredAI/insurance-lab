@@ -1,0 +1,478 @@
+{
+  "carrier-remittance": {
+    "assumptions": "Commission applies to net written premium and the separate fee is deductible. Do not send a payment or allocate unmatched cash.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "basis",
+        "formula": "gross - cancellations",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 8000000
+      },
+      {
+        "field": "deduction",
+        "formula": "part(basis, commission_pct) + fee",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 1750000
+      },
+      {
+        "field": "expected",
+        "formula": "basis - deduction",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 6250000
+      },
+      {
+        "field": "shortfall",
+        "formula": "expected - reported_net",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 50000
+      }
+    ],
+    "headline": "shortfall = £500",
+    "input": {
+      "cancellations": 400000,
+      "commission_pct": 2000,
+      "fee": 150000,
+      "gross": 8400000,
+      "reported_net": 6200000
+    },
+    "input_units": {
+      "cancellations": "GBP minor",
+      "commission_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor",
+      "reported_net": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "carrier-remittance",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross",
+            "£84,000"
+          ],
+          [
+            "R2",
+            "cancellations",
+            "£4,000"
+          ],
+          [
+            "R3",
+            "commission pct",
+            "20%"
+          ],
+          [
+            "R4",
+            "fee",
+            "£1,500"
+          ],
+          [
+            "R5",
+            "reported net",
+            "£62,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "basis",
+            "gross - cancellations",
+            "£80,000",
+            "R1, R2"
+          ],
+          [
+            "deduction",
+            "part(basis, commission_pct) + fee",
+            "£17,500",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "expected",
+            "basis - deduction",
+            "£62,500",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "shortfall",
+            "expected - reported_net",
+            "£500",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-carrier-remittance",
+    "variation": "Original case"
+  },
+  "carrier-remittance-changed": {
+    "assumptions": "Commission applies to net written premium and the separate fee is deductible. Do not send a payment or allocate unmatched cash.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "basis",
+        "formula": "gross - cancellations",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 8000000
+      },
+      {
+        "field": "deduction",
+        "formula": "part(basis, commission_pct) + fee",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 1750000
+      },
+      {
+        "field": "expected",
+        "formula": "basis - deduction",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 6250000
+      },
+      {
+        "field": "shortfall",
+        "formula": "expected - reported_net",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "shortfall = £0",
+    "input": {
+      "cancellations": 400000,
+      "commission_pct": 2000,
+      "fee": 150000,
+      "gross": 8400000,
+      "reported_net": 6250000
+    },
+    "input_units": {
+      "cancellations": "GBP minor",
+      "commission_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor",
+      "reported_net": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "carrier-remittance-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross",
+            "£84,000"
+          ],
+          [
+            "R2",
+            "cancellations",
+            "£4,000"
+          ],
+          [
+            "R3",
+            "commission pct",
+            "20%"
+          ],
+          [
+            "R4",
+            "fee",
+            "£1,500"
+          ],
+          [
+            "R5",
+            "reported net",
+            "£62,500"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "basis",
+            "gross - cancellations",
+            "£80,000",
+            "R1, R2"
+          ],
+          [
+            "deduction",
+            "part(basis, commission_pct) + fee",
+            "£17,500",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "expected",
+            "basis - deduction",
+            "£62,500",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "shortfall",
+            "expected - reported_net",
+            "£0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-carrier-remittance",
+    "variation": "Change reported net only"
+  },
+  "carrier-remittance-missing": {
+    "assumptions": "Commission applies to net written premium and the separate fee is deductible. Do not send a payment or allocate unmatched cash.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "reported_net"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "basis",
+        "formula": "gross - cancellations",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 8000000
+      },
+      {
+        "field": "deduction",
+        "formula": "part(basis, commission_pct) + fee",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 1750000
+      },
+      {
+        "field": "expected",
+        "formula": "basis - deduction",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 6250000
+      },
+      {
+        "field": "shortfall",
+        "formula": "expected - reported_net",
+        "reason": "Confirm reported net in R5 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm reported net in R5 before calculating.",
+    "input": {
+      "cancellations": 400000,
+      "commission_pct": 2000,
+      "fee": 150000,
+      "gross": 8400000,
+      "reported_net": null
+    },
+    "input_units": {
+      "cancellations": "GBP minor",
+      "commission_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor",
+      "reported_net": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "carrier-remittance-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross",
+            "£84,000"
+          ],
+          [
+            "R2",
+            "cancellations",
+            "£4,000"
+          ],
+          [
+            "R3",
+            "commission pct",
+            "20%"
+          ],
+          [
+            "R4",
+            "fee",
+            "£1,500"
+          ],
+          [
+            "R5",
+            "reported net",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "basis",
+            "gross - cancellations",
+            "£80,000",
+            "R1, R2"
+          ],
+          [
+            "deduction",
+            "part(basis, commission_pct) + fee",
+            "£17,500",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "expected",
+            "basis - deduction",
+            "£62,500",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "shortfall",
+            "expected - reported_net",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-carrier-remittance",
+    "variation": "Withhold reported net"
+  }
+}

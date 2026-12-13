@@ -1,0 +1,50 @@
+{
+  "foreign-quote": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "foreign_units": 100000,
+      "new_pence": 81,
+      "old_pence": 78
+    },
+    "input_units": {
+      "foreign_units": "count",
+      "new_pence": "count",
+      "old_pence": "count"
+    },
+    "synthetic": true,
+    "task": "bridge-foreign-quote",
+    "variation": "Original case"
+  },
+  "foreign-quote-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "foreign_units": 100000,
+      "new_pence": 78,
+      "old_pence": 78
+    },
+    "input_units": {
+      "foreign_units": "count",
+      "new_pence": "count",
+      "old_pence": "count"
+    },
+    "synthetic": true,
+    "task": "bridge-foreign-quote",
+    "variation": "Change new pence only"
+  },
+  "foreign-quote-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "foreign_units": 100000,
+      "new_pence": null,
+      "old_pence": 78
+    },
+    "input_units": {
+      "foreign_units": "count",
+      "new_pence": "count",
+      "old_pence": "count"
+    },
+    "synthetic": true,
+    "task": "bridge-foreign-quote",
+    "variation": "Withhold new pence"
+  }
+}

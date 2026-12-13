@@ -1,0 +1,424 @@
+{
+  "profit-share": {
+    "assumptions": "Deduct the carried deficit before applying the profit percentage. Ignore release timing. Do not authorise a distribution.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "technical_balance",
+        "formula": "earned - claims - expenses",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 10000000
+      },
+      {
+        "field": "distributable",
+        "formula": "max(0, technical_balance - deficit)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 8000000
+      },
+      {
+        "field": "profit_share",
+        "formula": "part(distributable, participation)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 2000000
+      }
+    ],
+    "headline": "profit share = £20,000",
+    "input": {
+      "claims": 22000000,
+      "deficit": 2000000,
+      "earned": 40000000,
+      "expenses": 8000000,
+      "participation": 2500
+    },
+    "input_units": {
+      "claims": "GBP minor",
+      "deficit": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "participation": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "profit-share",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "earned",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "claims",
+            "£220,000"
+          ],
+          [
+            "R3",
+            "expenses",
+            "£80,000"
+          ],
+          [
+            "R4",
+            "deficit",
+            "£20,000"
+          ],
+          [
+            "R5",
+            "participation",
+            "25%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "technical balance",
+            "earned - claims - expenses",
+            "£100,000",
+            "R1, R2, R3"
+          ],
+          [
+            "distributable",
+            "max(0, technical_balance - deficit)",
+            "£80,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "profit share",
+            "part(distributable, participation)",
+            "£20,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-profit-share",
+    "variation": "Original case"
+  },
+  "profit-share-changed": {
+    "assumptions": "Deduct the carried deficit before applying the profit percentage. Ignore release timing. Do not authorise a distribution.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "technical_balance",
+        "formula": "earned - claims - expenses",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1000000
+      },
+      {
+        "field": "distributable",
+        "formula": "max(0, technical_balance - deficit)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "profit_share",
+        "formula": "part(distributable, participation)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "profit share = £0",
+    "input": {
+      "claims": 31000000,
+      "deficit": 2000000,
+      "earned": 40000000,
+      "expenses": 8000000,
+      "participation": 2500
+    },
+    "input_units": {
+      "claims": "GBP minor",
+      "deficit": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "participation": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "profit-share-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "earned",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "claims",
+            "£310,000"
+          ],
+          [
+            "R3",
+            "expenses",
+            "£80,000"
+          ],
+          [
+            "R4",
+            "deficit",
+            "£20,000"
+          ],
+          [
+            "R5",
+            "participation",
+            "25%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "technical balance",
+            "earned - claims - expenses",
+            "£10,000",
+            "R1, R2, R3"
+          ],
+          [
+            "distributable",
+            "max(0, technical_balance - deficit)",
+            "£0",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "profit share",
+            "part(distributable, participation)",
+            "£0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-profit-share",
+    "variation": "Change claims only"
+  },
+  "profit-share-missing": {
+    "assumptions": "Deduct the carried deficit before applying the profit percentage. Ignore release timing. Do not authorise a distribution.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "claims"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "technical_balance",
+        "formula": "earned - claims - expenses",
+        "reason": "Confirm claims in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "distributable",
+        "formula": "max(0, technical_balance - deficit)",
+        "reason": "Confirm claims in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "profit_share",
+        "formula": "part(distributable, participation)",
+        "reason": "Confirm claims in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm claims in R2 before calculating.",
+    "input": {
+      "claims": null,
+      "deficit": 2000000,
+      "earned": 40000000,
+      "expenses": 8000000,
+      "participation": 2500
+    },
+    "input_units": {
+      "claims": "GBP minor",
+      "deficit": "GBP minor",
+      "earned": "GBP minor",
+      "expenses": "GBP minor",
+      "participation": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "profit-share-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "earned",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "claims",
+            "Missing"
+          ],
+          [
+            "R3",
+            "expenses",
+            "£80,000"
+          ],
+          [
+            "R4",
+            "deficit",
+            "£20,000"
+          ],
+          [
+            "R5",
+            "participation",
+            "25%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "technical balance",
+            "earned - claims - expenses",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "distributable",
+            "max(0, technical_balance - deficit)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "profit share",
+            "part(distributable, participation)",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-profit-share",
+    "variation": "Withhold claims"
+  }
+}

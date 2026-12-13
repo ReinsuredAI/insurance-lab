@@ -1,0 +1,394 @@
+{
+  "data-defects": {
+    "assumptions": "Count a row failing both checks once. Use all received rows as the denominator. The result is a defect rate, not a pricing adjustment.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "flag_count",
+        "formula": "invalid_postcode + missing_class",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 21
+      },
+      {
+        "field": "affected",
+        "formula": "flag_count - both",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 17
+      },
+      {
+        "field": "defect_rate",
+        "formula": "rate(affected, rows)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": 850
+      }
+    ],
+    "headline": "defect rate = 8.50%",
+    "input": {
+      "both": 4,
+      "invalid_postcode": 12,
+      "missing_class": 9,
+      "rows": 200
+    },
+    "input_units": {
+      "both": "count",
+      "invalid_postcode": "count",
+      "missing_class": "count",
+      "rows": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "data-defects",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "rows",
+            "200"
+          ],
+          [
+            "R2",
+            "invalid postcode",
+            "12"
+          ],
+          [
+            "R3",
+            "missing class",
+            "9"
+          ],
+          [
+            "R4",
+            "both",
+            "4"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "flag count",
+            "invalid_postcode + missing_class",
+            "21",
+            "R2, R3"
+          ],
+          [
+            "affected",
+            "flag_count - both",
+            "17",
+            "R2, R3, R4"
+          ],
+          [
+            "defect rate",
+            "rate(affected, rows)",
+            "8.50%",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-data-defects",
+    "variation": "Original case"
+  },
+  "data-defects-changed": {
+    "assumptions": "Count a row failing both checks once. Use all received rows as the denominator. The result is a defect rate, not a pricing adjustment.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "flag_count",
+        "formula": "invalid_postcode + missing_class",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 21
+      },
+      {
+        "field": "affected",
+        "formula": "flag_count - both",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 12
+      },
+      {
+        "field": "defect_rate",
+        "formula": "rate(affected, rows)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": 600
+      }
+    ],
+    "headline": "defect rate = 6%",
+    "input": {
+      "both": 9,
+      "invalid_postcode": 12,
+      "missing_class": 9,
+      "rows": 200
+    },
+    "input_units": {
+      "both": "count",
+      "invalid_postcode": "count",
+      "missing_class": "count",
+      "rows": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "data-defects-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "rows",
+            "200"
+          ],
+          [
+            "R2",
+            "invalid postcode",
+            "12"
+          ],
+          [
+            "R3",
+            "missing class",
+            "9"
+          ],
+          [
+            "R4",
+            "both",
+            "9"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "flag count",
+            "invalid_postcode + missing_class",
+            "21",
+            "R2, R3"
+          ],
+          [
+            "affected",
+            "flag_count - both",
+            "12",
+            "R2, R3, R4"
+          ],
+          [
+            "defect rate",
+            "rate(affected, rows)",
+            "6%",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-data-defects",
+    "variation": "Change both only"
+  },
+  "data-defects-missing": {
+    "assumptions": "Count a row failing both checks once. Use all received rows as the denominator. The result is a defect rate, not a pricing adjustment.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "both"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "flag_count",
+        "formula": "invalid_postcode + missing_class",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 21
+      },
+      {
+        "field": "affected",
+        "formula": "flag_count - both",
+        "reason": "Confirm both in R4 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "defect_rate",
+        "formula": "rate(affected, rows)",
+        "reason": "Confirm both in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": null
+      }
+    ],
+    "headline": "Confirm both in R4 before calculating.",
+    "input": {
+      "both": null,
+      "invalid_postcode": 12,
+      "missing_class": 9,
+      "rows": 200
+    },
+    "input_units": {
+      "both": "count",
+      "invalid_postcode": "count",
+      "missing_class": "count",
+      "rows": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "data-defects-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "rows",
+            "200"
+          ],
+          [
+            "R2",
+            "invalid postcode",
+            "12"
+          ],
+          [
+            "R3",
+            "missing class",
+            "9"
+          ],
+          [
+            "R4",
+            "both",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "flag count",
+            "invalid_postcode + missing_class",
+            "21",
+            "R2, R3"
+          ],
+          [
+            "affected",
+            "flag_count - both",
+            "Withheld",
+            "R2, R3, R4"
+          ],
+          [
+            "defect rate",
+            "rate(affected, rows)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-data-defects",
+    "variation": "Withhold both"
+  }
+}

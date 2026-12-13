@@ -1,0 +1,415 @@
+{
+  "sample-expansion": {
+    "assumptions": "This invented control uses a strict trigger and rounds sample size up. Sampling does not estimate customer outcomes or grant audit clearance.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "observed",
+        "formula": "rate(defects, reviewed)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": 1600
+      },
+      {
+        "field": "expanded",
+        "formula": "ceildiv(population * expanded_pct, 10000)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 72
+      },
+      {
+        "field": "additional",
+        "formula": "max(0, expanded - reviewed) * int(observed > trigger_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 47
+      }
+    ],
+    "headline": "additional = 47",
+    "input": {
+      "defects": 4,
+      "expanded_pct": 4000,
+      "population": 180,
+      "reviewed": 25,
+      "trigger_pct": 1000
+    },
+    "input_units": {
+      "defects": "count",
+      "expanded_pct": "basis points",
+      "population": "count",
+      "reviewed": "count",
+      "trigger_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "sample-expansion",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "population",
+            "180"
+          ],
+          [
+            "R2",
+            "reviewed",
+            "25"
+          ],
+          [
+            "R3",
+            "defects",
+            "4"
+          ],
+          [
+            "R4",
+            "trigger pct",
+            "10%"
+          ],
+          [
+            "R5",
+            "expanded pct",
+            "40%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "observed",
+            "rate(defects, reviewed)",
+            "16%",
+            "R2, R3"
+          ],
+          [
+            "expanded",
+            "ceildiv(population * expanded_pct, 10000)",
+            "72",
+            "R1, R5"
+          ],
+          [
+            "additional",
+            "max(0, expanded - reviewed) * int(observed > trigger_pct)",
+            "47",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-sample-expansion",
+    "variation": "Original case"
+  },
+  "sample-expansion-changed": {
+    "assumptions": "This invented control uses a strict trigger and rounds sample size up. Sampling does not estimate customer outcomes or grant audit clearance.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "observed",
+        "formula": "rate(defects, reviewed)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": 800
+      },
+      {
+        "field": "expanded",
+        "formula": "ceildiv(population * expanded_pct, 10000)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 72
+      },
+      {
+        "field": "additional",
+        "formula": "max(0, expanded - reviewed) * int(observed > trigger_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "additional = 0",
+    "input": {
+      "defects": 2,
+      "expanded_pct": 4000,
+      "population": 180,
+      "reviewed": 25,
+      "trigger_pct": 1000
+    },
+    "input_units": {
+      "defects": "count",
+      "expanded_pct": "basis points",
+      "population": "count",
+      "reviewed": "count",
+      "trigger_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "sample-expansion-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "population",
+            "180"
+          ],
+          [
+            "R2",
+            "reviewed",
+            "25"
+          ],
+          [
+            "R3",
+            "defects",
+            "2"
+          ],
+          [
+            "R4",
+            "trigger pct",
+            "10%"
+          ],
+          [
+            "R5",
+            "expanded pct",
+            "40%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "observed",
+            "rate(defects, reviewed)",
+            "8%",
+            "R2, R3"
+          ],
+          [
+            "expanded",
+            "ceildiv(population * expanded_pct, 10000)",
+            "72",
+            "R1, R5"
+          ],
+          [
+            "additional",
+            "max(0, expanded - reviewed) * int(observed > trigger_pct)",
+            "0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-sample-expansion",
+    "variation": "Change defects only"
+  },
+  "sample-expansion-missing": {
+    "assumptions": "This invented control uses a strict trigger and rounds sample size up. Sampling does not estimate customer outcomes or grant audit clearance.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "defects"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "observed",
+        "formula": "rate(defects, reviewed)",
+        "reason": "Confirm defects in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": null
+      },
+      {
+        "field": "expanded",
+        "formula": "ceildiv(population * expanded_pct, 10000)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R5"
+        ],
+        "unit": "count",
+        "value": 72
+      },
+      {
+        "field": "additional",
+        "formula": "max(0, expanded - reviewed) * int(observed > trigger_pct)",
+        "reason": "Confirm defects in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm defects in R3 before calculating.",
+    "input": {
+      "defects": null,
+      "expanded_pct": 4000,
+      "population": 180,
+      "reviewed": 25,
+      "trigger_pct": 1000
+    },
+    "input_units": {
+      "defects": "count",
+      "expanded_pct": "basis points",
+      "population": "count",
+      "reviewed": "count",
+      "trigger_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "sample-expansion-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "population",
+            "180"
+          ],
+          [
+            "R2",
+            "reviewed",
+            "25"
+          ],
+          [
+            "R3",
+            "defects",
+            "Missing"
+          ],
+          [
+            "R4",
+            "trigger pct",
+            "10%"
+          ],
+          [
+            "R5",
+            "expanded pct",
+            "40%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "observed",
+            "rate(defects, reviewed)",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "expanded",
+            "ceildiv(population * expanded_pct, 10000)",
+            "72",
+            "R1, R5"
+          ],
+          [
+            "additional",
+            "max(0, expanded - reviewed) * int(observed > trigger_pct)",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-sample-expansion",
+    "variation": "Withhold defects"
+  }
+}

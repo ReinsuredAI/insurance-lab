@@ -1,0 +1,56 @@
+{
+  "facultative-need": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "automatic": 500000000,
+      "gross_line": 850000000,
+      "retention": 150000000,
+      "special": 50000000
+    },
+    "input_units": {
+      "automatic": "GBP minor",
+      "gross_line": "GBP minor",
+      "retention": "GBP minor",
+      "special": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-facultative-need",
+    "variation": "Original case"
+  },
+  "facultative-need-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "automatic": 500000000,
+      "gross_line": 850000000,
+      "retention": 150000000,
+      "special": 200000000
+    },
+    "input_units": {
+      "automatic": "GBP minor",
+      "gross_line": "GBP minor",
+      "retention": "GBP minor",
+      "special": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-facultative-need",
+    "variation": "Change special only"
+  },
+  "facultative-need-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "automatic": 500000000,
+      "gross_line": 850000000,
+      "retention": 150000000,
+      "special": null
+    },
+    "input_units": {
+      "automatic": "GBP minor",
+      "gross_line": "GBP minor",
+      "retention": "GBP minor",
+      "special": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-facultative-need",
+    "variation": "Withhold special"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "retroactive-date": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "inception_day": 200,
+      "new_retro_day": 90,
+      "old_retro_day": 30
+    },
+    "input_units": {
+      "inception_day": "count",
+      "new_retro_day": "count",
+      "old_retro_day": "count"
+    },
+    "synthetic": true,
+    "task": "check-retroactive-date",
+    "variation": "Original case"
+  },
+  "retroactive-date-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "inception_day": 200,
+      "new_retro_day": 20,
+      "old_retro_day": 30
+    },
+    "input_units": {
+      "inception_day": "count",
+      "new_retro_day": "count",
+      "old_retro_day": "count"
+    },
+    "synthetic": true,
+    "task": "check-retroactive-date",
+    "variation": "Change new retro day only"
+  },
+  "retroactive-date-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "inception_day": 200,
+      "new_retro_day": null,
+      "old_retro_day": 30
+    },
+    "input_units": {
+      "inception_day": "count",
+      "new_retro_day": "count",
+      "old_retro_day": "count"
+    },
+    "synthetic": true,
+    "task": "check-retroactive-date",
+    "variation": "Withhold new retro day"
+  }
+}

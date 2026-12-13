@@ -1,0 +1,451 @@
+{
+  "inuring-order": {
+    "assumptions": "Compare only the excess layer in two alternative orders. Never add them. Signed inuring provisions determine the real sequence.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "before",
+        "formula": "min(limit, max(0, gross_loss - attachment))",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 60000000
+      },
+      {
+        "field": "net",
+        "formula": "gross_loss - part(gross_loss, quota_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 72000000
+      },
+      {
+        "field": "after",
+        "formula": "min(limit, max(0, net - attachment))",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 22000000
+      },
+      {
+        "field": "difference",
+        "formula": "before - after",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 38000000
+      }
+    ],
+    "headline": "difference = £380,000",
+    "input": {
+      "attachment": 50000000,
+      "gross_loss": 120000000,
+      "limit": 60000000,
+      "quota_pct": 4000
+    },
+    "input_units": {
+      "attachment": "GBP minor",
+      "gross_loss": "GBP minor",
+      "limit": "GBP minor",
+      "quota_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "inuring-order",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross loss",
+            "£1,200,000"
+          ],
+          [
+            "R2",
+            "quota pct",
+            "40%"
+          ],
+          [
+            "R3",
+            "attachment",
+            "£500,000"
+          ],
+          [
+            "R4",
+            "limit",
+            "£600,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "before",
+            "min(limit, max(0, gross_loss - attachment))",
+            "£600,000",
+            "R1, R3, R4"
+          ],
+          [
+            "net",
+            "gross_loss - part(gross_loss, quota_pct)",
+            "£720,000",
+            "R1, R2"
+          ],
+          [
+            "after",
+            "min(limit, max(0, net - attachment))",
+            "£220,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "difference",
+            "before - after",
+            "£380,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "model-inuring-order",
+    "variation": "Original case"
+  },
+  "inuring-order-changed": {
+    "assumptions": "Compare only the excess layer in two alternative orders. Never add them. Signed inuring provisions determine the real sequence.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "before",
+        "formula": "min(limit, max(0, gross_loss - attachment))",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 60000000
+      },
+      {
+        "field": "net",
+        "formula": "gross_loss - part(gross_loss, quota_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 120000000
+      },
+      {
+        "field": "after",
+        "formula": "min(limit, max(0, net - attachment))",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 60000000
+      },
+      {
+        "field": "difference",
+        "formula": "before - after",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "difference = £0",
+    "input": {
+      "attachment": 50000000,
+      "gross_loss": 120000000,
+      "limit": 60000000,
+      "quota_pct": 0
+    },
+    "input_units": {
+      "attachment": "GBP minor",
+      "gross_loss": "GBP minor",
+      "limit": "GBP minor",
+      "quota_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "inuring-order-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross loss",
+            "£1,200,000"
+          ],
+          [
+            "R2",
+            "quota pct",
+            "0%"
+          ],
+          [
+            "R3",
+            "attachment",
+            "£500,000"
+          ],
+          [
+            "R4",
+            "limit",
+            "£600,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "before",
+            "min(limit, max(0, gross_loss - attachment))",
+            "£600,000",
+            "R1, R3, R4"
+          ],
+          [
+            "net",
+            "gross_loss - part(gross_loss, quota_pct)",
+            "£1,200,000",
+            "R1, R2"
+          ],
+          [
+            "after",
+            "min(limit, max(0, net - attachment))",
+            "£600,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "difference",
+            "before - after",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "model-inuring-order",
+    "variation": "Change quota pct only"
+  },
+  "inuring-order-missing": {
+    "assumptions": "Compare only the excess layer in two alternative orders. Never add them. Signed inuring provisions determine the real sequence.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "quota_pct"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "before",
+        "formula": "min(limit, max(0, gross_loss - attachment))",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 60000000
+      },
+      {
+        "field": "net",
+        "formula": "gross_loss - part(gross_loss, quota_pct)",
+        "reason": "Confirm quota pct in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "after",
+        "formula": "min(limit, max(0, net - attachment))",
+        "reason": "Confirm quota pct in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "difference",
+        "formula": "before - after",
+        "reason": "Confirm quota pct in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm quota pct in R2 before calculating.",
+    "input": {
+      "attachment": 50000000,
+      "gross_loss": 120000000,
+      "limit": 60000000,
+      "quota_pct": null
+    },
+    "input_units": {
+      "attachment": "GBP minor",
+      "gross_loss": "GBP minor",
+      "limit": "GBP minor",
+      "quota_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "inuring-order-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross loss",
+            "£1,200,000"
+          ],
+          [
+            "R2",
+            "quota pct",
+            "Missing"
+          ],
+          [
+            "R3",
+            "attachment",
+            "£500,000"
+          ],
+          [
+            "R4",
+            "limit",
+            "£600,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "before",
+            "min(limit, max(0, gross_loss - attachment))",
+            "£600,000",
+            "R1, R3, R4"
+          ],
+          [
+            "net",
+            "gross_loss - part(gross_loss, quota_pct)",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "after",
+            "min(limit, max(0, net - attachment))",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "difference",
+            "before - after",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "model-inuring-order",
+    "variation": "Withhold quota pct"
+  }
+}

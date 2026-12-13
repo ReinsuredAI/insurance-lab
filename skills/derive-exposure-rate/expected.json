@@ -1,0 +1,316 @@
+{
+  "exposure-rate": {
+    "assumptions": "The scaling factor is 100,000 pennies per £1,000. Use identical annual exposure and currency. Fee removal happens before dividing by the exposure. Do not infer an indicated price.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "risk_premium",
+        "formula": "invoice - fee",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 2500000
+      },
+      {
+        "field": "per_thousand",
+        "formula": "pro(risk_premium, 100000, declared)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 500
+      }
+    ],
+    "headline": "per thousand = £5",
+    "input": {
+      "declared": 500000000,
+      "fee": 40000,
+      "invoice": 2540000
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "fee": "GBP minor",
+      "invoice": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "exposure-rate",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "invoice",
+            "£25,400"
+          ],
+          [
+            "R2",
+            "fee",
+            "£400"
+          ],
+          [
+            "R3",
+            "declared",
+            "£5,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "risk premium",
+            "invoice - fee",
+            "£25,000",
+            "R1, R2"
+          ],
+          [
+            "per thousand",
+            "pro(risk_premium, 100000, declared)",
+            "£5",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "derive-exposure-rate",
+    "variation": "Original case"
+  },
+  "exposure-rate-changed": {
+    "assumptions": "The scaling factor is 100,000 pennies per £1,000. Use identical annual exposure and currency. Fee removal happens before dividing by the exposure. Do not infer an indicated price.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "risk_premium",
+        "formula": "invoice - fee",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 2400000
+      },
+      {
+        "field": "per_thousand",
+        "formula": "pro(risk_premium, 100000, declared)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 480
+      }
+    ],
+    "headline": "per thousand = £4.80",
+    "input": {
+      "declared": 500000000,
+      "fee": 140000,
+      "invoice": 2540000
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "fee": "GBP minor",
+      "invoice": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "exposure-rate-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "invoice",
+            "£25,400"
+          ],
+          [
+            "R2",
+            "fee",
+            "£1,400"
+          ],
+          [
+            "R3",
+            "declared",
+            "£5,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "risk premium",
+            "invoice - fee",
+            "£24,000",
+            "R1, R2"
+          ],
+          [
+            "per thousand",
+            "pro(risk_premium, 100000, declared)",
+            "£4.80",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "derive-exposure-rate",
+    "variation": "Change fee only"
+  },
+  "exposure-rate-missing": {
+    "assumptions": "The scaling factor is 100,000 pennies per £1,000. Use identical annual exposure and currency. Fee removal happens before dividing by the exposure. Do not infer an indicated price.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "fee"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "risk_premium",
+        "formula": "invoice - fee",
+        "reason": "Confirm fee in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "per_thousand",
+        "formula": "pro(risk_premium, 100000, declared)",
+        "reason": "Confirm fee in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm fee in R2 before calculating.",
+    "input": {
+      "declared": 500000000,
+      "fee": null,
+      "invoice": 2540000
+    },
+    "input_units": {
+      "declared": "GBP minor",
+      "fee": "GBP minor",
+      "invoice": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "exposure-rate-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "invoice",
+            "£25,400"
+          ],
+          [
+            "R2",
+            "fee",
+            "Missing"
+          ],
+          [
+            "R3",
+            "declared",
+            "£5,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "risk premium",
+            "invoice - fee",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "per thousand",
+            "pro(risk_premium, 100000, declared)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "derive-exposure-rate",
+    "variation": "Withhold fee"
+  }
+}

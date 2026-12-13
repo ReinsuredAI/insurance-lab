@@ -1,0 +1,50 @@
+{
+  "subscription-recovery": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "layer_recovery": 100000000,
+      "market_a": 4500,
+      "market_b": 5000
+    },
+    "input_units": {
+      "layer_recovery": "GBP minor",
+      "market_a": "basis points",
+      "market_b": "basis points"
+    },
+    "synthetic": true,
+    "task": "allocate-subscription-recovery",
+    "variation": "Original case"
+  },
+  "subscription-recovery-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "layer_recovery": 100000000,
+      "market_a": 4500,
+      "market_b": 5500
+    },
+    "input_units": {
+      "layer_recovery": "GBP minor",
+      "market_a": "basis points",
+      "market_b": "basis points"
+    },
+    "synthetic": true,
+    "task": "allocate-subscription-recovery",
+    "variation": "Change market b only"
+  },
+  "subscription-recovery-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "layer_recovery": 100000000,
+      "market_a": 4500,
+      "market_b": null
+    },
+    "input_units": {
+      "layer_recovery": "GBP minor",
+      "market_a": "basis points",
+      "market_b": "basis points"
+    },
+    "synthetic": true,
+    "task": "allocate-subscription-recovery",
+    "variation": "Withhold market b"
+  }
+}

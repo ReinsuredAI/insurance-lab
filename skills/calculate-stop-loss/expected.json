@@ -1,0 +1,391 @@
+{
+  "stop-loss": {
+    "assumptions": "Both points use the same subject earned premium. No other cover inures. Stop if the premium definition changes.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "floor",
+        "formula": "part(subject_earned, attach_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 400000000
+      },
+      {
+        "field": "ceiling",
+        "formula": "part(subject_earned, exit_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 500000000
+      },
+      {
+        "field": "recovery",
+        "formula": "max(0, min(annual_losses, ceiling) - floor)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 60000000
+      }
+    ],
+    "headline": "recovery = £600,000",
+    "input": {
+      "annual_losses": 460000000,
+      "attach_pct": 8000,
+      "exit_pct": 10000,
+      "subject_earned": 500000000
+    },
+    "input_units": {
+      "annual_losses": "GBP minor",
+      "attach_pct": "basis points",
+      "exit_pct": "basis points",
+      "subject_earned": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "stop-loss",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "subject earned",
+            "£5,000,000"
+          ],
+          [
+            "R2",
+            "annual losses",
+            "£4,600,000"
+          ],
+          [
+            "R3",
+            "attach pct",
+            "80%"
+          ],
+          [
+            "R4",
+            "exit pct",
+            "100%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "floor",
+            "part(subject_earned, attach_pct)",
+            "£4,000,000",
+            "R1, R3"
+          ],
+          [
+            "ceiling",
+            "part(subject_earned, exit_pct)",
+            "£5,000,000",
+            "R1, R4"
+          ],
+          [
+            "recovery",
+            "max(0, min(annual_losses, ceiling) - floor)",
+            "£600,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-stop-loss",
+    "variation": "Original case"
+  },
+  "stop-loss-changed": {
+    "assumptions": "Both points use the same subject earned premium. No other cover inures. Stop if the premium definition changes.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "floor",
+        "formula": "part(subject_earned, attach_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 400000000
+      },
+      {
+        "field": "ceiling",
+        "formula": "part(subject_earned, exit_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 500000000
+      },
+      {
+        "field": "recovery",
+        "formula": "max(0, min(annual_losses, ceiling) - floor)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 100000000
+      }
+    ],
+    "headline": "recovery = £1,000,000",
+    "input": {
+      "annual_losses": 600000000,
+      "attach_pct": 8000,
+      "exit_pct": 10000,
+      "subject_earned": 500000000
+    },
+    "input_units": {
+      "annual_losses": "GBP minor",
+      "attach_pct": "basis points",
+      "exit_pct": "basis points",
+      "subject_earned": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "stop-loss-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "subject earned",
+            "£5,000,000"
+          ],
+          [
+            "R2",
+            "annual losses",
+            "£6,000,000"
+          ],
+          [
+            "R3",
+            "attach pct",
+            "80%"
+          ],
+          [
+            "R4",
+            "exit pct",
+            "100%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "floor",
+            "part(subject_earned, attach_pct)",
+            "£4,000,000",
+            "R1, R3"
+          ],
+          [
+            "ceiling",
+            "part(subject_earned, exit_pct)",
+            "£5,000,000",
+            "R1, R4"
+          ],
+          [
+            "recovery",
+            "max(0, min(annual_losses, ceiling) - floor)",
+            "£1,000,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-stop-loss",
+    "variation": "Change annual losses only"
+  },
+  "stop-loss-missing": {
+    "assumptions": "Both points use the same subject earned premium. No other cover inures. Stop if the premium definition changes.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "annual_losses"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "floor",
+        "formula": "part(subject_earned, attach_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 400000000
+      },
+      {
+        "field": "ceiling",
+        "formula": "part(subject_earned, exit_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 500000000
+      },
+      {
+        "field": "recovery",
+        "formula": "max(0, min(annual_losses, ceiling) - floor)",
+        "reason": "Confirm annual losses in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm annual losses in R2 before calculating.",
+    "input": {
+      "annual_losses": null,
+      "attach_pct": 8000,
+      "exit_pct": 10000,
+      "subject_earned": 500000000
+    },
+    "input_units": {
+      "annual_losses": "GBP minor",
+      "attach_pct": "basis points",
+      "exit_pct": "basis points",
+      "subject_earned": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "stop-loss-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "subject earned",
+            "£5,000,000"
+          ],
+          [
+            "R2",
+            "annual losses",
+            "Missing"
+          ],
+          [
+            "R3",
+            "attach pct",
+            "80%"
+          ],
+          [
+            "R4",
+            "exit pct",
+            "100%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "floor",
+            "part(subject_earned, attach_pct)",
+            "£4,000,000",
+            "R1, R3"
+          ],
+          [
+            "ceiling",
+            "part(subject_earned, exit_pct)",
+            "£5,000,000",
+            "R1, R4"
+          ],
+          [
+            "recovery",
+            "max(0, min(annual_losses, ceiling) - floor)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-stop-loss",
+    "variation": "Withhold annual losses"
+  }
+}

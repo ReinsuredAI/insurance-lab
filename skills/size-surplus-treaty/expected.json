@@ -1,0 +1,367 @@
+{
+  "surplus-treaty": {
+    "assumptions": "Each surplus line equals the retention. Calculate on one insured amount. Do not assume facultative capacity for the excess.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "surplus_limit",
+        "formula": "lines * retention",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 400000000
+      },
+      {
+        "field": "above_retention",
+        "formula": "max(0, risk - retention)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 520000000
+      },
+      {
+        "field": "unplaced",
+        "formula": "max(0, above_retention - surplus_limit)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 120000000
+      }
+    ],
+    "headline": "unplaced = £1,200,000",
+    "input": {
+      "lines": 4,
+      "retention": 100000000,
+      "risk": 620000000
+    },
+    "input_units": {
+      "lines": "count",
+      "retention": "GBP minor",
+      "risk": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "surplus-treaty",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "risk",
+            "£6,200,000"
+          ],
+          [
+            "R2",
+            "retention",
+            "£1,000,000"
+          ],
+          [
+            "R3",
+            "lines",
+            "4"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "surplus limit",
+            "lines * retention",
+            "£4,000,000",
+            "R2, R3"
+          ],
+          [
+            "above retention",
+            "max(0, risk - retention)",
+            "£5,200,000",
+            "R1, R2"
+          ],
+          [
+            "unplaced",
+            "max(0, above_retention - surplus_limit)",
+            "£1,200,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "size-surplus-treaty",
+    "variation": "Original case"
+  },
+  "surplus-treaty-changed": {
+    "assumptions": "Each surplus line equals the retention. Calculate on one insured amount. Do not assume facultative capacity for the excess.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "surplus_limit",
+        "formula": "lines * retention",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 400000000
+      },
+      {
+        "field": "above_retention",
+        "formula": "max(0, risk - retention)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 400000000
+      },
+      {
+        "field": "unplaced",
+        "formula": "max(0, above_retention - surplus_limit)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "unplaced = £0",
+    "input": {
+      "lines": 4,
+      "retention": 100000000,
+      "risk": 500000000
+    },
+    "input_units": {
+      "lines": "count",
+      "retention": "GBP minor",
+      "risk": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "surplus-treaty-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "risk",
+            "£5,000,000"
+          ],
+          [
+            "R2",
+            "retention",
+            "£1,000,000"
+          ],
+          [
+            "R3",
+            "lines",
+            "4"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "surplus limit",
+            "lines * retention",
+            "£4,000,000",
+            "R2, R3"
+          ],
+          [
+            "above retention",
+            "max(0, risk - retention)",
+            "£4,000,000",
+            "R1, R2"
+          ],
+          [
+            "unplaced",
+            "max(0, above_retention - surplus_limit)",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "size-surplus-treaty",
+    "variation": "Change risk only"
+  },
+  "surplus-treaty-missing": {
+    "assumptions": "Each surplus line equals the retention. Calculate on one insured amount. Do not assume facultative capacity for the excess.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "risk"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "surplus_limit",
+        "formula": "lines * retention",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 400000000
+      },
+      {
+        "field": "above_retention",
+        "formula": "max(0, risk - retention)",
+        "reason": "Confirm risk in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "unplaced",
+        "formula": "max(0, above_retention - surplus_limit)",
+        "reason": "Confirm risk in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm risk in R1 before calculating.",
+    "input": {
+      "lines": 4,
+      "retention": 100000000,
+      "risk": null
+    },
+    "input_units": {
+      "lines": "count",
+      "retention": "GBP minor",
+      "risk": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "surplus-treaty-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "risk",
+            "Missing"
+          ],
+          [
+            "R2",
+            "retention",
+            "£1,000,000"
+          ],
+          [
+            "R3",
+            "lines",
+            "4"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "surplus limit",
+            "lines * retention",
+            "£4,000,000",
+            "R2, R3"
+          ],
+          [
+            "above retention",
+            "max(0, risk - retention)",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "unplaced",
+            "max(0, above_retention - surplus_limit)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "size-surplus-treaty",
+    "variation": "Withhold risk"
+  }
+}

@@ -1,0 +1,451 @@
+{
+  "treaty-cash-call": {
+    "assumptions": "When the net balance strictly exceeds the trigger, the entire unadvanced amount qualifies under this example. Exclude reserves. Never make a demand or transfer.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "ceded_paid",
+        "formula": "part(paid_loss, cession_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 60000000
+      },
+      {
+        "field": "unadvanced",
+        "formula": "ceded_paid - advanced",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 45000000
+      },
+      {
+        "field": "above_trigger",
+        "formula": "max(0, unadvanced - trigger)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 15000000
+      },
+      {
+        "field": "qualifying_balance",
+        "formula": "unadvanced * int(above_trigger > 0)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 45000000
+      }
+    ],
+    "headline": "qualifying balance = £450,000",
+    "input": {
+      "advanced": 15000000,
+      "cession_pct": 5000,
+      "paid_loss": 120000000,
+      "trigger": 30000000
+    },
+    "input_units": {
+      "advanced": "GBP minor",
+      "cession_pct": "basis points",
+      "paid_loss": "GBP minor",
+      "trigger": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "treaty-cash-call",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "paid loss",
+            "£1,200,000"
+          ],
+          [
+            "R2",
+            "cession pct",
+            "50%"
+          ],
+          [
+            "R3",
+            "advanced",
+            "£150,000"
+          ],
+          [
+            "R4",
+            "trigger",
+            "£300,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "ceded paid",
+            "part(paid_loss, cession_pct)",
+            "£600,000",
+            "R1, R2"
+          ],
+          [
+            "unadvanced",
+            "ceded_paid - advanced",
+            "£450,000",
+            "R1, R2, R3"
+          ],
+          [
+            "above trigger",
+            "max(0, unadvanced - trigger)",
+            "£150,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "qualifying balance",
+            "unadvanced * int(above_trigger > 0)",
+            "£450,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-treaty-cash-call",
+    "variation": "Original case"
+  },
+  "treaty-cash-call-changed": {
+    "assumptions": "When the net balance strictly exceeds the trigger, the entire unadvanced amount qualifies under this example. Exclude reserves. Never make a demand or transfer.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "ceded_paid",
+        "formula": "part(paid_loss, cession_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 60000000
+      },
+      {
+        "field": "unadvanced",
+        "formula": "ceded_paid - advanced",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 25000000
+      },
+      {
+        "field": "above_trigger",
+        "formula": "max(0, unadvanced - trigger)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "qualifying_balance",
+        "formula": "unadvanced * int(above_trigger > 0)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "qualifying balance = £0",
+    "input": {
+      "advanced": 35000000,
+      "cession_pct": 5000,
+      "paid_loss": 120000000,
+      "trigger": 30000000
+    },
+    "input_units": {
+      "advanced": "GBP minor",
+      "cession_pct": "basis points",
+      "paid_loss": "GBP minor",
+      "trigger": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "treaty-cash-call-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "paid loss",
+            "£1,200,000"
+          ],
+          [
+            "R2",
+            "cession pct",
+            "50%"
+          ],
+          [
+            "R3",
+            "advanced",
+            "£350,000"
+          ],
+          [
+            "R4",
+            "trigger",
+            "£300,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "ceded paid",
+            "part(paid_loss, cession_pct)",
+            "£600,000",
+            "R1, R2"
+          ],
+          [
+            "unadvanced",
+            "ceded_paid - advanced",
+            "£250,000",
+            "R1, R2, R3"
+          ],
+          [
+            "above trigger",
+            "max(0, unadvanced - trigger)",
+            "£0",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "qualifying balance",
+            "unadvanced * int(above_trigger > 0)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-treaty-cash-call",
+    "variation": "Change advanced only"
+  },
+  "treaty-cash-call-missing": {
+    "assumptions": "When the net balance strictly exceeds the trigger, the entire unadvanced amount qualifies under this example. Exclude reserves. Never make a demand or transfer.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "advanced"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "ceded_paid",
+        "formula": "part(paid_loss, cession_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 60000000
+      },
+      {
+        "field": "unadvanced",
+        "formula": "ceded_paid - advanced",
+        "reason": "Confirm advanced in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "above_trigger",
+        "formula": "max(0, unadvanced - trigger)",
+        "reason": "Confirm advanced in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "qualifying_balance",
+        "formula": "unadvanced * int(above_trigger > 0)",
+        "reason": "Confirm advanced in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm advanced in R3 before calculating.",
+    "input": {
+      "advanced": null,
+      "cession_pct": 5000,
+      "paid_loss": 120000000,
+      "trigger": 30000000
+    },
+    "input_units": {
+      "advanced": "GBP minor",
+      "cession_pct": "basis points",
+      "paid_loss": "GBP minor",
+      "trigger": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "treaty-cash-call-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "paid loss",
+            "£1,200,000"
+          ],
+          [
+            "R2",
+            "cession pct",
+            "50%"
+          ],
+          [
+            "R3",
+            "advanced",
+            "Missing"
+          ],
+          [
+            "R4",
+            "trigger",
+            "£300,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "ceded paid",
+            "part(paid_loss, cession_pct)",
+            "£600,000",
+            "R1, R2"
+          ],
+          [
+            "unadvanced",
+            "ceded_paid - advanced",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "above trigger",
+            "max(0, unadvanced - trigger)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "qualifying balance",
+            "unadvanced * int(above_trigger > 0)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-treaty-cash-call",
+    "variation": "Withhold advanced"
+  }
+}

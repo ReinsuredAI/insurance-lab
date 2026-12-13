@@ -1,0 +1,28 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,1,Source,R1
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,1,Field,opening
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,1,Value,"£100,000"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,2,Source,R2
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,2,Field,payments
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,2,Value,"£54,000"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,3,Source,R3
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,3,Field,recoveries
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,3,Value,"£9,000"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,4,Source,R4
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,4,Field,cash added
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,4,Value,"£15,000"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,5,Source,R5
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,5,Field,target
+reconcile-claims-fund,1.0.1,claims-fund,complete,Fictional source records,5,Value,"£100,000"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,1,Step,after claims
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,1,Rule,opening - payments + recoveries
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,1,Result,"£55,000"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,1,Evidence,"R1, R2, R3"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,2,Step,closing
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,2,Rule,after_claims + cash_added
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,2,Result,"£70,000"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,2,Evidence,"R1, R2, R3, R4"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,3,Step,top up
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,3,Rule,"max(0, target - closing)"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,3,Result,"£30,000"
+reconcile-claims-fund,1.0.1,claims-fund,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4, R5"

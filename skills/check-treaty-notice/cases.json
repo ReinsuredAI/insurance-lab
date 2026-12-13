@@ -1,0 +1,56 @@
+{
+  "treaty-notice": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "attachment": 100000000,
+      "notice_pct": 7500,
+      "outstanding": 52000000,
+      "paid": 30000000
+    },
+    "input_units": {
+      "attachment": "GBP minor",
+      "notice_pct": "basis points",
+      "outstanding": "GBP minor",
+      "paid": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-treaty-notice",
+    "variation": "Original case"
+  },
+  "treaty-notice-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "attachment": 100000000,
+      "notice_pct": 7500,
+      "outstanding": 45000000,
+      "paid": 30000000
+    },
+    "input_units": {
+      "attachment": "GBP minor",
+      "notice_pct": "basis points",
+      "outstanding": "GBP minor",
+      "paid": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-treaty-notice",
+    "variation": "Change outstanding only"
+  },
+  "treaty-notice-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "attachment": 100000000,
+      "notice_pct": 7500,
+      "outstanding": null,
+      "paid": 30000000
+    },
+    "input_units": {
+      "attachment": "GBP minor",
+      "notice_pct": "basis points",
+      "outstanding": "GBP minor",
+      "paid": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-treaty-notice",
+    "variation": "Withhold outstanding"
+  }
+}

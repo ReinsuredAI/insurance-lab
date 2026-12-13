@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+scale-written-lines,1.0.1,written-lines,complete,Fictional source records,1,Source,R1
+scale-written-lines,1.0.1,written-lines,complete,Fictional source records,1,Field,protected
+scale-written-lines,1.0.1,written-lines,complete,Fictional source records,1,Value,40%
+scale-written-lines,1.0.1,written-lines,complete,Fictional source records,2,Source,R2
+scale-written-lines,1.0.1,written-lines,complete,Fictional source records,2,Field,follow a
+scale-written-lines,1.0.1,written-lines,complete,Fictional source records,2,Value,45%
+scale-written-lines,1.0.1,written-lines,complete,Fictional source records,3,Source,R3
+scale-written-lines,1.0.1,written-lines,complete,Fictional source records,3,Field,follow b
+scale-written-lines,1.0.1,written-lines,complete,Fictional source records,3,Value,30%
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,1,Step,remaining
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,1,Rule,10000 - protected
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,1,Result,60%
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,1,Evidence,R1
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,2,Step,follow pool
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,2,Rule,follow_a + follow_b
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,2,Result,75%
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,2,Evidence,"R2, R3"
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,3,Step,signed a
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,3,Rule,"pro(follow_a, remaining, follow_pool)"
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,3,Result,36%
+scale-written-lines,1.0.1,written-lines,complete,Calculation trace,3,Evidence,"R1, R2, R3"

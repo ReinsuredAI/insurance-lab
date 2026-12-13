@@ -1,0 +1,56 @@
+{
+  "rating-base": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expiring_cost": 5000000,
+      "expiring_turnover": 800000000,
+      "quote": 6000000,
+      "renewal_turnover": 1000000000
+    },
+    "input_units": {
+      "expiring_cost": "GBP minor",
+      "expiring_turnover": "GBP minor",
+      "quote": "GBP minor",
+      "renewal_turnover": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "normalise-rating-base",
+    "variation": "Original case"
+  },
+  "rating-base-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expiring_cost": 5000000,
+      "expiring_turnover": 800000000,
+      "quote": 6000000,
+      "renewal_turnover": 800000000
+    },
+    "input_units": {
+      "expiring_cost": "GBP minor",
+      "expiring_turnover": "GBP minor",
+      "quote": "GBP minor",
+      "renewal_turnover": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "normalise-rating-base",
+    "variation": "Change renewal turnover only"
+  },
+  "rating-base-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expiring_cost": 5000000,
+      "expiring_turnover": 800000000,
+      "quote": 6000000,
+      "renewal_turnover": null
+    },
+    "input_units": {
+      "expiring_cost": "GBP minor",
+      "expiring_turnover": "GBP minor",
+      "quote": "GBP minor",
+      "renewal_turnover": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "normalise-rating-base",
+    "variation": "Withhold renewal turnover"
+  }
+}

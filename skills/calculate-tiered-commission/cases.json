@@ -1,0 +1,56 @@
+{
+  "tiered-commission": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "breakpoint": 10000000,
+      "lower_pct": 1200,
+      "premium": 14000000,
+      "upper_pct": 1800
+    },
+    "input_units": {
+      "breakpoint": "GBP minor",
+      "lower_pct": "basis points",
+      "premium": "GBP minor",
+      "upper_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-tiered-commission",
+    "variation": "Original case"
+  },
+  "tiered-commission-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "breakpoint": 10000000,
+      "lower_pct": 1200,
+      "premium": 10000000,
+      "upper_pct": 1800
+    },
+    "input_units": {
+      "breakpoint": "GBP minor",
+      "lower_pct": "basis points",
+      "premium": "GBP minor",
+      "upper_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-tiered-commission",
+    "variation": "Change premium only"
+  },
+  "tiered-commission-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "breakpoint": 10000000,
+      "lower_pct": 1200,
+      "premium": null,
+      "upper_pct": 1800
+    },
+    "input_units": {
+      "breakpoint": "GBP minor",
+      "lower_pct": "basis points",
+      "premium": "GBP minor",
+      "upper_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-tiered-commission",
+    "variation": "Withhold premium"
+  }
+}

@@ -1,0 +1,18 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+measure-reporting-delay,1.0.1,reporting-delay,complete,Fictional source records,1,Source,R1
+measure-reporting-delay,1.0.1,reporting-delay,complete,Fictional source records,1,Field,loss day
+measure-reporting-delay,1.0.1,reporting-delay,complete,Fictional source records,1,Value,32
+measure-reporting-delay,1.0.1,reporting-delay,complete,Fictional source records,2,Source,R2
+measure-reporting-delay,1.0.1,reporting-delay,complete,Fictional source records,2,Field,received day
+measure-reporting-delay,1.0.1,reporting-delay,complete,Fictional source records,2,Value,51
+measure-reporting-delay,1.0.1,reporting-delay,complete,Fictional source records,3,Source,R3
+measure-reporting-delay,1.0.1,reporting-delay,complete,Fictional source records,3,Field,target days
+measure-reporting-delay,1.0.1,reporting-delay,complete,Fictional source records,3,Value,7
+measure-reporting-delay,1.0.1,reporting-delay,complete,Calculation trace,1,Step,lag days
+measure-reporting-delay,1.0.1,reporting-delay,complete,Calculation trace,1,Rule,received_day - loss_day
+measure-reporting-delay,1.0.1,reporting-delay,complete,Calculation trace,1,Result,19
+measure-reporting-delay,1.0.1,reporting-delay,complete,Calculation trace,1,Evidence,"R1, R2"
+measure-reporting-delay,1.0.1,reporting-delay,complete,Calculation trace,2,Step,overdue days
+measure-reporting-delay,1.0.1,reporting-delay,complete,Calculation trace,2,Rule,"max(0, lag_days - target_days)"
+measure-reporting-delay,1.0.1,reporting-delay,complete,Calculation trace,2,Result,12
+measure-reporting-delay,1.0.1,reporting-delay,complete,Calculation trace,2,Evidence,"R1, R2, R3"

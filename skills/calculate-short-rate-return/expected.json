@@ -1,0 +1,400 @@
+{
+  "short-rate-return": {
+    "assumptions": "Deduct a flat charge on unearned premium only. No tax, fees or minimum retained premium. Check the signed cancellation table first.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unearned",
+        "formula": "pro(written, months_left, term_months)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1000000
+      },
+      {
+        "field": "charge",
+        "formula": "part(unearned, charge_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 100000
+      },
+      {
+        "field": "return_premium",
+        "formula": "unearned - charge",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 900000
+      }
+    ],
+    "headline": "return premium = £9,000",
+    "input": {
+      "charge_pct": 1000,
+      "months_left": 5,
+      "term_months": 12,
+      "written": 2400000
+    },
+    "input_units": {
+      "charge_pct": "basis points",
+      "months_left": "count",
+      "term_months": "count",
+      "written": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "short-rate-return",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "written",
+            "£24,000"
+          ],
+          [
+            "R2",
+            "months left",
+            "5"
+          ],
+          [
+            "R3",
+            "term months",
+            "12"
+          ],
+          [
+            "R4",
+            "charge pct",
+            "10%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unearned",
+            "pro(written, months_left, term_months)",
+            "£10,000",
+            "R1, R2, R3"
+          ],
+          [
+            "charge",
+            "part(unearned, charge_pct)",
+            "£1,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "return premium",
+            "unearned - charge",
+            "£9,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-short-rate-return",
+    "variation": "Original case"
+  },
+  "short-rate-return-changed": {
+    "assumptions": "Deduct a flat charge on unearned premium only. No tax, fees or minimum retained premium. Check the signed cancellation table first.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unearned",
+        "formula": "pro(written, months_left, term_months)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1000000
+      },
+      {
+        "field": "charge",
+        "formula": "part(unearned, charge_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "return_premium",
+        "formula": "unearned - charge",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 1000000
+      }
+    ],
+    "headline": "return premium = £10,000",
+    "input": {
+      "charge_pct": 0,
+      "months_left": 5,
+      "term_months": 12,
+      "written": 2400000
+    },
+    "input_units": {
+      "charge_pct": "basis points",
+      "months_left": "count",
+      "term_months": "count",
+      "written": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "short-rate-return-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "written",
+            "£24,000"
+          ],
+          [
+            "R2",
+            "months left",
+            "5"
+          ],
+          [
+            "R3",
+            "term months",
+            "12"
+          ],
+          [
+            "R4",
+            "charge pct",
+            "0%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unearned",
+            "pro(written, months_left, term_months)",
+            "£10,000",
+            "R1, R2, R3"
+          ],
+          [
+            "charge",
+            "part(unearned, charge_pct)",
+            "£0",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "return premium",
+            "unearned - charge",
+            "£10,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-short-rate-return",
+    "variation": "Change charge pct only"
+  },
+  "short-rate-return-missing": {
+    "assumptions": "Deduct a flat charge on unearned premium only. No tax, fees or minimum retained premium. Check the signed cancellation table first.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "charge_pct"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "unearned",
+        "formula": "pro(written, months_left, term_months)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1000000
+      },
+      {
+        "field": "charge",
+        "formula": "part(unearned, charge_pct)",
+        "reason": "Confirm charge pct in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "return_premium",
+        "formula": "unearned - charge",
+        "reason": "Confirm charge pct in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm charge pct in R4 before calculating.",
+    "input": {
+      "charge_pct": null,
+      "months_left": 5,
+      "term_months": 12,
+      "written": 2400000
+    },
+    "input_units": {
+      "charge_pct": "basis points",
+      "months_left": "count",
+      "term_months": "count",
+      "written": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "short-rate-return-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "written",
+            "£24,000"
+          ],
+          [
+            "R2",
+            "months left",
+            "5"
+          ],
+          [
+            "R3",
+            "term months",
+            "12"
+          ],
+          [
+            "R4",
+            "charge pct",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "unearned",
+            "pro(written, months_left, term_months)",
+            "£10,000",
+            "R1, R2, R3"
+          ],
+          [
+            "charge",
+            "part(unearned, charge_pct)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "return premium",
+            "unearned - charge",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-short-rate-return",
+    "variation": "Withhold charge pct"
+  }
+}

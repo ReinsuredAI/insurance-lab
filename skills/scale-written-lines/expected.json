@@ -1,0 +1,364 @@
+{
+  "written-lines": {
+    "assumptions": "The lead is protected. The followers divide the residual order in proportion to their written lines. Do not scale up an underfilled order.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "remaining",
+        "formula": "10000 - protected",
+        "reason": null,
+        "sources": [
+          "R1"
+        ],
+        "unit": "basis points",
+        "value": 6000
+      },
+      {
+        "field": "follow_pool",
+        "formula": "follow_a + follow_b",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": 7500
+      },
+      {
+        "field": "signed_a",
+        "formula": "pro(follow_a, remaining, follow_pool)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": 3600
+      }
+    ],
+    "headline": "signed a = 36%",
+    "input": {
+      "follow_a": 4500,
+      "follow_b": 3000,
+      "protected": 4000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "protected": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "written-lines",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "protected",
+            "40%"
+          ],
+          [
+            "R2",
+            "follow a",
+            "45%"
+          ],
+          [
+            "R3",
+            "follow b",
+            "30%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "remaining",
+            "10000 - protected",
+            "60%",
+            "R1"
+          ],
+          [
+            "follow pool",
+            "follow_a + follow_b",
+            "75%",
+            "R2, R3"
+          ],
+          [
+            "signed a",
+            "pro(follow_a, remaining, follow_pool)",
+            "36%",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "scale-written-lines",
+    "variation": "Original case"
+  },
+  "written-lines-changed": {
+    "assumptions": "The lead is protected. The followers divide the residual order in proportion to their written lines. Do not scale up an underfilled order.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "remaining",
+        "formula": "10000 - protected",
+        "reason": null,
+        "sources": [
+          "R1"
+        ],
+        "unit": "basis points",
+        "value": 6000
+      },
+      {
+        "field": "follow_pool",
+        "formula": "follow_a + follow_b",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": 6000
+      },
+      {
+        "field": "signed_a",
+        "formula": "pro(follow_a, remaining, follow_pool)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": 4500
+      }
+    ],
+    "headline": "signed a = 45%",
+    "input": {
+      "follow_a": 4500,
+      "follow_b": 1500,
+      "protected": 4000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "protected": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "written-lines-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "protected",
+            "40%"
+          ],
+          [
+            "R2",
+            "follow a",
+            "45%"
+          ],
+          [
+            "R3",
+            "follow b",
+            "15%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "remaining",
+            "10000 - protected",
+            "60%",
+            "R1"
+          ],
+          [
+            "follow pool",
+            "follow_a + follow_b",
+            "60%",
+            "R2, R3"
+          ],
+          [
+            "signed a",
+            "pro(follow_a, remaining, follow_pool)",
+            "45%",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "scale-written-lines",
+    "variation": "Change follow b only"
+  },
+  "written-lines-missing": {
+    "assumptions": "The lead is protected. The followers divide the residual order in proportion to their written lines. Do not scale up an underfilled order.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "follow_b"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "remaining",
+        "formula": "10000 - protected",
+        "reason": null,
+        "sources": [
+          "R1"
+        ],
+        "unit": "basis points",
+        "value": 6000
+      },
+      {
+        "field": "follow_pool",
+        "formula": "follow_a + follow_b",
+        "reason": "Confirm follow b in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": null
+      },
+      {
+        "field": "signed_a",
+        "formula": "pro(follow_a, remaining, follow_pool)",
+        "reason": "Confirm follow b in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": null
+      }
+    ],
+    "headline": "Confirm follow b in R3 before calculating.",
+    "input": {
+      "follow_a": 4500,
+      "follow_b": null,
+      "protected": 4000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "protected": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "written-lines-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "protected",
+            "40%"
+          ],
+          [
+            "R2",
+            "follow a",
+            "45%"
+          ],
+          [
+            "R3",
+            "follow b",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "remaining",
+            "10000 - protected",
+            "60%",
+            "R1"
+          ],
+          [
+            "follow pool",
+            "follow_a + follow_b",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "signed a",
+            "pro(follow_a, remaining, follow_pool)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "scale-written-lines",
+    "variation": "Withhold follow b"
+  }
+}

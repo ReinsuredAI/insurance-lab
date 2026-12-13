@@ -1,0 +1,56 @@
+{
+  "quote-validity": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "bind_day": 125,
+      "hold_through": 119,
+      "quoted_day": 100,
+      "validity_days": 21
+    },
+    "input_units": {
+      "bind_day": "count",
+      "hold_through": "count",
+      "quoted_day": "count",
+      "validity_days": "count"
+    },
+    "synthetic": true,
+    "task": "audit-quote-validity",
+    "variation": "Original case"
+  },
+  "quote-validity-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "bind_day": 119,
+      "hold_through": 119,
+      "quoted_day": 100,
+      "validity_days": 21
+    },
+    "input_units": {
+      "bind_day": "count",
+      "hold_through": "count",
+      "quoted_day": "count",
+      "validity_days": "count"
+    },
+    "synthetic": true,
+    "task": "audit-quote-validity",
+    "variation": "Change bind day only"
+  },
+  "quote-validity-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "bind_day": null,
+      "hold_through": 119,
+      "quoted_day": 100,
+      "validity_days": 21
+    },
+    "input_units": {
+      "bind_day": "count",
+      "hold_through": "count",
+      "quoted_day": "count",
+      "validity_days": "count"
+    },
+    "synthetic": true,
+    "task": "audit-quote-validity",
+    "variation": "Withhold bind day"
+  }
+}

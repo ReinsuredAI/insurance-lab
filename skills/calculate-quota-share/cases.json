@@ -1,0 +1,50 @@
+{
+  "quota-share": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "charge": 500000,
+      "gross": 10500000,
+      "share_pct": 4000
+    },
+    "input_units": {
+      "charge": "GBP minor",
+      "gross": "GBP minor",
+      "share_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-quota-share",
+    "variation": "Original case"
+  },
+  "quota-share-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "charge": 500000,
+      "gross": 10500000,
+      "share_pct": 0
+    },
+    "input_units": {
+      "charge": "GBP minor",
+      "gross": "GBP minor",
+      "share_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-quota-share",
+    "variation": "Change share pct only"
+  },
+  "quota-share-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "charge": 500000,
+      "gross": 10500000,
+      "share_pct": null
+    },
+    "input_units": {
+      "charge": "GBP minor",
+      "gross": "GBP minor",
+      "share_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-quota-share",
+    "variation": "Withhold share pct"
+  }
+}

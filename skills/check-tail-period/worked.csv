@@ -1,0 +1,28 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,1,Source,R1
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,1,Field,expiry day
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,1,Value,120
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,2,Source,R2
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,2,Field,extension days
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,2,Value,60
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,3,Source,R3
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,3,Field,discovery day
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,3,Value,154
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,4,Source,R4
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,4,Field,report within
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,4,Value,20
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,5,Source,R5
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,5,Field,notice day
+check-tail-period,1.0.1,tail-period,complete,Fictional source records,5,Value,190
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,1,Step,extension cutoff
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,1,Rule,expiry_day + extension_days
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,1,Result,180
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,1,Evidence,"R1, R2"
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,2,Step,discovery cutoff
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,2,Rule,discovery_day + report_within
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,2,Result,174
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,2,Evidence,"R3, R4"
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,3,Step,late days
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,3,Rule,"max(0, notice_day - min(extension_cutoff, discovery_cutoff))"
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,3,Result,16
+check-tail-period,1.0.1,tail-period,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4, R5"

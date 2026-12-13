@@ -1,0 +1,56 @@
+{
+  "salvage": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "claim_paid": 8500000,
+      "disposal_cost": 300000,
+      "salvage_sale": 1500000,
+      "subrogation": 800000
+    },
+    "input_units": {
+      "claim_paid": "GBP minor",
+      "disposal_cost": "GBP minor",
+      "salvage_sale": "GBP minor",
+      "subrogation": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-salvage",
+    "variation": "Original case"
+  },
+  "salvage-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "claim_paid": 8500000,
+      "disposal_cost": 300000,
+      "salvage_sale": 1500000,
+      "subrogation": 0
+    },
+    "input_units": {
+      "claim_paid": "GBP minor",
+      "disposal_cost": "GBP minor",
+      "salvage_sale": "GBP minor",
+      "subrogation": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-salvage",
+    "variation": "Change subrogation only"
+  },
+  "salvage-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "claim_paid": 8500000,
+      "disposal_cost": 300000,
+      "salvage_sale": 1500000,
+      "subrogation": null
+    },
+    "input_units": {
+      "claim_paid": "GBP minor",
+      "disposal_cost": "GBP minor",
+      "salvage_sale": "GBP minor",
+      "subrogation": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-salvage",
+    "variation": "Withhold subrogation"
+  }
+}

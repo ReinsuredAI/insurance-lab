@@ -1,0 +1,427 @@
+{
+  "sliding-commission": {
+    "assumptions": "Move commission by half a percentage point per loss ratio point in the opposite direction. Cap and floor the resulting rate. Report changes in percentage points.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "indicated",
+        "formula": "provisional + pro(target - loss_ratio, 1, 2)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": 3400
+      },
+      {
+        "field": "bounded",
+        "formula": "min(cap_pct, max(floor_pct, indicated))",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "basis points",
+        "value": 3400
+      },
+      {
+        "field": "movement",
+        "formula": "bounded - provisional",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "percentage points (hundredths)",
+        "value": 400
+      }
+    ],
+    "headline": "movement = 4 percentage points",
+    "input": {
+      "cap_pct": 3500,
+      "floor_pct": 2000,
+      "loss_ratio": 6200,
+      "provisional": 3000,
+      "target": 7000
+    },
+    "input_units": {
+      "cap_pct": "basis points",
+      "floor_pct": "basis points",
+      "loss_ratio": "basis points",
+      "provisional": "basis points",
+      "target": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "sliding-commission",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "loss ratio",
+            "62%"
+          ],
+          [
+            "R2",
+            "target",
+            "70%"
+          ],
+          [
+            "R3",
+            "provisional",
+            "30%"
+          ],
+          [
+            "R4",
+            "floor pct",
+            "20%"
+          ],
+          [
+            "R5",
+            "cap pct",
+            "35%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "indicated",
+            "provisional + pro(target - loss_ratio, 1, 2)",
+            "34%",
+            "R1, R2, R3"
+          ],
+          [
+            "bounded",
+            "min(cap_pct, max(floor_pct, indicated))",
+            "34%",
+            "R1, R2, R3, R4, R5"
+          ],
+          [
+            "movement",
+            "bounded - provisional",
+            "4 percentage points",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-sliding-commission",
+    "variation": "Original case"
+  },
+  "sliding-commission-changed": {
+    "assumptions": "Move commission by half a percentage point per loss ratio point in the opposite direction. Cap and floor the resulting rate. Report changes in percentage points.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "indicated",
+        "formula": "provisional + pro(target - loss_ratio, 1, 2)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": 2000
+      },
+      {
+        "field": "bounded",
+        "formula": "min(cap_pct, max(floor_pct, indicated))",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "basis points",
+        "value": 2000
+      },
+      {
+        "field": "movement",
+        "formula": "bounded - provisional",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "percentage points (hundredths)",
+        "value": -1000
+      }
+    ],
+    "headline": "movement = −10 percentage points",
+    "input": {
+      "cap_pct": 3500,
+      "floor_pct": 2000,
+      "loss_ratio": 9000,
+      "provisional": 3000,
+      "target": 7000
+    },
+    "input_units": {
+      "cap_pct": "basis points",
+      "floor_pct": "basis points",
+      "loss_ratio": "basis points",
+      "provisional": "basis points",
+      "target": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "sliding-commission-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "loss ratio",
+            "90%"
+          ],
+          [
+            "R2",
+            "target",
+            "70%"
+          ],
+          [
+            "R3",
+            "provisional",
+            "30%"
+          ],
+          [
+            "R4",
+            "floor pct",
+            "20%"
+          ],
+          [
+            "R5",
+            "cap pct",
+            "35%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "indicated",
+            "provisional + pro(target - loss_ratio, 1, 2)",
+            "20%",
+            "R1, R2, R3"
+          ],
+          [
+            "bounded",
+            "min(cap_pct, max(floor_pct, indicated))",
+            "20%",
+            "R1, R2, R3, R4, R5"
+          ],
+          [
+            "movement",
+            "bounded - provisional",
+            "−10 percentage points",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-sliding-commission",
+    "variation": "Change loss ratio only"
+  },
+  "sliding-commission-missing": {
+    "assumptions": "Move commission by half a percentage point per loss ratio point in the opposite direction. Cap and floor the resulting rate. Report changes in percentage points.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "loss_ratio"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "indicated",
+        "formula": "provisional + pro(target - loss_ratio, 1, 2)",
+        "reason": "Confirm loss ratio in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "basis points",
+        "value": null
+      },
+      {
+        "field": "bounded",
+        "formula": "min(cap_pct, max(floor_pct, indicated))",
+        "reason": "Confirm loss ratio in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "basis points",
+        "value": null
+      },
+      {
+        "field": "movement",
+        "formula": "bounded - provisional",
+        "reason": "Confirm loss ratio in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "percentage points (hundredths)",
+        "value": null
+      }
+    ],
+    "headline": "Confirm loss ratio in R1 before calculating.",
+    "input": {
+      "cap_pct": 3500,
+      "floor_pct": 2000,
+      "loss_ratio": null,
+      "provisional": 3000,
+      "target": 7000
+    },
+    "input_units": {
+      "cap_pct": "basis points",
+      "floor_pct": "basis points",
+      "loss_ratio": "basis points",
+      "provisional": "basis points",
+      "target": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "sliding-commission-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "loss ratio",
+            "Missing"
+          ],
+          [
+            "R2",
+            "target",
+            "70%"
+          ],
+          [
+            "R3",
+            "provisional",
+            "30%"
+          ],
+          [
+            "R4",
+            "floor pct",
+            "20%"
+          ],
+          [
+            "R5",
+            "cap pct",
+            "35%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "indicated",
+            "provisional + pro(target - loss_ratio, 1, 2)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "bounded",
+            "min(cap_pct, max(floor_pct, indicated))",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ],
+          [
+            "movement",
+            "bounded - provisional",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-sliding-commission",
+    "variation": "Withhold loss ratio"
+  }
+}

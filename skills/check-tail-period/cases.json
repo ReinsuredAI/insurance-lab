@@ -1,0 +1,62 @@
+{
+  "tail-period": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "discovery_day": 154,
+      "expiry_day": 120,
+      "extension_days": 60,
+      "notice_day": 190,
+      "report_within": 20
+    },
+    "input_units": {
+      "discovery_day": "count",
+      "expiry_day": "count",
+      "extension_days": "count",
+      "notice_day": "count",
+      "report_within": "count"
+    },
+    "synthetic": true,
+    "task": "check-tail-period",
+    "variation": "Original case"
+  },
+  "tail-period-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "discovery_day": 154,
+      "expiry_day": 120,
+      "extension_days": 60,
+      "notice_day": 174,
+      "report_within": 20
+    },
+    "input_units": {
+      "discovery_day": "count",
+      "expiry_day": "count",
+      "extension_days": "count",
+      "notice_day": "count",
+      "report_within": "count"
+    },
+    "synthetic": true,
+    "task": "check-tail-period",
+    "variation": "Change notice day only"
+  },
+  "tail-period-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "discovery_day": 154,
+      "expiry_day": 120,
+      "extension_days": 60,
+      "notice_day": null,
+      "report_within": 20
+    },
+    "input_units": {
+      "discovery_day": "count",
+      "expiry_day": "count",
+      "extension_days": "count",
+      "notice_day": "count",
+      "report_within": "count"
+    },
+    "synthetic": true,
+    "task": "check-tail-period",
+    "variation": "Withhold notice day"
+  }
+}

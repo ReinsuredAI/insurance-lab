@@ -1,0 +1,56 @@
+{
+  "named-insureds": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "duplicate_rows": 2,
+      "listed_rows": 10,
+      "out_of_scope": 1,
+      "requested": 9
+    },
+    "input_units": {
+      "duplicate_rows": "count",
+      "listed_rows": "count",
+      "out_of_scope": "count",
+      "requested": "count"
+    },
+    "synthetic": true,
+    "task": "check-named-insureds",
+    "variation": "Original case"
+  },
+  "named-insureds-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "duplicate_rows": 1,
+      "listed_rows": 10,
+      "out_of_scope": 1,
+      "requested": 9
+    },
+    "input_units": {
+      "duplicate_rows": "count",
+      "listed_rows": "count",
+      "out_of_scope": "count",
+      "requested": "count"
+    },
+    "synthetic": true,
+    "task": "check-named-insureds",
+    "variation": "Change duplicate rows only"
+  },
+  "named-insureds-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "duplicate_rows": null,
+      "listed_rows": 10,
+      "out_of_scope": 1,
+      "requested": 9
+    },
+    "input_units": {
+      "duplicate_rows": "count",
+      "listed_rows": "count",
+      "out_of_scope": "count",
+      "requested": "count"
+    },
+    "synthetic": true,
+    "task": "check-named-insureds",
+    "variation": "Withhold duplicate rows"
+  }
+}

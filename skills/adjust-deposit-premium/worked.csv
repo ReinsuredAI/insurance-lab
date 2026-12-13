@@ -1,0 +1,32 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,1,Source,R1
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,1,Field,declared
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,1,Value,"£13,000,000"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,2,Source,R2
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,2,Field,excluded
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,2,Value,"£1,000,000"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,3,Source,R3
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,3,Field,treaty rate
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,3,Value,3%
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,4,Source,R4
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,4,Field,minimum
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,4,Value,"£240,000"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,5,Source,R5
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,5,Field,deposit
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Fictional source records,5,Value,"£260,000"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,1,Step,subject
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,1,Rule,declared - excluded
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,1,Result,"£12,000,000"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,1,Evidence,"R1, R2"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,2,Step,calculated
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,2,Rule,"part(subject, treaty_rate)"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,2,Result,"£360,000"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,3,Step,final
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,3,Rule,"max(minimum, calculated)"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,3,Result,"£360,000"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,4,Step,balance
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,4,Rule,final - deposit
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,4,Result,"£100,000"
+adjust-deposit-premium,1.0.1,deposit-premium,complete,Calculation trace,4,Evidence,"R1, R2, R3, R4, R5"

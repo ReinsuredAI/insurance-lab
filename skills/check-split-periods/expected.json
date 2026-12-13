@@ -1,0 +1,394 @@
+{
+  "split-periods": {
+    "assumptions": "Earn premium uniformly over inclusive day numbers on one clock. The cut-off day belongs to the current period. Do not confuse earning with a written-premium declaration.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "term_days",
+        "formula": "last_day - first_day + 1",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 8
+      },
+      {
+        "field": "after_days",
+        "formula": "max(0, last_day - max(cutoff_day, first_day - 1))",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 4
+      },
+      {
+        "field": "next_period",
+        "formula": "pro(premium, after_days, term_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 400000
+      }
+    ],
+    "headline": "next period = £4,000",
+    "input": {
+      "cutoff_day": 30,
+      "first_day": 27,
+      "last_day": 34,
+      "premium": 800000
+    },
+    "input_units": {
+      "cutoff_day": "count",
+      "first_day": "count",
+      "last_day": "count",
+      "premium": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "split-periods",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "premium",
+            "£8,000"
+          ],
+          [
+            "R2",
+            "first day",
+            "27"
+          ],
+          [
+            "R3",
+            "last day",
+            "34"
+          ],
+          [
+            "R4",
+            "cutoff day",
+            "30"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "term days",
+            "last_day - first_day + 1",
+            "8",
+            "R2, R3"
+          ],
+          [
+            "after days",
+            "max(0, last_day - max(cutoff_day, first_day - 1))",
+            "4",
+            "R2, R3, R4"
+          ],
+          [
+            "next period",
+            "pro(premium, after_days, term_days)",
+            "£4,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-split-periods",
+    "variation": "Original case"
+  },
+  "split-periods-changed": {
+    "assumptions": "Earn premium uniformly over inclusive day numbers on one clock. The cut-off day belongs to the current period. Do not confuse earning with a written-premium declaration.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "term_days",
+        "formula": "last_day - first_day + 1",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 8
+      },
+      {
+        "field": "after_days",
+        "formula": "max(0, last_day - max(cutoff_day, first_day - 1))",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 0
+      },
+      {
+        "field": "next_period",
+        "formula": "pro(premium, after_days, term_days)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "next period = £0",
+    "input": {
+      "cutoff_day": 34,
+      "first_day": 27,
+      "last_day": 34,
+      "premium": 800000
+    },
+    "input_units": {
+      "cutoff_day": "count",
+      "first_day": "count",
+      "last_day": "count",
+      "premium": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "split-periods-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "premium",
+            "£8,000"
+          ],
+          [
+            "R2",
+            "first day",
+            "27"
+          ],
+          [
+            "R3",
+            "last day",
+            "34"
+          ],
+          [
+            "R4",
+            "cutoff day",
+            "34"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "term days",
+            "last_day - first_day + 1",
+            "8",
+            "R2, R3"
+          ],
+          [
+            "after days",
+            "max(0, last_day - max(cutoff_day, first_day - 1))",
+            "0",
+            "R2, R3, R4"
+          ],
+          [
+            "next period",
+            "pro(premium, after_days, term_days)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-split-periods",
+    "variation": "Change cutoff day only"
+  },
+  "split-periods-missing": {
+    "assumptions": "Earn premium uniformly over inclusive day numbers on one clock. The cut-off day belongs to the current period. Do not confuse earning with a written-premium declaration.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "cutoff_day"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "term_days",
+        "formula": "last_day - first_day + 1",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 8
+      },
+      {
+        "field": "after_days",
+        "formula": "max(0, last_day - max(cutoff_day, first_day - 1))",
+        "reason": "Confirm cutoff day in R4 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "next_period",
+        "formula": "pro(premium, after_days, term_days)",
+        "reason": "Confirm cutoff day in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm cutoff day in R4 before calculating.",
+    "input": {
+      "cutoff_day": null,
+      "first_day": 27,
+      "last_day": 34,
+      "premium": 800000
+    },
+    "input_units": {
+      "cutoff_day": "count",
+      "first_day": "count",
+      "last_day": "count",
+      "premium": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "split-periods-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "premium",
+            "£8,000"
+          ],
+          [
+            "R2",
+            "first day",
+            "27"
+          ],
+          [
+            "R3",
+            "last day",
+            "34"
+          ],
+          [
+            "R4",
+            "cutoff day",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "term days",
+            "last_day - first_day + 1",
+            "8",
+            "R2, R3"
+          ],
+          [
+            "after days",
+            "max(0, last_day - max(cutoff_day, first_day - 1))",
+            "Withheld",
+            "R2, R3, R4"
+          ],
+          [
+            "next period",
+            "pro(premium, after_days, term_days)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-split-periods",
+    "variation": "Withhold cutoff day"
+  }
+}

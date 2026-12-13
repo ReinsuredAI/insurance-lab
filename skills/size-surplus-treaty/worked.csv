@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Fictional source records,1,Source,R1
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Fictional source records,1,Field,risk
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Fictional source records,1,Value,"£6,200,000"
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Fictional source records,2,Source,R2
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Fictional source records,2,Field,retention
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Fictional source records,2,Value,"£1,000,000"
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Fictional source records,3,Source,R3
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Fictional source records,3,Field,lines
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Fictional source records,3,Value,4
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,1,Step,surplus limit
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,1,Rule,lines * retention
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,1,Result,"£4,000,000"
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,1,Evidence,"R2, R3"
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,2,Step,above retention
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,2,Rule,"max(0, risk - retention)"
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,2,Result,"£5,200,000"
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,2,Evidence,"R1, R2"
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,3,Step,unplaced
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,3,Rule,"max(0, above_retention - surplus_limit)"
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,3,Result,"£1,200,000"
+size-surplus-treaty,1.0.1,surplus-treaty,complete,Calculation trace,3,Evidence,"R1, R2, R3"

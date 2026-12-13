@@ -1,0 +1,481 @@
+{
+  "annual-aggregate": {
+    "assumptions": "Release part of an earlier reservation before checking the new claim. Payments and remaining reservations are disjoint. No reinstatement or assumed right to collect.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "still_reserved",
+        "formula": "reserved_capacity - released",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 15000000
+      },
+      {
+        "field": "unused",
+        "formula": "max(0, annual_limit - paid_recoveries - still_reserved)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 25000000
+      },
+      {
+        "field": "allowed",
+        "formula": "min(current, unused)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 25000000
+      },
+      {
+        "field": "exhausted",
+        "formula": "current - allowed",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 20000000
+      }
+    ],
+    "headline": "exhausted = £200,000",
+    "input": {
+      "annual_limit": 200000000,
+      "current": 45000000,
+      "paid_recoveries": 160000000,
+      "released": 5000000,
+      "reserved_capacity": 20000000
+    },
+    "input_units": {
+      "annual_limit": "GBP minor",
+      "current": "GBP minor",
+      "paid_recoveries": "GBP minor",
+      "released": "GBP minor",
+      "reserved_capacity": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "annual-aggregate",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "annual limit",
+            "£2,000,000"
+          ],
+          [
+            "R2",
+            "paid recoveries",
+            "£1,600,000"
+          ],
+          [
+            "R3",
+            "reserved capacity",
+            "£200,000"
+          ],
+          [
+            "R4",
+            "released",
+            "£50,000"
+          ],
+          [
+            "R5",
+            "current",
+            "£450,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "still reserved",
+            "reserved_capacity - released",
+            "£150,000",
+            "R3, R4"
+          ],
+          [
+            "unused",
+            "max(0, annual_limit - paid_recoveries - still_reserved)",
+            "£250,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "allowed",
+            "min(current, unused)",
+            "£250,000",
+            "R1, R2, R3, R4, R5"
+          ],
+          [
+            "exhausted",
+            "current - allowed",
+            "£200,000",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "erode-annual-aggregate",
+    "variation": "Original case"
+  },
+  "annual-aggregate-changed": {
+    "assumptions": "Release part of an earlier reservation before checking the new claim. Payments and remaining reservations are disjoint. No reinstatement or assumed right to collect.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "still_reserved",
+        "formula": "reserved_capacity - released",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 15000000
+      },
+      {
+        "field": "unused",
+        "formula": "max(0, annual_limit - paid_recoveries - still_reserved)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 25000000
+      },
+      {
+        "field": "allowed",
+        "formula": "min(current, unused)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 20000000
+      },
+      {
+        "field": "exhausted",
+        "formula": "current - allowed",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "exhausted = £0",
+    "input": {
+      "annual_limit": 200000000,
+      "current": 20000000,
+      "paid_recoveries": 160000000,
+      "released": 5000000,
+      "reserved_capacity": 20000000
+    },
+    "input_units": {
+      "annual_limit": "GBP minor",
+      "current": "GBP minor",
+      "paid_recoveries": "GBP minor",
+      "released": "GBP minor",
+      "reserved_capacity": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "annual-aggregate-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "annual limit",
+            "£2,000,000"
+          ],
+          [
+            "R2",
+            "paid recoveries",
+            "£1,600,000"
+          ],
+          [
+            "R3",
+            "reserved capacity",
+            "£200,000"
+          ],
+          [
+            "R4",
+            "released",
+            "£50,000"
+          ],
+          [
+            "R5",
+            "current",
+            "£200,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "still reserved",
+            "reserved_capacity - released",
+            "£150,000",
+            "R3, R4"
+          ],
+          [
+            "unused",
+            "max(0, annual_limit - paid_recoveries - still_reserved)",
+            "£250,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "allowed",
+            "min(current, unused)",
+            "£200,000",
+            "R1, R2, R3, R4, R5"
+          ],
+          [
+            "exhausted",
+            "current - allowed",
+            "£0",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "erode-annual-aggregate",
+    "variation": "Change current only"
+  },
+  "annual-aggregate-missing": {
+    "assumptions": "Release part of an earlier reservation before checking the new claim. Payments and remaining reservations are disjoint. No reinstatement or assumed right to collect.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "current"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "still_reserved",
+        "formula": "reserved_capacity - released",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 15000000
+      },
+      {
+        "field": "unused",
+        "formula": "max(0, annual_limit - paid_recoveries - still_reserved)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 25000000
+      },
+      {
+        "field": "allowed",
+        "formula": "min(current, unused)",
+        "reason": "Confirm current in R5 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "exhausted",
+        "formula": "current - allowed",
+        "reason": "Confirm current in R5 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm current in R5 before calculating.",
+    "input": {
+      "annual_limit": 200000000,
+      "current": null,
+      "paid_recoveries": 160000000,
+      "released": 5000000,
+      "reserved_capacity": 20000000
+    },
+    "input_units": {
+      "annual_limit": "GBP minor",
+      "current": "GBP minor",
+      "paid_recoveries": "GBP minor",
+      "released": "GBP minor",
+      "reserved_capacity": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "annual-aggregate-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "annual limit",
+            "£2,000,000"
+          ],
+          [
+            "R2",
+            "paid recoveries",
+            "£1,600,000"
+          ],
+          [
+            "R3",
+            "reserved capacity",
+            "£200,000"
+          ],
+          [
+            "R4",
+            "released",
+            "£50,000"
+          ],
+          [
+            "R5",
+            "current",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "still reserved",
+            "reserved_capacity - released",
+            "£150,000",
+            "R3, R4"
+          ],
+          [
+            "unused",
+            "max(0, annual_limit - paid_recoveries - still_reserved)",
+            "£250,000",
+            "R1, R2, R3, R4"
+          ],
+          [
+            "allowed",
+            "min(current, unused)",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ],
+          [
+            "exhausted",
+            "current - allowed",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "erode-annual-aggregate",
+    "variation": "Withhold current"
+  }
+}

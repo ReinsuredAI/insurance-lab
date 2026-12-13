@@ -1,0 +1,18 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+find-layer-gap,1.0.1,layer-gap,complete,Fictional source records,1,Source,R1
+find-layer-gap,1.0.1,layer-gap,complete,Fictional source records,1,Field,lower attach
+find-layer-gap,1.0.1,layer-gap,complete,Fictional source records,1,Value,"£1,000,000"
+find-layer-gap,1.0.1,layer-gap,complete,Fictional source records,2,Source,R2
+find-layer-gap,1.0.1,layer-gap,complete,Fictional source records,2,Field,lower limit
+find-layer-gap,1.0.1,layer-gap,complete,Fictional source records,2,Value,"£4,000,000"
+find-layer-gap,1.0.1,layer-gap,complete,Fictional source records,3,Source,R3
+find-layer-gap,1.0.1,layer-gap,complete,Fictional source records,3,Field,upper attach
+find-layer-gap,1.0.1,layer-gap,complete,Fictional source records,3,Value,"£6,500,000"
+find-layer-gap,1.0.1,layer-gap,complete,Calculation trace,1,Step,lower top
+find-layer-gap,1.0.1,layer-gap,complete,Calculation trace,1,Rule,lower_attach + lower_limit
+find-layer-gap,1.0.1,layer-gap,complete,Calculation trace,1,Result,"£5,000,000"
+find-layer-gap,1.0.1,layer-gap,complete,Calculation trace,1,Evidence,"R1, R2"
+find-layer-gap,1.0.1,layer-gap,complete,Calculation trace,2,Step,gap
+find-layer-gap,1.0.1,layer-gap,complete,Calculation trace,2,Rule,"max(0, upper_attach - lower_top)"
+find-layer-gap,1.0.1,layer-gap,complete,Calculation trace,2,Result,"£1,500,000"
+find-layer-gap,1.0.1,layer-gap,complete,Calculation trace,2,Evidence,"R1, R2, R3"

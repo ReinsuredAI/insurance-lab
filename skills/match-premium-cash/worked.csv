@@ -1,0 +1,21 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,1,Source,R1
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,1,Field,opening cash
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,1,Value,"£1,000"
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,2,Source,R2
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,2,Field,received
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,2,Value,"£54,000"
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,3,Source,R3
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,3,Field,allocated
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,3,Value,"£49,000"
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,4,Source,R4
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,4,Field,returned
+match-premium-cash,1.0.1,premium-cash,complete,Fictional source records,4,Value,"£2,000"
+match-premium-cash,1.0.1,premium-cash,complete,Calculation trace,1,Step,available
+match-premium-cash,1.0.1,premium-cash,complete,Calculation trace,1,Rule,opening_cash + received
+match-premium-cash,1.0.1,premium-cash,complete,Calculation trace,1,Result,"£55,000"
+match-premium-cash,1.0.1,premium-cash,complete,Calculation trace,1,Evidence,"R1, R2"
+match-premium-cash,1.0.1,premium-cash,complete,Calculation trace,2,Step,unidentified
+match-premium-cash,1.0.1,premium-cash,complete,Calculation trace,2,Rule,available - allocated - returned
+match-premium-cash,1.0.1,premium-cash,complete,Calculation trace,2,Result,"£4,000"
+match-premium-cash,1.0.1,premium-cash,complete,Calculation trace,2,Evidence,"R1, R2, R3, R4"

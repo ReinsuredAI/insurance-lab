@@ -1,0 +1,394 @@
+{
+  "binder-fees": {
+    "assumptions": "The fixed annual floor replaces a lower variable fee. Deduct all prior accruals once and verify the fee period.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "variable",
+        "formula": "part(premium, rate_pct)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1500000
+      },
+      {
+        "field": "contract_fee",
+        "formula": "max(minimum, variable)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1800000
+      },
+      {
+        "field": "adjustment",
+        "formula": "contract_fee - accrued",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 300000
+      }
+    ],
+    "headline": "adjustment = £3,000",
+    "input": {
+      "accrued": 1500000,
+      "minimum": 1800000,
+      "premium": 75000000,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "accrued": "GBP minor",
+      "minimum": "GBP minor",
+      "premium": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "binder-fees",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "minimum",
+            "£18,000"
+          ],
+          [
+            "R2",
+            "rate pct",
+            "2%"
+          ],
+          [
+            "R3",
+            "premium",
+            "£750,000"
+          ],
+          [
+            "R4",
+            "accrued",
+            "£15,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "variable",
+            "part(premium, rate_pct)",
+            "£15,000",
+            "R2, R3"
+          ],
+          [
+            "contract fee",
+            "max(minimum, variable)",
+            "£18,000",
+            "R1, R2, R3"
+          ],
+          [
+            "adjustment",
+            "contract_fee - accrued",
+            "£3,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-binder-fees",
+    "variation": "Original case"
+  },
+  "binder-fees-changed": {
+    "assumptions": "The fixed annual floor replaces a lower variable fee. Deduct all prior accruals once and verify the fee period.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "variable",
+        "formula": "part(premium, rate_pct)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 2000000
+      },
+      {
+        "field": "contract_fee",
+        "formula": "max(minimum, variable)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 2000000
+      },
+      {
+        "field": "adjustment",
+        "formula": "contract_fee - accrued",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 500000
+      }
+    ],
+    "headline": "adjustment = £5,000",
+    "input": {
+      "accrued": 1500000,
+      "minimum": 1800000,
+      "premium": 100000000,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "accrued": "GBP minor",
+      "minimum": "GBP minor",
+      "premium": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "binder-fees-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "minimum",
+            "£18,000"
+          ],
+          [
+            "R2",
+            "rate pct",
+            "2%"
+          ],
+          [
+            "R3",
+            "premium",
+            "£1,000,000"
+          ],
+          [
+            "R4",
+            "accrued",
+            "£15,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "variable",
+            "part(premium, rate_pct)",
+            "£20,000",
+            "R2, R3"
+          ],
+          [
+            "contract fee",
+            "max(minimum, variable)",
+            "£20,000",
+            "R1, R2, R3"
+          ],
+          [
+            "adjustment",
+            "contract_fee - accrued",
+            "£5,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-binder-fees",
+    "variation": "Change premium only"
+  },
+  "binder-fees-missing": {
+    "assumptions": "The fixed annual floor replaces a lower variable fee. Deduct all prior accruals once and verify the fee period.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "premium"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "variable",
+        "formula": "part(premium, rate_pct)",
+        "reason": "Confirm premium in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "contract_fee",
+        "formula": "max(minimum, variable)",
+        "reason": "Confirm premium in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "adjustment",
+        "formula": "contract_fee - accrued",
+        "reason": "Confirm premium in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm premium in R3 before calculating.",
+    "input": {
+      "accrued": 1500000,
+      "minimum": 1800000,
+      "premium": null,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "accrued": "GBP minor",
+      "minimum": "GBP minor",
+      "premium": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "binder-fees-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "minimum",
+            "£18,000"
+          ],
+          [
+            "R2",
+            "rate pct",
+            "2%"
+          ],
+          [
+            "R3",
+            "premium",
+            "Missing"
+          ],
+          [
+            "R4",
+            "accrued",
+            "£15,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "variable",
+            "part(premium, rate_pct)",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "contract fee",
+            "max(minimum, variable)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "adjustment",
+            "contract_fee - accrued",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-binder-fees",
+    "variation": "Withhold premium"
+  }
+}

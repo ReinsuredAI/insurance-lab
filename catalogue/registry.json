@@ -1,0 +1,770 @@
+{
+  "adjust-deposit-premium": {
+    "digest": "c979cb4a66a746234650be0793d3a17f84f296052d391013433f52342ffb5b07",
+    "presets": [
+      "deposit-premium",
+      "deposit-premium-changed",
+      "deposit-premium-missing"
+    ]
+  },
+  "age-delegated-debt": {
+    "digest": "13dc74447ec01e7ea39963bd5ba95bf3b8deef1db2b739ca52627922dcbdcc64",
+    "presets": [
+      "delegated-debt",
+      "delegated-debt-changed",
+      "delegated-debt-missing"
+    ]
+  },
+  "allocate-panel-rounding": {
+    "digest": "9586ae5de5bd43089f88cbc9b3ab5313f97539524f4fead9bac09dcb5450e7b8",
+    "presets": [
+      "panel-rounding",
+      "panel-rounding-changed",
+      "panel-rounding-missing"
+    ]
+  },
+  "allocate-subscription-recovery": {
+    "digest": "64166c19906bc0e043dd790d667c1bcc62caf373adaac2fcf801c161725138d4",
+    "presets": [
+      "subscription-recovery",
+      "subscription-recovery-changed",
+      "subscription-recovery-missing"
+    ]
+  },
+  "apply-aggregate-deductible": {
+    "digest": "2a178b1b2295ac6f2ddd33ab5ba35e3c23c294cd1314e3865877bba9bdb9bd96",
+    "presets": [
+      "aggregate-deductible",
+      "aggregate-deductible-changed",
+      "aggregate-deductible-missing"
+    ]
+  },
+  "apply-franchise-threshold": {
+    "digest": "13ded267fef812d726c4e0a17e78e1447b0c4fbbc6f0639a615d1ec642def65f",
+    "presets": [
+      "franchise-threshold",
+      "franchise-threshold-changed",
+      "franchise-threshold-missing"
+    ]
+  },
+  "apply-risk-excess": {
+    "digest": "05bc088de3565df41ea0ac56cec05107cee26991ac507c262b08706f4f883aa2",
+    "presets": [
+      "risk-excess",
+      "risk-excess-changed",
+      "risk-excess-missing"
+    ]
+  },
+  "audit-binder-dates": {
+    "digest": "60a4de052a08cef14328571a00544e929bf0ee80e5e6c63e175f313f52acbbae",
+    "presets": [
+      "binder-dates",
+      "binder-dates-changed",
+      "binder-dates-missing"
+    ]
+  },
+  "audit-claim-expenses": {
+    "digest": "67e70b0df42a0dbac01a8d2196e1a17371456a124efedab9246d804704935d4f",
+    "presets": [
+      "claim-expenses",
+      "claim-expenses-changed",
+      "claim-expenses-missing"
+    ]
+  },
+  "audit-commission-clawback": {
+    "digest": "a5367e6505f836383722d22d7aff64a3b6fc69cf1cf79785c2d0c478b47839af",
+    "presets": [
+      "commission-clawback",
+      "commission-clawback-changed",
+      "commission-clawback-missing"
+    ]
+  },
+  "audit-endorsement-price": {
+    "digest": "d06ba01ed23394297660f514ceadaa8c09232144a9158c6847e35d184197cb12",
+    "presets": [
+      "endorsement-price",
+      "endorsement-price-changed",
+      "endorsement-price-missing"
+    ]
+  },
+  "audit-endorsement-sequence": {
+    "digest": "ce58ece0a1f45a1baf90081b47b23f2af7327c8b1022b5e2ef87a26f6451cce3",
+    "presets": [
+      "endorsement-sequence",
+      "endorsement-sequence-changed",
+      "endorsement-sequence-missing"
+    ]
+  },
+  "audit-premium-installments": {
+    "digest": "191c6d95661a71cc62ee605f252363d24e0e112ad076e719cf88dd7032b779ac",
+    "presets": [
+      "premium-installments",
+      "premium-installments-changed",
+      "premium-installments-missing"
+    ]
+  },
+  "audit-premium-tax-base": {
+    "digest": "314c45acaa313090ef0901608f97316ffb5fe9583411f4daee9c17117fb72a5a",
+    "presets": [
+      "premium-tax-base",
+      "premium-tax-base-changed",
+      "premium-tax-base-missing"
+    ]
+  },
+  "audit-property-values": {
+    "digest": "794dcbde27456655e709c6b361ae20cc2541fed87a6f6ceda18cd20ea5f4eb70",
+    "presets": [
+      "property-values",
+      "property-values-changed",
+      "property-values-missing"
+    ]
+  },
+  "audit-quote-validity": {
+    "digest": "e842c3722df83930b5bfe47ac2a78a055190e4dd6614249c17c0789704e1c1d7",
+    "presets": [
+      "quote-validity",
+      "quote-validity-changed",
+      "quote-validity-missing"
+    ]
+  },
+  "bridge-case-reserve": {
+    "digest": "b031566fbc4f681d1317c62af4a559c6a899488b5fa45e1f1f017a868228ee19",
+    "presets": [
+      "case-reserve",
+      "case-reserve-changed",
+      "case-reserve-missing"
+    ]
+  },
+  "bridge-foreign-quote": {
+    "digest": "25df6910fec2eb7fd1f7c4e3d49cc96c8fcf4d03185bc072e174467fbc335e9a",
+    "presets": [
+      "foreign-quote",
+      "foreign-quote-changed",
+      "foreign-quote-missing"
+    ]
+  },
+  "bridge-recovery-ledger": {
+    "digest": "9e732a0cc1799741fbd100c6e85add7dea8fd878192bf8724094fb6925588550",
+    "presets": [
+      "recovery-ledger",
+      "recovery-ledger-changed",
+      "recovery-ledger-missing"
+    ]
+  },
+  "calculate-bi-indemnity": {
+    "digest": "af67b7f5760be5c4d18d838d24ac211db02d7feb0679a51951d9486ea7748977",
+    "presets": [
+      "bi-indemnity",
+      "bi-indemnity-changed",
+      "bi-indemnity-missing"
+    ]
+  },
+  "calculate-blended-premium": {
+    "digest": "b47677659afadf9a9132b471981075a80348fd9158ebd9bbf14df93d3e5e688a",
+    "presets": [
+      "blended-premium",
+      "blended-premium-changed",
+      "blended-premium-missing"
+    ]
+  },
+  "calculate-ceding-commission": {
+    "digest": "0438447fbde6d8137fd6ca6c02a4345cc6915bc437ded549865e9d4701a41eea",
+    "presets": [
+      "ceding-commission",
+      "ceding-commission-changed",
+      "ceding-commission-missing"
+    ]
+  },
+  "calculate-frequency-severity": {
+    "digest": "1a164edf718b3bb50184ea32258ed516379788f3f664b563b3a9f2bca926270d",
+    "presets": [
+      "frequency-severity",
+      "frequency-severity-changed",
+      "frequency-severity-missing"
+    ]
+  },
+  "calculate-order-uplift": {
+    "digest": "d54b1e088df63ee82839a13e44dd089d431cf3d6824892f1113a0c48cbf15a65",
+    "presets": [
+      "order-uplift",
+      "order-uplift-changed",
+      "order-uplift-missing"
+    ]
+  },
+  "calculate-profit-share": {
+    "digest": "5bc83e3b8979ca86ba04668d19fd029aeb841225980477f4f1418ac3fa6cabbd",
+    "presets": [
+      "profit-share",
+      "profit-share-changed",
+      "profit-share-missing"
+    ]
+  },
+  "calculate-quota-share": {
+    "digest": "d8b2ce2333959671c810193fd25d950a36172216287fc2485f7e2bf2979a5e7d",
+    "presets": [
+      "quota-share",
+      "quota-share-changed",
+      "quota-share-missing"
+    ]
+  },
+  "calculate-rate-on-line": {
+    "digest": "b1780bffb250f0a42e37dfb08d8e875059db0745896cc38e62f4463624f36ffa",
+    "presets": [
+      "rate-on-line",
+      "rate-on-line-changed",
+      "rate-on-line-missing"
+    ]
+  },
+  "calculate-reinstatement-cost": {
+    "digest": "c91118b3d816f3151b912eeeeed8fe83aa626c9a9be45b1662219fda13260695",
+    "presets": [
+      "reinstatement-cost",
+      "reinstatement-cost-changed",
+      "reinstatement-cost-missing"
+    ]
+  },
+  "calculate-sample-expansion": {
+    "digest": "e465182fc77fab85a2234878f6fc1374d20e765deac6199bfb5144353d872a36",
+    "presets": [
+      "sample-expansion",
+      "sample-expansion-changed",
+      "sample-expansion-missing"
+    ]
+  },
+  "calculate-short-rate-return": {
+    "digest": "eef63db024e139ce7c3c69d5f500d53077242ee94fac524d602e1cd2878c4d4f",
+    "presets": [
+      "short-rate-return",
+      "short-rate-return-changed",
+      "short-rate-return-missing"
+    ]
+  },
+  "calculate-sliding-commission": {
+    "digest": "ce8210ac28afd69ef1507587cb3821af80fd26baf276ed0df112e84a0e9d2ef2",
+    "presets": [
+      "sliding-commission",
+      "sliding-commission-changed",
+      "sliding-commission-missing"
+    ]
+  },
+  "calculate-stop-loss": {
+    "digest": "3cfaf975f6aa140f55cf8b62ef81a98af416d8cbf53a214f49e608794089c2e8",
+    "presets": [
+      "stop-loss",
+      "stop-loss-changed",
+      "stop-loss-missing"
+    ]
+  },
+  "calculate-surplus-loss": {
+    "digest": "928e15fea2364ab47541f8a1032cfac36e093c3a53c16fd6b0b1d65c2b7be6db",
+    "presets": [
+      "surplus-loss",
+      "surplus-loss-changed",
+      "surplus-loss-missing"
+    ]
+  },
+  "calculate-tiered-commission": {
+    "digest": "7c82253d65fdcfee07533a4f28c6c199b5247e4db53003ed547e93457790db65",
+    "presets": [
+      "tiered-commission",
+      "tiered-commission-changed",
+      "tiered-commission-missing"
+    ]
+  },
+  "check-attachment-evidence": {
+    "digest": "1f9c95b916c92b78abb60678954b5c55384fdc120ab4b8d3660efb2e21558016",
+    "presets": [
+      "attachment-evidence",
+      "attachment-evidence-changed",
+      "attachment-evidence-missing"
+    ]
+  },
+  "check-binder-capacity": {
+    "digest": "298901e9490d747be936733c53d2e3cc4d6d71e73410539d758bbbee4312cd95",
+    "presets": [
+      "binder-capacity",
+      "binder-capacity-changed",
+      "binder-capacity-missing"
+    ]
+  },
+  "check-cancellation-reversal": {
+    "digest": "4c7ee157fea2c794ee70b7d12181313ad6463aa61cf6a58c2b13806e2ac83f04",
+    "presets": [
+      "cancellation-reversal",
+      "cancellation-reversal-changed",
+      "cancellation-reversal-missing"
+    ]
+  },
+  "check-certificate-limit": {
+    "digest": "c8c7444bd044451db30a0b4b372d161036b6c4a16f2080e208fe08b38603ff4d",
+    "presets": [
+      "certificate-limit",
+      "certificate-limit-changed",
+      "certificate-limit-missing"
+    ]
+  },
+  "check-claims-mandate": {
+    "digest": "86252f03e80dd50fb6a8dcbb48fe09defe5ce8a3c42dba9f2242c60da5ccd897",
+    "presets": [
+      "claims-mandate",
+      "claims-mandate-changed",
+      "claims-mandate-missing"
+    ]
+  },
+  "check-deductible-corridor": {
+    "digest": "22a99a85fbc4043ee2a14f7ce64fdd271737e6f77f504cc34c3c1adaf23c931d",
+    "presets": [
+      "deductible-corridor",
+      "deductible-corridor-changed",
+      "deductible-corridor-missing"
+    ]
+  },
+  "check-flood-sublimit": {
+    "digest": "e917538097d9d61008cf49fd07e4f189d540ffcc1b6d21f2dd1268a3c9632fcd",
+    "presets": [
+      "flood-sublimit",
+      "flood-sublimit-changed",
+      "flood-sublimit-missing"
+    ]
+  },
+  "check-loss-run": {
+    "digest": "e9e86e3dba4afbd826c87d90f1483b977ac28e4286d8a816b456fe91b9d90d87",
+    "presets": [
+      "loss-run",
+      "loss-run-changed",
+      "loss-run-missing"
+    ]
+  },
+  "check-market-concentration": {
+    "digest": "7f3b1861ac157656624dd0f4be9ca1fe8173bef8e41d6151f0bac81d441ca49c",
+    "presets": [
+      "market-concentration",
+      "market-concentration-changed",
+      "market-concentration-missing"
+    ]
+  },
+  "check-named-insureds": {
+    "digest": "0193394a61f33290025449ab0397491190df499bbf0fc0717d7ce3e65ddcee55",
+    "presets": [
+      "named-insureds",
+      "named-insureds-changed",
+      "named-insureds-missing"
+    ]
+  },
+  "check-policy-interval": {
+    "digest": "62da165c126770fdd6ee4e62001772346b0c7d01ba8ba3754ca000693671ff66",
+    "presets": [
+      "policy-interval",
+      "policy-interval-changed",
+      "policy-interval-missing"
+    ]
+  },
+  "check-property-indexation": {
+    "digest": "069ede2b612bec6cc623ab55659d1abb884f9efdeceba405d7fa6f3ab073b894",
+    "presets": [
+      "property-indexation",
+      "property-indexation-changed",
+      "property-indexation-missing"
+    ]
+  },
+  "check-reporting-cadence": {
+    "digest": "90a32fbc7afa32cc1da499b80ab172fa28aad8eb9a7b9d66600831daa3ec49c7",
+    "presets": [
+      "reporting-cadence",
+      "reporting-cadence-changed",
+      "reporting-cadence-missing"
+    ]
+  },
+  "check-retroactive-date": {
+    "digest": "159acef556a1d153093a17b0d44259d04ae5818bbcdc5826b56b936a58f5b175",
+    "presets": [
+      "retroactive-date",
+      "retroactive-date-changed",
+      "retroactive-date-missing"
+    ]
+  },
+  "check-risk-attaching": {
+    "digest": "cee39c2f2f8a9205ccd8db975ff76f62b8a86ed72fa9bb63d59626d8e3ff7092",
+    "presets": [
+      "risk-attaching",
+      "risk-attaching-changed",
+      "risk-attaching-missing"
+    ]
+  },
+  "check-risk-authority": {
+    "digest": "1aefe9fae7fbf54668851a1be7e4601c112e6c3972634eb514c3080deb453f96",
+    "presets": [
+      "risk-authority",
+      "risk-authority-changed",
+      "risk-authority-missing"
+    ]
+  },
+  "check-split-periods": {
+    "digest": "733a68dc010e0850d0a0f55437581d559fba1cf524ef332ee8095e11dd09316d",
+    "presets": [
+      "split-periods",
+      "split-periods-changed",
+      "split-periods-missing"
+    ]
+  },
+  "check-tail-period": {
+    "digest": "5f4a2ba7415a104a96458c5aa947b0a036150a19b240163b64238d8801e6f7c5",
+    "presets": [
+      "tail-period",
+      "tail-period-changed",
+      "tail-period-missing"
+    ]
+  },
+  "check-treaty-notice": {
+    "digest": "5ffcd902664c9da722d4c78c29ba58c968a10ba4107b00e2ac169dca65c397db",
+    "presets": [
+      "treaty-notice",
+      "treaty-notice-changed",
+      "treaty-notice-missing"
+    ]
+  },
+  "compare-aggregate-headroom": {
+    "digest": "21475788191686c17db7906e8e86445b9063a4a4a30ce7ce3a24cd7be8e15e7d",
+    "presets": [
+      "aggregate-headroom",
+      "aggregate-headroom-changed",
+      "aggregate-headroom-missing"
+    ]
+  },
+  "compare-brokerage-bases": {
+    "digest": "04560c0e8c258a1e7f0b660ded55006f93a2140de4f7dd8cc626973e3d619e1b",
+    "presets": [
+      "brokerage-bases",
+      "brokerage-bases-changed",
+      "brokerage-bases-missing"
+    ]
+  },
+  "compare-claim-snapshots": {
+    "digest": "0011deb13c373a906ac76bd11ae6e794e9244f7a39b2f32309f998a09a1ad0da",
+    "presets": [
+      "claim-snapshots",
+      "claim-snapshots-changed",
+      "claim-snapshots-missing"
+    ]
+  },
+  "compare-deductible-options": {
+    "digest": "8130289fb57dfabe5f6cbc74c13007288059dac3a6d1f1ed55d3464804ac122b",
+    "presets": [
+      "deductible-options",
+      "deductible-options-changed",
+      "deductible-options-missing"
+    ]
+  },
+  "compare-sublimit-basis": {
+    "digest": "fa4243c5215a99cb505f0b8eca0df88716f07b124ee1720389aa068dc20244b8",
+    "presets": [
+      "sublimit-basis",
+      "sublimit-basis-changed",
+      "sublimit-basis-missing"
+    ]
+  },
+  "derive-exposure-rate": {
+    "digest": "f94147d58dfcda83c4089973ebd668b460ba303dca00400ff98aa35d75c8dd21",
+    "presets": [
+      "exposure-rate",
+      "exposure-rate-changed",
+      "exposure-rate-missing"
+    ]
+  },
+  "erode-annual-aggregate": {
+    "digest": "84a7e8725102152f2ddbb0d6cb66966d2cd36ef45435103e37c56e072a9d78f1",
+    "presets": [
+      "annual-aggregate",
+      "annual-aggregate-changed",
+      "annual-aggregate-missing"
+    ]
+  },
+  "find-layer-gap": {
+    "digest": "5b6a7cb839d1777bbd78cf314d8f0964e25da927ed63448078c1363cd164ba13",
+    "presets": [
+      "layer-gap",
+      "layer-gap-changed",
+      "layer-gap-missing"
+    ]
+  },
+  "gross-up-net-quote": {
+    "digest": "f4a8782e70719819463c5a22f1e878722e589e01777f53991e536eab6580beee",
+    "presets": [
+      "up-net-quote",
+      "up-net-quote-changed",
+      "up-net-quote-missing"
+    ]
+  },
+  "match-policy-register": {
+    "digest": "e365c4e72ce6309eedd273ce013ea3924855844b6197fc8737d17b6a3bc58462",
+    "presets": [
+      "policy-register",
+      "policy-register-changed",
+      "policy-register-missing"
+    ]
+  },
+  "match-premium-cash": {
+    "digest": "0e1090d3110e1f4e8bfa2728b48c99d0db9530c0ca21897d364c16af704549d1",
+    "presets": [
+      "premium-cash",
+      "premium-cash-changed",
+      "premium-cash-missing"
+    ]
+  },
+  "measure-claims-development": {
+    "digest": "079091694ad3a6fdc3b5e10c8ab2da9f2c5f5ab78c2b299fa297dfe5a0787c4a",
+    "presets": [
+      "claims-development",
+      "claims-development-changed",
+      "claims-development-missing"
+    ]
+  },
+  "measure-coinsurance-penalty": {
+    "digest": "6281009bc498e9c90d9469dc95347795b5240632d96da3b0664c6f09e458c8e4",
+    "presets": [
+      "coinsurance-penalty",
+      "coinsurance-penalty-changed",
+      "coinsurance-penalty-missing"
+    ]
+  },
+  "measure-collateral-gap": {
+    "digest": "ccaeff6482392759f65cc181888467663e00fdc3ef8be6b3616b1632bb8edae4",
+    "presets": [
+      "collateral-gap",
+      "collateral-gap-changed",
+      "collateral-gap-missing"
+    ]
+  },
+  "measure-combined-ratio": {
+    "digest": "6237e99d0252203910982e1d2b6e8233f3ed55669ff448e9cf92ccc2fc58fbbf",
+    "presets": [
+      "combined-ratio",
+      "combined-ratio-changed",
+      "combined-ratio-missing"
+    ]
+  },
+  "measure-data-defects": {
+    "digest": "04cd8eda5a4fa4c4e0424fa86464d14809c6594a7426e82fe11fd883ddc494fc",
+    "presets": [
+      "data-defects",
+      "data-defects-changed",
+      "data-defects-missing"
+    ]
+  },
+  "measure-earned-premium": {
+    "digest": "cb06b9db8c99f593c4a41834b1174e8db61cb4081955200a649837e2525be824",
+    "presets": [
+      "earned-premium",
+      "earned-premium-changed",
+      "earned-premium-missing"
+    ]
+  },
+  "measure-facultative-need": {
+    "digest": "17e93eeee5ff390c3b1415542b176f548ef4bafa24b57479d8d8fb014188c501",
+    "presets": [
+      "facultative-need",
+      "facultative-need-changed",
+      "facultative-need-missing"
+    ]
+  },
+  "measure-hours-window": {
+    "digest": "009ce924623babfd9152b9b71cdcb213bf018937bbf8f316b3434a1becd2841e",
+    "presets": [
+      "hours-window",
+      "hours-window-changed",
+      "hours-window-missing"
+    ]
+  },
+  "measure-reporting-delay": {
+    "digest": "b6d6fdead79608c4e031479d6d1176fbb8e51b9706813ba879de924c3f0b0932",
+    "presets": [
+      "reporting-delay",
+      "reporting-delay-changed",
+      "reporting-delay-missing"
+    ]
+  },
+  "measure-site-accumulation": {
+    "digest": "553302f75919ee6b582e6c512b9ef265cd56c24a119a38842f57b7eecde16dd7",
+    "presets": [
+      "site-accumulation",
+      "site-accumulation-changed",
+      "site-accumulation-missing"
+    ]
+  },
+  "measure-territory-mix": {
+    "digest": "4590e9346aa6da6c6b939663eedbb3f058411c191d754c22588cbae0392078a2",
+    "presets": [
+      "territory-mix",
+      "territory-mix-changed",
+      "territory-mix-missing"
+    ]
+  },
+  "measure-tower-overlap": {
+    "digest": "b7d889904eb56e8ea20aa3435a79a6bd76c0cb634ad5194251f607b16e931549",
+    "presets": [
+      "tower-overlap",
+      "tower-overlap-changed",
+      "tower-overlap-missing"
+    ]
+  },
+  "model-inuring-order": {
+    "digest": "1b5053da721492a5ee8e8ad4e76a9c8189bf8cdea5486acdcc17e1ab1356e1c5",
+    "presets": [
+      "inuring-order",
+      "inuring-order-changed",
+      "inuring-order-missing"
+    ]
+  },
+  "normalise-rating-base": {
+    "digest": "a72aa3572d90977dd3c3d23592402ebb55434a115172957e0147c6d59ea6d676",
+    "presets": [
+      "rating-base",
+      "rating-base-changed",
+      "rating-base-missing"
+    ]
+  },
+  "reconcile-binder-fees": {
+    "digest": "35824a230767ff727e5d6aae276a78401275865086bf351d1767f31ff62715dd",
+    "presets": [
+      "binder-fees",
+      "binder-fees-changed",
+      "binder-fees-missing"
+    ]
+  },
+  "reconcile-carrier-remittance": {
+    "digest": "47e2730aeaf0b63eadd638b6219e808f97e5e8e32da4b552e5aa16b903209291",
+    "presets": [
+      "carrier-remittance",
+      "carrier-remittance-changed",
+      "carrier-remittance-missing"
+    ]
+  },
+  "reconcile-claims-count": {
+    "digest": "5a439a6e2a273c0dcb8daaa5d90a7bcc2f51f0c884801ecdf3a0e1d8db9e28c7",
+    "presets": [
+      "claims-count",
+      "claims-count-changed",
+      "claims-count-missing"
+    ]
+  },
+  "reconcile-claims-fund": {
+    "digest": "543f048e60bd08aed07276b896cb1f076b30cbc916f56c3303d4df763a0d84fd",
+    "presets": [
+      "claims-fund",
+      "claims-fund-changed",
+      "claims-fund-missing"
+    ]
+  },
+  "reconcile-client-invoice": {
+    "digest": "096283202177f01582537d5b8abaa2e2c7bc3832b6c052803102d76c5b105d81",
+    "presets": [
+      "client-invoice",
+      "client-invoice-changed",
+      "client-invoice-missing"
+    ]
+  },
+  "reconcile-commutation": {
+    "digest": "a53bbf71252bc2465e1f72443fcb17534cf208af7d44333750d49f04f4025ec2",
+    "presets": [
+      "commutation",
+      "commutation-changed",
+      "commutation-missing"
+    ]
+  },
+  "reconcile-funds-withheld": {
+    "digest": "135bfabddb86490eec6e36b1f36868ed45508bd23c826226e147274bdffead7b",
+    "presets": [
+      "funds-withheld",
+      "funds-withheld-changed",
+      "funds-withheld-missing"
+    ]
+  },
+  "reconcile-premium-audit": {
+    "digest": "dd69c42f827ad12065dbf05fd7088193fe380124a8ca17fdb1eb6ab93d31ab3e",
+    "presets": [
+      "premium-audit",
+      "premium-audit-changed",
+      "premium-audit-missing"
+    ]
+  },
+  "reconcile-premium-finance": {
+    "digest": "44346d718ec1c54444e3f57cb94d85bd96969ee293c8389a2c2c4278f4e11eec",
+    "presets": [
+      "premium-finance",
+      "premium-finance-changed",
+      "premium-finance-missing"
+    ]
+  },
+  "reconcile-salvage": {
+    "digest": "090bfca7566778775ba7f6733b59fe1760655e4f90386dd8c0bb2bb50464f7d8",
+    "presets": [
+      "salvage",
+      "salvage-changed",
+      "salvage-missing"
+    ]
+  },
+  "reconcile-signed-lines": {
+    "digest": "75a69137bdda1886bb95e493898fb63fa5a2cc2f76141e8e1dc94766df912075",
+    "presets": [
+      "signed-lines",
+      "signed-lines-changed",
+      "signed-lines-missing"
+    ]
+  },
+  "reconcile-treaty-cash-call": {
+    "digest": "ff89f3e1d85e948d7d5334a1a6c2f7b4831e65f3c52fbbb523c60d6ef89a3ca5",
+    "presets": [
+      "treaty-cash-call",
+      "treaty-cash-call-changed",
+      "treaty-cash-call-missing"
+    ]
+  },
+  "review-waiting-period": {
+    "digest": "768eef79fe54cdbcda7442737e7e5a781dcfc5a5604cc9afc4e4e11394b5b474",
+    "presets": [
+      "waiting-period",
+      "waiting-period-changed",
+      "waiting-period-missing"
+    ]
+  },
+  "scale-written-lines": {
+    "digest": "3d32fe124da42b59cdb71dca589f724bb951a268ca993f2b99f70f4558993a90",
+    "presets": [
+      "written-lines",
+      "written-lines-changed",
+      "written-lines-missing"
+    ]
+  },
+  "size-surplus-treaty": {
+    "digest": "717179b4167a0536883227cf26e973b6e23c154eeff7af19a05584accce0ded7",
+    "presets": [
+      "surplus-treaty",
+      "surplus-treaty-changed",
+      "surplus-treaty-missing"
+    ]
+  },
+  "test-delegated-line": {
+    "digest": "21e0d141aa07232bae558419ddf58edee92c68a787cc4a8f0c6ddb36901a01b5",
+    "presets": [
+      "delegated-line",
+      "delegated-line-changed",
+      "delegated-line-missing"
+    ]
+  },
+  "track-reinstatement-balance": {
+    "digest": "6fafde20c7e6c4518b38d63ba97ce83cc0a0432907e0947e20537e762f96b6ef",
+    "presets": [
+      "reinstatement-balance",
+      "reinstatement-balance-changed",
+      "reinstatement-balance-missing"
+    ]
+  },
+  "track-subjectivities": {
+    "digest": "f5779c008139d1f3e69570f7461f01634ed85a1de39b8c4d78ffb55c0f93e094",
+    "presets": [
+      "subjectivities",
+      "subjectivities-changed",
+      "subjectivities-missing"
+    ]
+  }
+}

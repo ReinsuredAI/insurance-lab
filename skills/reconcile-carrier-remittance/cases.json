@@ -1,0 +1,62 @@
+{
+  "carrier-remittance": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cancellations": 400000,
+      "commission_pct": 2000,
+      "fee": 150000,
+      "gross": 8400000,
+      "reported_net": 6200000
+    },
+    "input_units": {
+      "cancellations": "GBP minor",
+      "commission_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor",
+      "reported_net": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-carrier-remittance",
+    "variation": "Original case"
+  },
+  "carrier-remittance-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cancellations": 400000,
+      "commission_pct": 2000,
+      "fee": 150000,
+      "gross": 8400000,
+      "reported_net": 6250000
+    },
+    "input_units": {
+      "cancellations": "GBP minor",
+      "commission_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor",
+      "reported_net": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-carrier-remittance",
+    "variation": "Change reported net only"
+  },
+  "carrier-remittance-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cancellations": 400000,
+      "commission_pct": 2000,
+      "fee": 150000,
+      "gross": 8400000,
+      "reported_net": null
+    },
+    "input_units": {
+      "cancellations": "GBP minor",
+      "commission_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor",
+      "reported_net": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-carrier-remittance",
+    "variation": "Withhold reported net"
+  }
+}

@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Fictional source records,1,Source,R1
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Fictional source records,1,Field,layer recovery
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Fictional source records,1,Value,"£1,000,000"
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Fictional source records,2,Source,R2
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Fictional source records,2,Field,market a
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Fictional source records,2,Value,45%
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Fictional source records,3,Source,R3
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Fictional source records,3,Field,market b
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Fictional source records,3,Value,50%
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,1,Step,allocation a
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,1,Rule,"part(layer_recovery, market_a)"
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,1,Result,"£450,000"
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,1,Evidence,"R1, R2"
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,2,Step,allocation b
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,2,Rule,"part(layer_recovery, market_b)"
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,2,Result,"£500,000"
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,2,Evidence,"R1, R3"
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,3,Step,unallocated
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,3,Rule,layer_recovery - allocation_a - allocation_b
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,3,Result,"£50,000"
+allocate-subscription-recovery,1.0.1,subscription-recovery,complete,Calculation trace,3,Evidence,"R1, R2, R3"

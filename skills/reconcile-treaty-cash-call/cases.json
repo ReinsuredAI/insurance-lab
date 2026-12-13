@@ -1,0 +1,56 @@
+{
+  "treaty-cash-call": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "advanced": 15000000,
+      "cession_pct": 5000,
+      "paid_loss": 120000000,
+      "trigger": 30000000
+    },
+    "input_units": {
+      "advanced": "GBP minor",
+      "cession_pct": "basis points",
+      "paid_loss": "GBP minor",
+      "trigger": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-treaty-cash-call",
+    "variation": "Original case"
+  },
+  "treaty-cash-call-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "advanced": 35000000,
+      "cession_pct": 5000,
+      "paid_loss": 120000000,
+      "trigger": 30000000
+    },
+    "input_units": {
+      "advanced": "GBP minor",
+      "cession_pct": "basis points",
+      "paid_loss": "GBP minor",
+      "trigger": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-treaty-cash-call",
+    "variation": "Change advanced only"
+  },
+  "treaty-cash-call-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "advanced": null,
+      "cession_pct": 5000,
+      "paid_loss": 120000000,
+      "trigger": 30000000
+    },
+    "input_units": {
+      "advanced": "GBP minor",
+      "cession_pct": "basis points",
+      "paid_loss": "GBP minor",
+      "trigger": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-treaty-cash-call",
+    "variation": "Withhold advanced"
+  }
+}

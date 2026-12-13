@@ -1,0 +1,18 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+measure-earned-premium,1.0.1,earned-premium,complete,Fictional source records,1,Source,R1
+measure-earned-premium,1.0.1,earned-premium,complete,Fictional source records,1,Field,written
+measure-earned-premium,1.0.1,earned-premium,complete,Fictional source records,1,Value,"£36,500"
+measure-earned-premium,1.0.1,earned-premium,complete,Fictional source records,2,Source,R2
+measure-earned-premium,1.0.1,earned-premium,complete,Fictional source records,2,Field,term days
+measure-earned-premium,1.0.1,earned-premium,complete,Fictional source records,2,Value,365
+measure-earned-premium,1.0.1,earned-premium,complete,Fictional source records,3,Source,R3
+measure-earned-premium,1.0.1,earned-premium,complete,Fictional source records,3,Field,earned days
+measure-earned-premium,1.0.1,earned-premium,complete,Fictional source records,3,Value,100
+measure-earned-premium,1.0.1,earned-premium,complete,Calculation trace,1,Step,unexpired days
+measure-earned-premium,1.0.1,earned-premium,complete,Calculation trace,1,Rule,term_days - earned_days
+measure-earned-premium,1.0.1,earned-premium,complete,Calculation trace,1,Result,265
+measure-earned-premium,1.0.1,earned-premium,complete,Calculation trace,1,Evidence,"R2, R3"
+measure-earned-premium,1.0.1,earned-premium,complete,Calculation trace,2,Step,unearned
+measure-earned-premium,1.0.1,earned-premium,complete,Calculation trace,2,Rule,"pro(written, unexpired_days, term_days)"
+measure-earned-premium,1.0.1,earned-premium,complete,Calculation trace,2,Result,"£26,500"
+measure-earned-premium,1.0.1,earned-premium,complete,Calculation trace,2,Evidence,"R1, R2, R3"

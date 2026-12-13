@@ -1,0 +1,35 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,1,Source,R1
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,1,Field,indemnity
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,1,Value,"£40,000"
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,2,Source,R2
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,2,Field,expense
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,2,Value,"£8,500"
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,3,Source,R3
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,3,Field,reserve
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,3,Value,"£6,000"
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,4,Source,R4
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,4,Field,mandate
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,4,Value,"£50,000"
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,5,Source,R5
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,5,Field,latest payment
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,5,Value,"£18,000"
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,6,Source,R6
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,6,Field,single cap
+check-claims-mandate,1.0.1,claims-mandate,complete,Fictional source records,6,Value,"£15,000"
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,1,Step,incurred
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,1,Rule,indemnity + expense + reserve
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,1,Result,"£54,500"
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,1,Evidence,"R1, R2, R3"
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,2,Step,above mandate
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,2,Rule,"max(0, incurred - mandate)"
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,2,Result,"£4,500"
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,2,Evidence,"R1, R2, R3, R4"
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,3,Step,above payment
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,3,Rule,"max(0, latest_payment - single_cap)"
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,3,Result,"£3,000"
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,3,Evidence,"R5, R6"
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,4,Step,exceptions
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,4,Rule,int(above_mandate > 0) + int(above_payment > 0)
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,4,Result,2
+check-claims-mandate,1.0.1,claims-mandate,complete,Calculation trace,4,Evidence,"R1, R2, R3, R4, R5, R6"

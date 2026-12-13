@@ -1,0 +1,316 @@
+{
+  "certificate-limit": {
+    "assumptions": "The endorsement narrows the relevant limit. A certificate cannot create coverage. Never issue or amend a certificate from this check.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "evidenced",
+        "formula": "min(policy_limit, endorsement_cap)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 350000000
+      },
+      {
+        "field": "unsupported",
+        "formula": "max(0, requested - evidenced)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 150000000
+      }
+    ],
+    "headline": "unsupported = £1,500,000",
+    "input": {
+      "endorsement_cap": 350000000,
+      "policy_limit": 600000000,
+      "requested": 500000000
+    },
+    "input_units": {
+      "endorsement_cap": "GBP minor",
+      "policy_limit": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "certificate-limit",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "requested",
+            "£5,000,000"
+          ],
+          [
+            "R2",
+            "policy limit",
+            "£6,000,000"
+          ],
+          [
+            "R3",
+            "endorsement cap",
+            "£3,500,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "evidenced",
+            "min(policy_limit, endorsement_cap)",
+            "£3,500,000",
+            "R2, R3"
+          ],
+          [
+            "unsupported",
+            "max(0, requested - evidenced)",
+            "£1,500,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-certificate-limit",
+    "variation": "Original case"
+  },
+  "certificate-limit-changed": {
+    "assumptions": "The endorsement narrows the relevant limit. A certificate cannot create coverage. Never issue or amend a certificate from this check.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "evidenced",
+        "formula": "min(policy_limit, endorsement_cap)",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 500000000
+      },
+      {
+        "field": "unsupported",
+        "formula": "max(0, requested - evidenced)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "unsupported = £0",
+    "input": {
+      "endorsement_cap": 500000000,
+      "policy_limit": 600000000,
+      "requested": 500000000
+    },
+    "input_units": {
+      "endorsement_cap": "GBP minor",
+      "policy_limit": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "certificate-limit-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "requested",
+            "£5,000,000"
+          ],
+          [
+            "R2",
+            "policy limit",
+            "£6,000,000"
+          ],
+          [
+            "R3",
+            "endorsement cap",
+            "£5,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "evidenced",
+            "min(policy_limit, endorsement_cap)",
+            "£5,000,000",
+            "R2, R3"
+          ],
+          [
+            "unsupported",
+            "max(0, requested - evidenced)",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-certificate-limit",
+    "variation": "Change endorsement cap only"
+  },
+  "certificate-limit-missing": {
+    "assumptions": "The endorsement narrows the relevant limit. A certificate cannot create coverage. Never issue or amend a certificate from this check.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "endorsement_cap"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "evidenced",
+        "formula": "min(policy_limit, endorsement_cap)",
+        "reason": "Confirm endorsement cap in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "unsupported",
+        "formula": "max(0, requested - evidenced)",
+        "reason": "Confirm endorsement cap in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm endorsement cap in R3 before calculating.",
+    "input": {
+      "endorsement_cap": null,
+      "policy_limit": 600000000,
+      "requested": 500000000
+    },
+    "input_units": {
+      "endorsement_cap": "GBP minor",
+      "policy_limit": "GBP minor",
+      "requested": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "certificate-limit-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "requested",
+            "£5,000,000"
+          ],
+          [
+            "R2",
+            "policy limit",
+            "£6,000,000"
+          ],
+          [
+            "R3",
+            "endorsement cap",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "evidenced",
+            "min(policy_limit, endorsement_cap)",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "unsupported",
+            "max(0, requested - evidenced)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-certificate-limit",
+    "variation": "Withhold endorsement cap"
+  }
+}

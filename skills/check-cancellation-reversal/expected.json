@@ -1,0 +1,370 @@
+{
+  "cancellation-reversal": {
+    "assumptions": "Both adjustments reference the same policy movement. Keep cancellation negative and do not treat the reinstatement as new business.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "net_change",
+        "formula": "cancellation + reinstatement",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": -30000
+      },
+      {
+        "field": "revised_premium",
+        "formula": "original + net_change",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1170000
+      },
+      {
+        "field": "unreversed",
+        "formula": "original - revised_premium",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 30000
+      }
+    ],
+    "headline": "unreversed = £300",
+    "input": {
+      "cancellation": -420000,
+      "original": 1200000,
+      "reinstatement": 390000
+    },
+    "input_units": {
+      "cancellation": "GBP minor",
+      "original": "GBP minor",
+      "reinstatement": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "cancellation-reversal",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "original",
+            "£12,000"
+          ],
+          [
+            "R2",
+            "cancellation",
+            "−£4,200"
+          ],
+          [
+            "R3",
+            "reinstatement",
+            "£3,900"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "net change",
+            "cancellation + reinstatement",
+            "−£300",
+            "R2, R3"
+          ],
+          [
+            "revised premium",
+            "original + net_change",
+            "£11,700",
+            "R1, R2, R3"
+          ],
+          [
+            "unreversed",
+            "original - revised_premium",
+            "£300",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-cancellation-reversal",
+    "variation": "Original case"
+  },
+  "cancellation-reversal-changed": {
+    "assumptions": "Both adjustments reference the same policy movement. Keep cancellation negative and do not treat the reinstatement as new business.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "net_change",
+        "formula": "cancellation + reinstatement",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "revised_premium",
+        "formula": "original + net_change",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      },
+      {
+        "field": "unreversed",
+        "formula": "original - revised_premium",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "unreversed = £0",
+    "input": {
+      "cancellation": -420000,
+      "original": 1200000,
+      "reinstatement": 420000
+    },
+    "input_units": {
+      "cancellation": "GBP minor",
+      "original": "GBP minor",
+      "reinstatement": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "cancellation-reversal-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "original",
+            "£12,000"
+          ],
+          [
+            "R2",
+            "cancellation",
+            "−£4,200"
+          ],
+          [
+            "R3",
+            "reinstatement",
+            "£4,200"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "net change",
+            "cancellation + reinstatement",
+            "£0",
+            "R2, R3"
+          ],
+          [
+            "revised premium",
+            "original + net_change",
+            "£12,000",
+            "R1, R2, R3"
+          ],
+          [
+            "unreversed",
+            "original - revised_premium",
+            "£0",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-cancellation-reversal",
+    "variation": "Change reinstatement only"
+  },
+  "cancellation-reversal-missing": {
+    "assumptions": "Both adjustments reference the same policy movement. Keep cancellation negative and do not treat the reinstatement as new business.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "reinstatement"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "net_change",
+        "formula": "cancellation + reinstatement",
+        "reason": "Confirm reinstatement in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "revised_premium",
+        "formula": "original + net_change",
+        "reason": "Confirm reinstatement in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "unreversed",
+        "formula": "original - revised_premium",
+        "reason": "Confirm reinstatement in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm reinstatement in R3 before calculating.",
+    "input": {
+      "cancellation": -420000,
+      "original": 1200000,
+      "reinstatement": null
+    },
+    "input_units": {
+      "cancellation": "GBP minor",
+      "original": "GBP minor",
+      "reinstatement": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "cancellation-reversal-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "original",
+            "£12,000"
+          ],
+          [
+            "R2",
+            "cancellation",
+            "−£4,200"
+          ],
+          [
+            "R3",
+            "reinstatement",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "net change",
+            "cancellation + reinstatement",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "revised premium",
+            "original + net_change",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "unreversed",
+            "original - revised_premium",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-cancellation-reversal",
+    "variation": "Withhold reinstatement"
+  }
+}

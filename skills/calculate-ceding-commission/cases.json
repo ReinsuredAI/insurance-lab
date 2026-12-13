@@ -1,0 +1,50 @@
+{
+  "ceding-commission": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "ceded_return": -1000000,
+      "ceded_written": 5000000,
+      "commission_pct": 2500
+    },
+    "input_units": {
+      "ceded_return": "GBP minor",
+      "ceded_written": "GBP minor",
+      "commission_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-ceding-commission",
+    "variation": "Original case"
+  },
+  "ceding-commission-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "ceded_return": -1000000,
+      "ceded_written": 5000000,
+      "commission_pct": 0
+    },
+    "input_units": {
+      "ceded_return": "GBP minor",
+      "ceded_written": "GBP minor",
+      "commission_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-ceding-commission",
+    "variation": "Change commission pct only"
+  },
+  "ceding-commission-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "ceded_return": -1000000,
+      "ceded_written": 5000000,
+      "commission_pct": null
+    },
+    "input_units": {
+      "ceded_return": "GBP minor",
+      "ceded_written": "GBP minor",
+      "commission_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "calculate-ceding-commission",
+    "variation": "Withhold commission pct"
+  }
+}

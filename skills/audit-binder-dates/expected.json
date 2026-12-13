@@ -1,0 +1,391 @@
+{
+  "binder-dates": {
+    "assumptions": "Day numbers share a common origin. A policy incepting before expiry can still overrun the agreed run-off. Do not cancel a policy.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "last_permitted",
+        "formula": "binder_end + runoff_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 270
+      },
+      {
+        "field": "policy_end",
+        "formula": "policy_start + duration_days",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 285
+      },
+      {
+        "field": "outside_days",
+        "formula": "max(0, policy_end - last_permitted)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 15
+      }
+    ],
+    "headline": "outside days = 15",
+    "input": {
+      "binder_end": 180,
+      "duration_days": 120,
+      "policy_start": 165,
+      "runoff_days": 90
+    },
+    "input_units": {
+      "binder_end": "count",
+      "duration_days": "count",
+      "policy_start": "count",
+      "runoff_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "binder-dates",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "binder end",
+            "180"
+          ],
+          [
+            "R2",
+            "runoff days",
+            "90"
+          ],
+          [
+            "R3",
+            "policy start",
+            "165"
+          ],
+          [
+            "R4",
+            "duration days",
+            "120"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "last permitted",
+            "binder_end + runoff_days",
+            "270",
+            "R1, R2"
+          ],
+          [
+            "policy end",
+            "policy_start + duration_days",
+            "285",
+            "R3, R4"
+          ],
+          [
+            "outside days",
+            "max(0, policy_end - last_permitted)",
+            "15",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-binder-dates",
+    "variation": "Original case"
+  },
+  "binder-dates-changed": {
+    "assumptions": "Day numbers share a common origin. A policy incepting before expiry can still overrun the agreed run-off. Do not cancel a policy.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "last_permitted",
+        "formula": "binder_end + runoff_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 270
+      },
+      {
+        "field": "policy_end",
+        "formula": "policy_start + duration_days",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 270
+      },
+      {
+        "field": "outside_days",
+        "formula": "max(0, policy_end - last_permitted)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "outside days = 0",
+    "input": {
+      "binder_end": 180,
+      "duration_days": 105,
+      "policy_start": 165,
+      "runoff_days": 90
+    },
+    "input_units": {
+      "binder_end": "count",
+      "duration_days": "count",
+      "policy_start": "count",
+      "runoff_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "binder-dates-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "binder end",
+            "180"
+          ],
+          [
+            "R2",
+            "runoff days",
+            "90"
+          ],
+          [
+            "R3",
+            "policy start",
+            "165"
+          ],
+          [
+            "R4",
+            "duration days",
+            "105"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "last permitted",
+            "binder_end + runoff_days",
+            "270",
+            "R1, R2"
+          ],
+          [
+            "policy end",
+            "policy_start + duration_days",
+            "270",
+            "R3, R4"
+          ],
+          [
+            "outside days",
+            "max(0, policy_end - last_permitted)",
+            "0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-binder-dates",
+    "variation": "Change duration days only"
+  },
+  "binder-dates-missing": {
+    "assumptions": "Day numbers share a common origin. A policy incepting before expiry can still overrun the agreed run-off. Do not cancel a policy.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "duration_days"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "last_permitted",
+        "formula": "binder_end + runoff_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 270
+      },
+      {
+        "field": "policy_end",
+        "formula": "policy_start + duration_days",
+        "reason": "Confirm duration days in R4 before calculating.",
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      },
+      {
+        "field": "outside_days",
+        "formula": "max(0, policy_end - last_permitted)",
+        "reason": "Confirm duration days in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm duration days in R4 before calculating.",
+    "input": {
+      "binder_end": 180,
+      "duration_days": null,
+      "policy_start": 165,
+      "runoff_days": 90
+    },
+    "input_units": {
+      "binder_end": "count",
+      "duration_days": "count",
+      "policy_start": "count",
+      "runoff_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "binder-dates-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "binder end",
+            "180"
+          ],
+          [
+            "R2",
+            "runoff days",
+            "90"
+          ],
+          [
+            "R3",
+            "policy start",
+            "165"
+          ],
+          [
+            "R4",
+            "duration days",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "last permitted",
+            "binder_end + runoff_days",
+            "270",
+            "R1, R2"
+          ],
+          [
+            "policy end",
+            "policy_start + duration_days",
+            "Withheld",
+            "R3, R4"
+          ],
+          [
+            "outside days",
+            "max(0, policy_end - last_permitted)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-binder-dates",
+    "variation": "Withhold duration days"
+  }
+}

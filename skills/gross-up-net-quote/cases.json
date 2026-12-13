@@ -1,0 +1,44 @@
+{
+  "up-net-quote": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "brokerage_pct": 1500,
+      "market_net": 8500000
+    },
+    "input_units": {
+      "brokerage_pct": "basis points",
+      "market_net": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "gross-up-net-quote",
+    "variation": "Original case"
+  },
+  "up-net-quote-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "brokerage_pct": 0,
+      "market_net": 8500000
+    },
+    "input_units": {
+      "brokerage_pct": "basis points",
+      "market_net": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "gross-up-net-quote",
+    "variation": "Change brokerage pct only"
+  },
+  "up-net-quote-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "brokerage_pct": null,
+      "market_net": 8500000
+    },
+    "input_units": {
+      "brokerage_pct": "basis points",
+      "market_net": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "gross-up-net-quote",
+    "variation": "Withhold brokerage pct"
+  }
+}

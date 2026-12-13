@@ -1,0 +1,56 @@
+{
+  "order-uplift": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "available_extra": 150000000,
+      "new_order": 9000,
+      "old_order": 7000,
+      "programme": 2000000000
+    },
+    "input_units": {
+      "available_extra": "GBP minor",
+      "new_order": "basis points",
+      "old_order": "basis points",
+      "programme": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-order-uplift",
+    "variation": "Original case"
+  },
+  "order-uplift-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "available_extra": 150000000,
+      "new_order": 7000,
+      "old_order": 7000,
+      "programme": 2000000000
+    },
+    "input_units": {
+      "available_extra": "GBP minor",
+      "new_order": "basis points",
+      "old_order": "basis points",
+      "programme": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-order-uplift",
+    "variation": "Change new order only"
+  },
+  "order-uplift-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "available_extra": 150000000,
+      "new_order": null,
+      "old_order": 7000,
+      "programme": 2000000000
+    },
+    "input_units": {
+      "available_extra": "GBP minor",
+      "new_order": "basis points",
+      "old_order": "basis points",
+      "programme": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-order-uplift",
+    "variation": "Withhold new order"
+  }
+}

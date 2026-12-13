@@ -1,0 +1,96 @@
+Can the adjuster's loss run tie if a closed claim has zero reserves but still shows payments?
+The warehouse totals disagree. Can you add buildings, equipment and stock without losing a class?
+Is the insured amount enough to avoid a coinsurance reduction on a partial loss?
+Can you bridge lost turnover to the interruption amount after savings and extra expense?
+How many days of downtime remain after the time excess and what do they cost?
+Would the full loss qualify under a franchise with a strict trigger?
+Where does the percentage excess land between the minimum and maximum?
+How much of this flood claim can fit under the depleted peril limit?
+Would replacing a warehouse push the concentration above the zone ceiling?
+Does a facultative credit bring the net line inside the underwriter's authority?
+What does the payroll declaration do to the original deposit after applying the premium floor?
+Back out the policy fee and give me the price per thousand of exposure.
+How much premium still relates to the unexpired part of the policy?
+How much cash would remain after retaining the short-rate charge?
+After revised ultimate and cumulative payments, how much case reserve was released?
+How much of the paid loss is left once we net salvage costs and third-party recoveries?
+How much indemnity sits above the cap after defence eats into the limit?
+How late was the first report compared to the internal notification target?
+What do the count and incurred amount imply for claim cost per insured year?
+Do loss and expense ratios together exceed the earned premium?
+How much is late if we strip out invoices that are not due yet?
+How far does the building limit move with the new index reading?
+Project the younger cohort using the observed age-to-age factor.
+Do the reopened and closed counts explain the ending claim inventory?
+The lead signed less than it wrote. What slice of the placement is unfilled?
+How should we scale the followers while leaving the protected lead untouched?
+Can you weight two full layer prices by the shares each market took?
+Is there a vertical hole between the top of the first layer and the next attachment?
+What stretch of the tower is included in two different layers?
+Will the market quote expire before the requested bind date?
+Which count still needs pre-bind evidence after formal waivers?
+How many historical days disappear under the revised retro date?
+How many losses would erase the saving from accepting a larger deductible?
+How much cheaper is the new premium if we hold turnover constant?
+Does replacing embedded brokerage with a flat fee change the client bill?
+What gross amount leaves the market its requested net after brokerage?
+Is the certificate request above the endorsed policy cap?
+Do the cover periods meet once we convert local hours to the same offset?
+How much extra premium applies to the increase for the rest of this term?
+How concentrated is this placement once we combine related carriers?
+What difference is entirely attributable to the agreed currency conversion?
+Can the unused programme aggregate accommodate another project?
+How much do the instalments and setup charge add to the cash premium?
+Does the notification date fall outside the extended reporting period?
+Can the fee, charge and credit explain the total broker invoice?
+How many subsidiaries remain unmatched after deduplicating the entity schedule?
+What extra market capacity do we still need to expand the order?
+Does a blanket limit make a difference when most damage is at one location?
+Will this month's net writings breach the annual binder capacity?
+Does the class-specific line cap bite before the general binder maximum?
+How long would the policy run beyond the binder's permitted run-off?
+Which count of live policies is absent from the risk bordereau after removing movements?
+Are any endorsement numbers skipped once repeated revisions are removed?
+Was the cancelled premium fully reinstated by the later adjustment?
+Do rounding differences leave a penny to allocate across the capacity panel?
+Can you explain the carrier remittance after fee and commission deductions?
+How much of this book actually earns the upper commission band?
+How much profit commission survives the deficit brought forward?
+What commission is reversible on a partial premium refund?
+How much of the cash batch still lacks a matching premium reference?
+What is the balance aged more than thirty days?
+Do the current accepted returns cover every expected reporting month?
+How many referral files are missing either rationale or sign-off?
+How much domestic volume would bring the overseas mix back inside target?
+How much replenishment would bring the claims float back to target?
+Which claims handling limits fail when we check the whole loss and the latest payment?
+Can we split the claims movement between reserve changes and payments?
+How much of the stated charge comes from including exempt business by mistake?
+How much earned premium belongs in the next reporting period?
+What percentage of rows are affected if some fail two data checks?
+What fee adjustment follows from the annual service minimum?
+Should our audit sample grow based on the observed breach count?
+What premium stays with the cedent once we exclude the fixed charge from quota share?
+What is net ceded premium after returns and ceding commission?
+Can four surplus lines accommodate the whole amount beyond retention?
+How much of a partial claim follows the original surplus cession ratio?
+What facultative gap is left after a documented special acceptance?
+How much do we recover if the retention resets separately on each insured risk?
+How much otherwise eligible recovery is blocked by the exhausted annual limit?
+What part of this loss batch crosses the cumulative annual deductible?
+Where do annual losses fall between the two stop loss ratio points?
+Price a paid reinstatement for the restored amount and the time still to run.
+What portion of the exhausted limit can we still reinstate?
+How does the excess recovery move if proportional cover inures first?
+Which of the two 72-hour windows captures more eligible loss?
+What part of the recovery lacks a signed market allocation?
+What is the full qualifying cash call balance after advances?
+Roll forward the funds withheld balance including interest and releases.
+How much of the security requirement remains unmet after the haircut?
+What does the annual layer cost as a percentage of full capacity?
+How does the final declaration change the minimum and deposit balance?
+How many commission points does this loss ratio move under the sliding scale?
+Is the expected ultimate above the internal treaty reporting trigger?
+How far is the lump sum from the assumed discounted settlement balance?
+Does the allocated treaty year change if we look at inception rather than loss date?
+How much is still outstanding after recovery receipts and write-offs?

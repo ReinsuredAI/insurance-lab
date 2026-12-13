@@ -1,0 +1,394 @@
+{
+  "site-accumulation": {
+    "assumptions": "The old site is inside the zone total. Remove it once before adding the replacement. Confirm geocodes before grouping actual sites.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "other_sites",
+        "formula": "current_zone - expiring_site",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 310000000
+      },
+      {
+        "field": "projected",
+        "formula": "other_sites + replacement_site",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 460000000
+      },
+      {
+        "field": "excess",
+        "formula": "max(0, projected - zone_cap)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 60000000
+      }
+    ],
+    "headline": "excess = £600,000",
+    "input": {
+      "current_zone": 390000000,
+      "expiring_site": 80000000,
+      "replacement_site": 150000000,
+      "zone_cap": 400000000
+    },
+    "input_units": {
+      "current_zone": "GBP minor",
+      "expiring_site": "GBP minor",
+      "replacement_site": "GBP minor",
+      "zone_cap": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "site-accumulation",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "current zone",
+            "£3,900,000"
+          ],
+          [
+            "R2",
+            "expiring site",
+            "£800,000"
+          ],
+          [
+            "R3",
+            "replacement site",
+            "£1,500,000"
+          ],
+          [
+            "R4",
+            "zone cap",
+            "£4,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "other sites",
+            "current_zone - expiring_site",
+            "£3,100,000",
+            "R1, R2"
+          ],
+          [
+            "projected",
+            "other_sites + replacement_site",
+            "£4,600,000",
+            "R1, R2, R3"
+          ],
+          [
+            "excess",
+            "max(0, projected - zone_cap)",
+            "£600,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-site-accumulation",
+    "variation": "Original case"
+  },
+  "site-accumulation-changed": {
+    "assumptions": "The old site is inside the zone total. Remove it once before adding the replacement. Confirm geocodes before grouping actual sites.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "other_sites",
+        "formula": "current_zone - expiring_site",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 310000000
+      },
+      {
+        "field": "projected",
+        "formula": "other_sites + replacement_site",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 400000000
+      },
+      {
+        "field": "excess",
+        "formula": "max(0, projected - zone_cap)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "excess = £0",
+    "input": {
+      "current_zone": 390000000,
+      "expiring_site": 80000000,
+      "replacement_site": 90000000,
+      "zone_cap": 400000000
+    },
+    "input_units": {
+      "current_zone": "GBP minor",
+      "expiring_site": "GBP minor",
+      "replacement_site": "GBP minor",
+      "zone_cap": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "site-accumulation-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "current zone",
+            "£3,900,000"
+          ],
+          [
+            "R2",
+            "expiring site",
+            "£800,000"
+          ],
+          [
+            "R3",
+            "replacement site",
+            "£900,000"
+          ],
+          [
+            "R4",
+            "zone cap",
+            "£4,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "other sites",
+            "current_zone - expiring_site",
+            "£3,100,000",
+            "R1, R2"
+          ],
+          [
+            "projected",
+            "other_sites + replacement_site",
+            "£4,000,000",
+            "R1, R2, R3"
+          ],
+          [
+            "excess",
+            "max(0, projected - zone_cap)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-site-accumulation",
+    "variation": "Change replacement site only"
+  },
+  "site-accumulation-missing": {
+    "assumptions": "The old site is inside the zone total. Remove it once before adding the replacement. Confirm geocodes before grouping actual sites.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "replacement_site"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "other_sites",
+        "formula": "current_zone - expiring_site",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 310000000
+      },
+      {
+        "field": "projected",
+        "formula": "other_sites + replacement_site",
+        "reason": "Confirm replacement site in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "excess",
+        "formula": "max(0, projected - zone_cap)",
+        "reason": "Confirm replacement site in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm replacement site in R3 before calculating.",
+    "input": {
+      "current_zone": 390000000,
+      "expiring_site": 80000000,
+      "replacement_site": null,
+      "zone_cap": 400000000
+    },
+    "input_units": {
+      "current_zone": "GBP minor",
+      "expiring_site": "GBP minor",
+      "replacement_site": "GBP minor",
+      "zone_cap": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "site-accumulation-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "current zone",
+            "£3,900,000"
+          ],
+          [
+            "R2",
+            "expiring site",
+            "£800,000"
+          ],
+          [
+            "R3",
+            "replacement site",
+            "Missing"
+          ],
+          [
+            "R4",
+            "zone cap",
+            "£4,000,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "other sites",
+            "current_zone - expiring_site",
+            "£3,100,000",
+            "R1, R2"
+          ],
+          [
+            "projected",
+            "other_sites + replacement_site",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "excess",
+            "max(0, projected - zone_cap)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-site-accumulation",
+    "variation": "Withhold replacement site"
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "ceding-commission": {
+    "assumptions": "Use a negative return and a fixed rate on net ceded written premium. Do not combine profit commission or taxes.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "signed",
+        "formula": "ceded_written + ceded_return",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 4000000
+      },
+      {
+        "field": "commission",
+        "formula": "part(signed, commission_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1000000
+      },
+      {
+        "field": "net_ceded",
+        "formula": "signed - commission",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 3000000
+      }
+    ],
+    "headline": "net ceded = £30,000",
+    "input": {
+      "ceded_return": -1000000,
+      "ceded_written": 5000000,
+      "commission_pct": 2500
+    },
+    "input_units": {
+      "ceded_return": "GBP minor",
+      "ceded_written": "GBP minor",
+      "commission_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "ceding-commission",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "ceded written",
+            "£50,000"
+          ],
+          [
+            "R2",
+            "ceded return",
+            "−£10,000"
+          ],
+          [
+            "R3",
+            "commission pct",
+            "25%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "signed",
+            "ceded_written + ceded_return",
+            "£40,000",
+            "R1, R2"
+          ],
+          [
+            "commission",
+            "part(signed, commission_pct)",
+            "£10,000",
+            "R1, R2, R3"
+          ],
+          [
+            "net ceded",
+            "signed - commission",
+            "£30,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-ceding-commission",
+    "variation": "Original case"
+  },
+  "ceding-commission-changed": {
+    "assumptions": "Use a negative return and a fixed rate on net ceded written premium. Do not combine profit commission or taxes.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "signed",
+        "formula": "ceded_written + ceded_return",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 4000000
+      },
+      {
+        "field": "commission",
+        "formula": "part(signed, commission_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "net_ceded",
+        "formula": "signed - commission",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 4000000
+      }
+    ],
+    "headline": "net ceded = £40,000",
+    "input": {
+      "ceded_return": -1000000,
+      "ceded_written": 5000000,
+      "commission_pct": 0
+    },
+    "input_units": {
+      "ceded_return": "GBP minor",
+      "ceded_written": "GBP minor",
+      "commission_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "ceding-commission-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "ceded written",
+            "£50,000"
+          ],
+          [
+            "R2",
+            "ceded return",
+            "−£10,000"
+          ],
+          [
+            "R3",
+            "commission pct",
+            "0%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "signed",
+            "ceded_written + ceded_return",
+            "£40,000",
+            "R1, R2"
+          ],
+          [
+            "commission",
+            "part(signed, commission_pct)",
+            "£0",
+            "R1, R2, R3"
+          ],
+          [
+            "net ceded",
+            "signed - commission",
+            "£40,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-ceding-commission",
+    "variation": "Change commission pct only"
+  },
+  "ceding-commission-missing": {
+    "assumptions": "Use a negative return and a fixed rate on net ceded written premium. Do not combine profit commission or taxes.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "commission_pct"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "signed",
+        "formula": "ceded_written + ceded_return",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 4000000
+      },
+      {
+        "field": "commission",
+        "formula": "part(signed, commission_pct)",
+        "reason": "Confirm commission pct in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "net_ceded",
+        "formula": "signed - commission",
+        "reason": "Confirm commission pct in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm commission pct in R3 before calculating.",
+    "input": {
+      "ceded_return": -1000000,
+      "ceded_written": 5000000,
+      "commission_pct": null
+    },
+    "input_units": {
+      "ceded_return": "GBP minor",
+      "ceded_written": "GBP minor",
+      "commission_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "ceding-commission-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "ceded written",
+            "£50,000"
+          ],
+          [
+            "R2",
+            "ceded return",
+            "−£10,000"
+          ],
+          [
+            "R3",
+            "commission pct",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "signed",
+            "ceded_written + ceded_return",
+            "£40,000",
+            "R1, R2"
+          ],
+          [
+            "commission",
+            "part(signed, commission_pct)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "net ceded",
+            "signed - commission",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-ceding-commission",
+    "variation": "Withhold commission pct"
+  }
+}

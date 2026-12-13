@@ -1,0 +1,62 @@
+{
+  "premium-finance": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cash_price": 1200000,
+      "deposit": 300000,
+      "instalment": 95000,
+      "payments": 10,
+      "setup_fee": 5000
+    },
+    "input_units": {
+      "cash_price": "GBP minor",
+      "deposit": "GBP minor",
+      "instalment": "GBP minor",
+      "payments": "count",
+      "setup_fee": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-premium-finance",
+    "variation": "Original case"
+  },
+  "premium-finance-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cash_price": 1200000,
+      "deposit": 300000,
+      "instalment": 90000,
+      "payments": 10,
+      "setup_fee": 5000
+    },
+    "input_units": {
+      "cash_price": "GBP minor",
+      "deposit": "GBP minor",
+      "instalment": "GBP minor",
+      "payments": "count",
+      "setup_fee": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-premium-finance",
+    "variation": "Change instalment only"
+  },
+  "premium-finance-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "cash_price": 1200000,
+      "deposit": 300000,
+      "instalment": null,
+      "payments": 10,
+      "setup_fee": 5000
+    },
+    "input_units": {
+      "cash_price": "GBP minor",
+      "deposit": "GBP minor",
+      "instalment": "GBP minor",
+      "payments": "count",
+      "setup_fee": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "reconcile-premium-finance",
+    "variation": "Withhold instalment"
+  }
+}

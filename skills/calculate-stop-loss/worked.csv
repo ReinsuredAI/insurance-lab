@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,1,Source,R1
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,1,Field,subject earned
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,1,Value,"£5,000,000"
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,2,Source,R2
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,2,Field,annual losses
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,2,Value,"£4,600,000"
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,3,Source,R3
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,3,Field,attach pct
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,3,Value,80%
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,4,Source,R4
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,4,Field,exit pct
+calculate-stop-loss,1.0.1,stop-loss,complete,Fictional source records,4,Value,100%
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,1,Step,floor
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,1,Rule,"part(subject_earned, attach_pct)"
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,1,Result,"£4,000,000"
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,1,Evidence,"R1, R3"
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,2,Step,ceiling
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,2,Rule,"part(subject_earned, exit_pct)"
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,2,Result,"£5,000,000"
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,2,Evidence,"R1, R4"
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,3,Step,recovery
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,3,Rule,"max(0, min(annual_losses, ceiling) - floor)"
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,3,Result,"£600,000"
+calculate-stop-loss,1.0.1,stop-loss,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

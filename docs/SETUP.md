@@ -1,6 +1,6 @@
 # Use one skill in a coding agent or IDE
 
-The four folders under [skills](../skills) are independent. Each contains SKILL.md, a human walkthrough, a worked CSV and the complete Python runner. Select one. Copy it into an empty, dedicated project for fictional exercises. No configuration change is required to run the [command line](CLI.md).
+The 100 folders in the [skill catalogue](../skills/README.md) are independent. Each contains SKILL.md, a human walkthrough, a worked CSV and the complete Python runner. Select one. Copy it into an empty, dedicated project for fictional exercises. No configuration change is required to run the [command line](CLI.md).
 
 ## Choose the client
 
@@ -29,6 +29,8 @@ python3 -I -S "$destination/$skill/scripts/lab.py" --version
 Expect `1.0.1`. Reopen the isolated project if necessary. Check that the selected directory contains SKILL.md directly inside the skill name. Keep the original checkout unchanged when removing a skill. Delete only the individual copy you installed.
 
 ## Copy a prompt
+
+These are starting points. Every skill folder contains its own runnable example and copyable prompt. Pick the matching skill from the [catalogue](../skills/README.md).
 
 | Skill | Prompt |
 |---|---|

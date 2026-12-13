@@ -1,0 +1,56 @@
+{
+  "claim-snapshots": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "current_incurred": 19500000,
+      "current_paid": 12500000,
+      "prior_incurred": 18000000,
+      "prior_paid": 10000000
+    },
+    "input_units": {
+      "current_incurred": "GBP minor",
+      "current_paid": "GBP minor",
+      "prior_incurred": "GBP minor",
+      "prior_paid": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-claim-snapshots",
+    "variation": "Original case"
+  },
+  "claim-snapshots-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "current_incurred": 20500000,
+      "current_paid": 12500000,
+      "prior_incurred": 18000000,
+      "prior_paid": 10000000
+    },
+    "input_units": {
+      "current_incurred": "GBP minor",
+      "current_paid": "GBP minor",
+      "prior_incurred": "GBP minor",
+      "prior_paid": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-claim-snapshots",
+    "variation": "Change current incurred only"
+  },
+  "claim-snapshots-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "current_incurred": null,
+      "current_paid": 12500000,
+      "prior_incurred": 18000000,
+      "prior_paid": 10000000
+    },
+    "input_units": {
+      "current_incurred": "GBP minor",
+      "current_paid": "GBP minor",
+      "prior_incurred": "GBP minor",
+      "prior_paid": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-claim-snapshots",
+    "variation": "Withhold current incurred"
+  }
+}

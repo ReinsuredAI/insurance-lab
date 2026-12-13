@@ -1,0 +1,62 @@
+{
+  "reinstatement-cost": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_premium": 12000000,
+      "days_left": 90,
+      "limit": 100000000,
+      "restored": 40000000,
+      "year_days": 360
+    },
+    "input_units": {
+      "annual_premium": "GBP minor",
+      "days_left": "count",
+      "limit": "GBP minor",
+      "restored": "GBP minor",
+      "year_days": "count"
+    },
+    "synthetic": true,
+    "task": "calculate-reinstatement-cost",
+    "variation": "Original case"
+  },
+  "reinstatement-cost-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_premium": 12000000,
+      "days_left": 90,
+      "limit": 100000000,
+      "restored": 100000000,
+      "year_days": 360
+    },
+    "input_units": {
+      "annual_premium": "GBP minor",
+      "days_left": "count",
+      "limit": "GBP minor",
+      "restored": "GBP minor",
+      "year_days": "count"
+    },
+    "synthetic": true,
+    "task": "calculate-reinstatement-cost",
+    "variation": "Change restored only"
+  },
+  "reinstatement-cost-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_premium": 12000000,
+      "days_left": 90,
+      "limit": 100000000,
+      "restored": null,
+      "year_days": 360
+    },
+    "input_units": {
+      "annual_premium": "GBP minor",
+      "days_left": "count",
+      "limit": "GBP minor",
+      "restored": "GBP minor",
+      "year_days": "count"
+    },
+    "synthetic": true,
+    "task": "calculate-reinstatement-cost",
+    "variation": "Withhold restored"
+  }
+}

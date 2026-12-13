@@ -1,0 +1,50 @@
+{
+  "layer-gap": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "lower_attach": 100000000,
+      "lower_limit": 400000000,
+      "upper_attach": 650000000
+    },
+    "input_units": {
+      "lower_attach": "GBP minor",
+      "lower_limit": "GBP minor",
+      "upper_attach": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "find-layer-gap",
+    "variation": "Original case"
+  },
+  "layer-gap-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "lower_attach": 100000000,
+      "lower_limit": 400000000,
+      "upper_attach": 500000000
+    },
+    "input_units": {
+      "lower_attach": "GBP minor",
+      "lower_limit": "GBP minor",
+      "upper_attach": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "find-layer-gap",
+    "variation": "Change upper attach only"
+  },
+  "layer-gap-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "lower_attach": 100000000,
+      "lower_limit": 400000000,
+      "upper_attach": null
+    },
+    "input_units": {
+      "lower_attach": "GBP minor",
+      "lower_limit": "GBP minor",
+      "upper_attach": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "find-layer-gap",
+    "variation": "Withhold upper attach"
+  }
+}

@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Fictional source records,1,Source,R1
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Fictional source records,1,Field,ceded written
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Fictional source records,1,Value,"£50,000"
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Fictional source records,2,Source,R2
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Fictional source records,2,Field,ceded return
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Fictional source records,2,Value,"−£10,000"
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Fictional source records,3,Source,R3
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Fictional source records,3,Field,commission pct
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Fictional source records,3,Value,25%
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,1,Step,signed
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,1,Rule,ceded_written + ceded_return
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,1,Result,"£40,000"
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,1,Evidence,"R1, R2"
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,2,Step,commission
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,2,Rule,"part(signed, commission_pct)"
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,2,Result,"£10,000"
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,3,Step,net ceded
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,3,Rule,signed - commission
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,3,Result,"£30,000"
+calculate-ceding-commission,1.0.1,ceding-commission,complete,Calculation trace,3,Evidence,"R1, R2, R3"

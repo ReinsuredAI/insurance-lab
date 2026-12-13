@@ -1,0 +1,62 @@
+{
+  "annual-aggregate": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_limit": 200000000,
+      "current": 45000000,
+      "paid_recoveries": 160000000,
+      "released": 5000000,
+      "reserved_capacity": 20000000
+    },
+    "input_units": {
+      "annual_limit": "GBP minor",
+      "current": "GBP minor",
+      "paid_recoveries": "GBP minor",
+      "released": "GBP minor",
+      "reserved_capacity": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "erode-annual-aggregate",
+    "variation": "Original case"
+  },
+  "annual-aggregate-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_limit": 200000000,
+      "current": 20000000,
+      "paid_recoveries": 160000000,
+      "released": 5000000,
+      "reserved_capacity": 20000000
+    },
+    "input_units": {
+      "annual_limit": "GBP minor",
+      "current": "GBP minor",
+      "paid_recoveries": "GBP minor",
+      "released": "GBP minor",
+      "reserved_capacity": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "erode-annual-aggregate",
+    "variation": "Change current only"
+  },
+  "annual-aggregate-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_limit": 200000000,
+      "current": null,
+      "paid_recoveries": 160000000,
+      "released": 5000000,
+      "reserved_capacity": 20000000
+    },
+    "input_units": {
+      "annual_limit": "GBP minor",
+      "current": "GBP minor",
+      "paid_recoveries": "GBP minor",
+      "released": "GBP minor",
+      "reserved_capacity": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "erode-annual-aggregate",
+    "variation": "Withhold current"
+  }
+}

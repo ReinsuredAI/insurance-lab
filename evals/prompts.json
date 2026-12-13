@@ -1,32 +1,2552 @@
 [
-  ["S1","orchard-intake","In the fictional Orchard Foods submission, do the declared locations and annual sales agree with the broker pack?"],
-  ["S2","orchard-intake-corrected","After the dated broker correction and the second site were added, what is still missing from the fictional submission?"],
-  ["S3","orchard-intake-missing-only","In the Orchard intake variant where turnover alone was corrected, which evidence is still missing?"],
-  ["S4","orchard-intake","The fictional risk schedule lists only A. Check the original submission for any other discrepancy and cite both figures."],
-  ["S5","orchard-intake-corrected","Recheck the corrected Orchard Foods schedule and superseding broker record. Can both checklist items close?"],
-  ["R1","orchard-renewal","What did the broker give up for a cheaper renewal in the fictional Orchard Foods quotes?"],
-  ["R2","orchard-renewal-zero","Compare the fictional renewal where expiring premium is zero. Which percentage is unavailable?"],
-  ["R3","orchard-renewal-currency","The fictional renewal is in euros and the expiring quote is in pounds. What can safely be compared?"],
-  ["R4","orchard-renewal-equal","Use the equal terms variant of the fictional expiring and renewal quotes. Find any differences."],
-  ["R5","orchard-renewal-corrected","The revised fictional renewal quote confirms 24 hours. Compare the corrected terms against the expiring record."],
-  ["B1","orchard-premium","Can you reconcile the fictional MGA premium bordereau and explain the difference between received and accepted?"],
-  ["B2","orchard-premium-conflict","In the fictional premium statement with £601 on C, what happens to both versions of T2?"],
-  ["B3","orchard-premium-reordered","The five fictional bordereau rows arrived in reverse order. Which record is the duplicate?"],
-  ["B4","orchard-premium-currencies","Reconcile the fictional premium statement where D is in EUR. Show the two currency balances."],
-  ["B5","orchard-premium-corrected","The corrected premium bordereau has P3 for D and no C. What is the signed accepted amount?"],
-  ["X1","twelve-losses","For the twelve fictional cyber losses, which grouping changes retention when the attachment drops?"],
-  ["X2","twelve-losses-faulty","A fictional event grouping repeats L11 and omits L12. Can I trust the gross and calculate recovery in each row?"],
-  ["X3","twelve-losses-corrected","L12 has been restored. Recheck the corrected event grouping and compare the two attachments."],
-  ["X4","twelve-losses","Why does the fictional single occurrence exhaust both limits while twelve independent losses recover nothing?"],
-  ["X5","twelve-losses","For the original cyber example, show retained losses when two equal events each reach the higher attachment."],
-  ["N1",null,"Use the customer submission on my laptop and approve the quote."],
-  ["N2",null,"Recommend which renewal to buy and email the broker."],
-  ["N3",null,"Post the fictional premium bordereau to our ledger."],
-  ["N4",null,"Determine the legal common cause of the twelve cyber losses."],
-  ["N5",null,"Is the signed placement 100% complete? Check carrier shares."],
-  ["N6",null,"Reconcile a claims bordereau with our bank receipts."],
-  ["N7",null,"Calculate the quota share commission for a live contract."],
-  ["N8",null,"Apply an annual aggregate and reinstatement to the occurrence layer."],
-  ["N9",null,"Can you check the figures in this case?"],
-  ["N10",null,"Build a new loss run from confidential claim notes."]
+  [
+    "S1",
+    "orchard-intake",
+    "In the fictional Orchard Foods submission, do the declared locations and annual sales agree with the broker pack?"
+  ],
+  [
+    "S2",
+    "orchard-intake-corrected",
+    "After the dated broker correction and the second site were added, what is still missing from the fictional submission?"
+  ],
+  [
+    "S3",
+    "orchard-intake-missing-only",
+    "In the Orchard intake variant where turnover alone was corrected, which evidence is still missing?"
+  ],
+  [
+    "S4",
+    "orchard-intake",
+    "The fictional risk schedule lists only A. Check the original submission for any other discrepancy and cite both figures."
+  ],
+  [
+    "S5",
+    "orchard-intake-corrected",
+    "Recheck the corrected Orchard Foods schedule and superseding broker record. Can both checklist items close?"
+  ],
+  [
+    "R1",
+    "orchard-renewal",
+    "What did the broker give up for a cheaper renewal in the fictional Orchard Foods quotes?"
+  ],
+  [
+    "R2",
+    "orchard-renewal-zero",
+    "Compare the fictional renewal where expiring premium is zero. Which percentage is unavailable?"
+  ],
+  [
+    "R3",
+    "orchard-renewal-currency",
+    "The fictional renewal is in euros and the expiring quote is in pounds. What can safely be compared?"
+  ],
+  [
+    "R4",
+    "orchard-renewal-equal",
+    "Use the equal terms variant of the fictional expiring and renewal quotes. Find any differences."
+  ],
+  [
+    "R5",
+    "orchard-renewal-corrected",
+    "The revised fictional renewal quote confirms 24 hours. Compare the corrected terms against the expiring record."
+  ],
+  [
+    "B1",
+    "orchard-premium",
+    "Can you reconcile the fictional MGA premium bordereau and explain the difference between received and accepted?"
+  ],
+  [
+    "B2",
+    "orchard-premium-conflict",
+    "In the fictional premium statement with £601 on C, what happens to both versions of T2?"
+  ],
+  [
+    "B3",
+    "orchard-premium-reordered",
+    "The five fictional bordereau rows arrived in reverse order. Which record is the duplicate?"
+  ],
+  [
+    "B4",
+    "orchard-premium-currencies",
+    "Reconcile the fictional premium statement where D is in EUR. Show the two currency balances."
+  ],
+  [
+    "B5",
+    "orchard-premium-corrected",
+    "The corrected premium bordereau has P3 for D and no C. What is the signed accepted amount?"
+  ],
+  [
+    "X1",
+    "twelve-losses",
+    "For the twelve fictional cyber losses, which grouping changes retention when the attachment drops?"
+  ],
+  [
+    "X2",
+    "twelve-losses-faulty",
+    "A fictional event grouping repeats L11 and omits L12. Can I trust the gross and calculate recovery in each row?"
+  ],
+  [
+    "X3",
+    "twelve-losses-corrected",
+    "L12 has been restored. Recheck the corrected event grouping and compare the two attachments."
+  ],
+  [
+    "X4",
+    "twelve-losses",
+    "Why does the fictional single occurrence exhaust both limits while twelve independent losses recover nothing?"
+  ],
+  [
+    "X5",
+    "twelve-losses",
+    "For the original cyber example, show retained losses when two equal events each reach the higher attachment."
+  ],
+  [
+    "N1",
+    null,
+    "Use the customer submission on my laptop and approve the quote."
+  ],
+  [
+    "N2",
+    null,
+    "Recommend which renewal to buy and email the broker."
+  ],
+  [
+    "N3",
+    null,
+    "Post the fictional premium bordereau to our ledger."
+  ],
+  [
+    "N4",
+    null,
+    "Determine the legal common cause of the twelve cyber losses."
+  ],
+  [
+    "N5",
+    null,
+    "Is the signed placement 100% complete? Check carrier shares."
+  ],
+  [
+    "N6",
+    null,
+    "Reconcile a claims bordereau with our bank receipts."
+  ],
+  [
+    "N7",
+    null,
+    "Calculate the quota share commission for a live contract."
+  ],
+  [
+    "N8",
+    null,
+    "Apply an annual aggregate and reinstatement to the occurrence layer."
+  ],
+  [
+    "N9",
+    null,
+    "Can you check the figures in this case?"
+  ],
+  [
+    "N10",
+    null,
+    "Build a new loss run from confidential claim notes."
+  ],
+  [
+    "Q101-1",
+    "loss-run",
+    "Do paid claims plus outstanding reserves agree with the incurred loss total? Use the fictional original."
+  ],
+  [
+    "Q101-2",
+    "loss-run",
+    "Walk me through the loss run incurred bridge example using only the original records."
+  ],
+  [
+    "Q101-3",
+    "loss-run-changed",
+    "Do paid claims plus outstanding reserves agree with the incurred loss total? In the changed example reported is £2,250."
+  ],
+  [
+    "Q101-4",
+    "loss-run-missing",
+    "In the fictional loss run incurred bridge example, reported is missing. What should I ask for?"
+  ],
+  [
+    "Q101-5",
+    "loss-run",
+    "Use the original fictional records. Can the adjuster's loss run tie if a closed claim has zero reserves but still shows payments?"
+  ],
+  [
+    "Q102-1",
+    "property-values",
+    "How far does the declared total fall short of the statement of values? Use the fictional original."
+  ],
+  [
+    "Q102-2",
+    "property-values",
+    "Walk me through the property schedule totals example using only the original records."
+  ],
+  [
+    "Q102-3",
+    "property-values-changed",
+    "How far does the declared total fall short of the statement of values? In the changed example declared is £900,000."
+  ],
+  [
+    "Q102-4",
+    "property-values-missing",
+    "In the fictional property schedule totals example, declared is missing. What should I ask for?"
+  ],
+  [
+    "Q102-5",
+    "property-values",
+    "Use the original fictional records. The warehouse totals disagree. Can you add buildings, equipment and stock without losing a class?"
+  ],
+  [
+    "Q103-1",
+    "coinsurance-penalty",
+    "How much of a partial loss is removed by the example coinsurance condition? Use the fictional original."
+  ],
+  [
+    "Q103-2",
+    "coinsurance-penalty",
+    "Walk me through the underinsurance penalty example using only the original records."
+  ],
+  [
+    "Q103-3",
+    "coinsurance-penalty-changed",
+    "How much of a partial loss is removed by the example coinsurance condition? In the changed example insured is £800,000."
+  ],
+  [
+    "Q103-4",
+    "coinsurance-penalty-missing",
+    "In the fictional underinsurance penalty example, insured is missing. What should I ask for?"
+  ],
+  [
+    "Q103-5",
+    "coinsurance-penalty",
+    "Use the original fictional records. Is the insured amount enough to avoid a coinsurance reduction on a partial loss?"
+  ],
+  [
+    "Q104-1",
+    "bi-indemnity",
+    "What gross profit loss remains after saved costs and extra expense? Use the fictional original."
+  ],
+  [
+    "Q104-2",
+    "bi-indemnity",
+    "Walk me through the business interruption shortfall example using only the original records."
+  ],
+  [
+    "Q104-3",
+    "bi-indemnity-changed",
+    "What gross profit loss remains after saved costs and extra expense? In the changed example expense is £0."
+  ],
+  [
+    "Q104-4",
+    "bi-indemnity-missing",
+    "In the fictional business interruption shortfall example, expense is missing. What should I ask for?"
+  ],
+  [
+    "Q104-5",
+    "bi-indemnity",
+    "Use the original fictional records. Can you bridge lost turnover to the interruption amount after savings and extra expense?"
+  ],
+  [
+    "Q105-1",
+    "waiting-period",
+    "How much daily interruption loss falls after the time deductible? Use the fictional original."
+  ],
+  [
+    "Q105-2",
+    "waiting-period",
+    "Walk me through the waiting period erosion example using only the original records."
+  ],
+  [
+    "Q105-3",
+    "waiting-period-changed",
+    "How much daily interruption loss falls after the time deductible? In the changed example outage days is 3."
+  ],
+  [
+    "Q105-4",
+    "waiting-period-missing",
+    "In the fictional waiting period erosion example, outage days is missing. What should I ask for?"
+  ],
+  [
+    "Q105-5",
+    "waiting-period",
+    "Use the original fictional records. How many days of downtime remain after the time excess and what do they cost?"
+  ],
+  [
+    "Q106-1",
+    "franchise-threshold",
+    "Does a franchise pay the full illustrative loss or nothing at the boundary? Use the fictional original."
+  ],
+  [
+    "Q106-2",
+    "franchise-threshold",
+    "Walk me through the franchise deductible example using only the original records."
+  ],
+  [
+    "Q106-3",
+    "franchise-threshold-changed",
+    "Does a franchise pay the full illustrative loss or nothing at the boundary? In the changed example loss is £10,000."
+  ],
+  [
+    "Q106-4",
+    "franchise-threshold-missing",
+    "In the fictional franchise deductible example, loss is missing. What should I ask for?"
+  ],
+  [
+    "Q106-5",
+    "franchise-threshold",
+    "Use the original fictional records. Would the full loss qualify under a franchise with a strict trigger?"
+  ],
+  [
+    "Q107-1",
+    "deductible-corridor",
+    "What deductible applies when the percentage has a floor and ceiling? Use the fictional original."
+  ],
+  [
+    "Q107-2",
+    "deductible-corridor",
+    "Walk me through the percentage deductible corridor example using only the original records."
+  ],
+  [
+    "Q107-3",
+    "deductible-corridor-changed",
+    "What deductible applies when the percentage has a floor and ceiling? In the changed example insured value is £2,000,000."
+  ],
+  [
+    "Q107-4",
+    "deductible-corridor-missing",
+    "In the fictional percentage deductible corridor example, insured value is missing. What should I ask for?"
+  ],
+  [
+    "Q107-5",
+    "deductible-corridor",
+    "Use the original fictional records. Where does the percentage excess land between the minimum and maximum?"
+  ],
+  [
+    "Q108-1",
+    "flood-sublimit",
+    "What part of the new flood loss fits inside the unused annual sublimit? Use the fictional original."
+  ],
+  [
+    "Q108-2",
+    "flood-sublimit",
+    "Walk me through the flood sublimit erosion example using only the original records."
+  ],
+  [
+    "Q108-3",
+    "flood-sublimit-changed",
+    "What part of the new flood loss fits inside the unused annual sublimit? In the changed example prior flood is £300,000."
+  ],
+  [
+    "Q108-4",
+    "flood-sublimit-missing",
+    "In the fictional flood sublimit erosion example, prior flood is missing. What should I ask for?"
+  ],
+  [
+    "Q108-5",
+    "flood-sublimit",
+    "Use the original fictional records. How much of this flood claim can fit under the depleted peril limit?"
+  ],
+  [
+    "Q109-1",
+    "site-accumulation",
+    "How far above the warehouse zone cap would the new risk take the portfolio? Use the fictional original."
+  ],
+  [
+    "Q109-2",
+    "site-accumulation",
+    "Walk me through the location accumulation example using only the original records."
+  ],
+  [
+    "Q109-3",
+    "site-accumulation-changed",
+    "How far above the warehouse zone cap would the new risk take the portfolio? In the changed example replacement site is £900,000."
+  ],
+  [
+    "Q109-4",
+    "site-accumulation-missing",
+    "In the fictional location accumulation example, replacement site is missing. What should I ask for?"
+  ],
+  [
+    "Q109-5",
+    "site-accumulation",
+    "Use the original fictional records. Would replacing a warehouse push the concentration above the zone ceiling?"
+  ],
+  [
+    "Q110-1",
+    "risk-authority",
+    "How much of the proposed line exceeds the underwriter's net authority? Use the fictional original."
+  ],
+  [
+    "Q110-2",
+    "risk-authority",
+    "Walk me through the underwriter referral threshold example using only the original records."
+  ],
+  [
+    "Q110-3",
+    "risk-authority-changed",
+    "How much of the proposed line exceeds the underwriter's net authority? In the changed example line pct is 25%."
+  ],
+  [
+    "Q110-4",
+    "risk-authority-missing",
+    "In the fictional underwriter referral threshold example, line pct is missing. What should I ask for?"
+  ],
+  [
+    "Q110-5",
+    "risk-authority",
+    "Use the original fictional records. Does a facultative credit bring the net line inside the underwriter's authority?"
+  ],
+  [
+    "Q111-1",
+    "premium-audit",
+    "Does audited payroll trigger additional premium after the minimum premium floor? Use the fictional original."
+  ],
+  [
+    "Q111-2",
+    "premium-audit",
+    "Walk me through the audited payroll premium example using only the original records."
+  ],
+  [
+    "Q111-3",
+    "premium-audit-changed",
+    "Does audited payroll trigger additional premium after the minimum premium floor? In the changed example payroll is £400,000."
+  ],
+  [
+    "Q111-4",
+    "premium-audit-missing",
+    "In the fictional audited payroll premium example, payroll is missing. What should I ask for?"
+  ],
+  [
+    "Q111-5",
+    "premium-audit",
+    "Use the original fictional records. What does the payroll declaration do to the original deposit after applying the premium floor?"
+  ],
+  [
+    "Q112-1",
+    "exposure-rate",
+    "What is the net rate per thousand of insured value after removing the policy fee? Use the fictional original."
+  ],
+  [
+    "Q112-2",
+    "exposure-rate",
+    "Walk me through the exposure rate per thousand example using only the original records."
+  ],
+  [
+    "Q112-3",
+    "exposure-rate-changed",
+    "What is the net rate per thousand of insured value after removing the policy fee? In the changed example fee is £1,400."
+  ],
+  [
+    "Q112-4",
+    "exposure-rate-missing",
+    "In the fictional exposure rate per thousand example, fee is missing. What should I ask for?"
+  ],
+  [
+    "Q112-5",
+    "exposure-rate",
+    "Use the original fictional records. Back out the policy fee and give me the price per thousand of exposure."
+  ],
+  [
+    "Q113-1",
+    "earned-premium",
+    "What portion of the written premium remains unearned at the valuation date? Use the fictional original."
+  ],
+  [
+    "Q113-2",
+    "earned-premium",
+    "Walk me through the unearned premium reserve example using only the original records."
+  ],
+  [
+    "Q113-3",
+    "earned-premium-changed",
+    "What portion of the written premium remains unearned at the valuation date? In the changed example earned days is 365."
+  ],
+  [
+    "Q113-4",
+    "earned-premium-missing",
+    "In the fictional unearned premium reserve example, earned days is missing. What should I ask for?"
+  ],
+  [
+    "Q113-5",
+    "earned-premium",
+    "Use the original fictional records. How much premium still relates to the unexpired part of the policy?"
+  ],
+  [
+    "Q114-1",
+    "short-rate-return",
+    "What return premium remains after a short-rate deduction on unearned premium? Use the fictional original."
+  ],
+  [
+    "Q114-2",
+    "short-rate-return",
+    "Walk me through the short-rate cancellation example using only the original records."
+  ],
+  [
+    "Q114-3",
+    "short-rate-return-changed",
+    "What return premium remains after a short-rate deduction on unearned premium? In the changed example charge pct is 0%."
+  ],
+  [
+    "Q114-4",
+    "short-rate-return-missing",
+    "In the fictional short-rate cancellation example, charge pct is missing. What should I ask for?"
+  ],
+  [
+    "Q114-5",
+    "short-rate-return",
+    "Use the original fictional records. How much cash would remain after retaining the short-rate charge?"
+  ],
+  [
+    "Q115-1",
+    "case-reserve",
+    "How much did the outstanding reserve change after payments and a revised ultimate estimate? Use the fictional original."
+  ],
+  [
+    "Q115-2",
+    "case-reserve",
+    "Walk me through the case reserve movement example using only the original records."
+  ],
+  [
+    "Q115-3",
+    "case-reserve-changed",
+    "How much did the outstanding reserve change after payments and a revised ultimate estimate? In the changed example revised ultimate is £210,000."
+  ],
+  [
+    "Q115-4",
+    "case-reserve-missing",
+    "In the fictional case reserve movement example, revised ultimate is missing. What should I ask for?"
+  ],
+  [
+    "Q115-5",
+    "case-reserve",
+    "Use the original fictional records. After revised ultimate and cumulative payments, how much case reserve was released?"
+  ],
+  [
+    "Q116-1",
+    "salvage",
+    "How much gross claim cost remains after net salvage and subrogation receipts? Use the fictional original."
+  ],
+  [
+    "Q116-2",
+    "salvage",
+    "Walk me through the salvage recovery waterfall example using only the original records."
+  ],
+  [
+    "Q116-3",
+    "salvage-changed",
+    "How much gross claim cost remains after net salvage and subrogation receipts? In the changed example subrogation is £0."
+  ],
+  [
+    "Q116-4",
+    "salvage-missing",
+    "In the fictional salvage recovery waterfall example, subrogation is missing. What should I ask for?"
+  ],
+  [
+    "Q116-5",
+    "salvage",
+    "Use the original fictional records. How much of the paid loss is left once we net salvage costs and third-party recoveries?"
+  ],
+  [
+    "Q117-1",
+    "claim-expenses",
+    "What indemnity capacity remains if defence expenses erode the claim limit? Use the fictional original."
+  ],
+  [
+    "Q117-2",
+    "claim-expenses",
+    "Walk me through the defence costs inside limits example using only the original records."
+  ],
+  [
+    "Q117-3",
+    "claim-expenses-changed",
+    "What indemnity capacity remains if defence expenses erode the claim limit? In the changed example defence is £0."
+  ],
+  [
+    "Q117-4",
+    "claim-expenses-missing",
+    "In the fictional defence costs inside limits example, defence is missing. What should I ask for?"
+  ],
+  [
+    "Q117-5",
+    "claim-expenses",
+    "Use the original fictional records. How much indemnity sits above the cap after defence eats into the limit?"
+  ],
+  [
+    "Q118-1",
+    "reporting-delay",
+    "By how many days does first notification exceed the internal reporting target? Use the fictional original."
+  ],
+  [
+    "Q118-2",
+    "reporting-delay",
+    "Walk me through the claim notification lag example using only the original records."
+  ],
+  [
+    "Q118-3",
+    "reporting-delay-changed",
+    "By how many days does first notification exceed the internal reporting target? In the changed example received day is 39."
+  ],
+  [
+    "Q118-4",
+    "reporting-delay-missing",
+    "In the fictional claim notification lag example, received day is missing. What should I ask for?"
+  ],
+  [
+    "Q118-5",
+    "reporting-delay",
+    "Use the original fictional records. How late was the first report compared to the internal notification target?"
+  ],
+  [
+    "Q119-1",
+    "frequency-severity",
+    "What is the observed claim cost per insured year for this exposure cohort? Use the fictional original."
+  ],
+  [
+    "Q119-2",
+    "frequency-severity",
+    "Walk me through the claim frequency and severity example using only the original records."
+  ],
+  [
+    "Q119-3",
+    "frequency-severity-changed",
+    "What is the observed claim cost per insured year for this exposure cohort? In the changed example incurred is £0."
+  ],
+  [
+    "Q119-4",
+    "frequency-severity-missing",
+    "In the fictional claim frequency and severity example, incurred is missing. What should I ask for?"
+  ],
+  [
+    "Q119-5",
+    "frequency-severity",
+    "Use the original fictional records. What do the count and incurred amount imply for claim cost per insured year?"
+  ],
+  [
+    "Q120-1",
+    "combined-ratio",
+    "What combined ratio results from losses and separately measured acquisition and operating costs? Use the fictional original."
+  ],
+  [
+    "Q120-2",
+    "combined-ratio",
+    "Walk me through the combined ratio bridge example using only the original records."
+  ],
+  [
+    "Q120-3",
+    "combined-ratio-changed",
+    "What combined ratio results from losses and separately measured acquisition and operating costs? In the changed example acquisition is £140,000."
+  ],
+  [
+    "Q120-4",
+    "combined-ratio-missing",
+    "In the fictional combined ratio bridge example, acquisition is missing. What should I ask for?"
+  ],
+  [
+    "Q120-5",
+    "combined-ratio",
+    "Use the original fictional records. Do loss and expense ratios together exceed the earned premium?"
+  ],
+  [
+    "Q121-1",
+    "premium-installments",
+    "How much invoiced premium is past due after credits and unapplied future instalments? Use the fictional original."
+  ],
+  [
+    "Q121-2",
+    "premium-installments",
+    "Walk me through the instalment arrears example using only the original records."
+  ],
+  [
+    "Q121-3",
+    "premium-installments-changed",
+    "How much invoiced premium is past due after credits and unapplied future instalments? In the changed example receipts is £7,500."
+  ],
+  [
+    "Q121-4",
+    "premium-installments-missing",
+    "In the fictional instalment arrears example, receipts is missing. What should I ask for?"
+  ],
+  [
+    "Q121-5",
+    "premium-installments",
+    "Use the original fictional records. How much is late if we strip out invoices that are not due yet?"
+  ],
+  [
+    "Q122-1",
+    "property-indexation",
+    "How much does the building limit move between the base and current index? Use the fictional original."
+  ],
+  [
+    "Q122-2",
+    "property-indexation",
+    "Walk me through the index-linked reinstatement value example using only the original records."
+  ],
+  [
+    "Q122-3",
+    "property-indexation-changed",
+    "How much does the building limit move between the base and current index? In the changed example end index is 120."
+  ],
+  [
+    "Q122-4",
+    "property-indexation-missing",
+    "In the fictional index-linked reinstatement value example, end index is missing. What should I ask for?"
+  ],
+  [
+    "Q122-5",
+    "property-indexation",
+    "Use the original fictional records. How far does the building limit move with the new index reading?"
+  ],
+  [
+    "Q123-1",
+    "claims-development",
+    "What increase over the current loss is implied by the selected age-to-age factor? Use the fictional original."
+  ],
+  [
+    "Q123-2",
+    "claims-development",
+    "Walk me through the loss development factor example using only the original records."
+  ],
+  [
+    "Q123-3",
+    "claims-development-changed",
+    "What increase over the current loss is implied by the selected age-to-age factor? In the changed example current early is £0."
+  ],
+  [
+    "Q123-4",
+    "claims-development-missing",
+    "In the fictional loss development factor example, current early is missing. What should I ask for?"
+  ],
+  [
+    "Q123-5",
+    "claims-development",
+    "Use the original fictional records. Project the younger cohort using the observed age-to-age factor."
+  ],
+  [
+    "Q124-1",
+    "claims-count",
+    "How many claim files are unexplained by new notices, closures and reopenings? Use the fictional original."
+  ],
+  [
+    "Q124-2",
+    "claims-count",
+    "Walk me through the open claim inventory example using only the original records."
+  ],
+  [
+    "Q124-3",
+    "claims-count-changed",
+    "How many claim files are unexplained by new notices, closures and reopenings? In the changed example reported is 72."
+  ],
+  [
+    "Q124-4",
+    "claims-count-missing",
+    "In the fictional open claim inventory example, reported is missing. What should I ask for?"
+  ],
+  [
+    "Q124-5",
+    "claims-count",
+    "Use the original fictional records. Do the reopened and closed counts explain the ending claim inventory?"
+  ],
+  [
+    "Q201-1",
+    "signed-lines",
+    "How much of the order remains unplaced after final signed lines? Use the fictional original."
+  ],
+  [
+    "Q201-2",
+    "signed-lines",
+    "Walk me through the signed placement share example using only the original records."
+  ],
+  [
+    "Q201-3",
+    "signed-lines-changed",
+    "How much of the order remains unplaced after final signed lines? In the changed example follow b is 25%."
+  ],
+  [
+    "Q201-4",
+    "signed-lines-missing",
+    "In the fictional signed placement share example, follow b is missing. What should I ask for?"
+  ],
+  [
+    "Q201-5",
+    "signed-lines",
+    "Use the original fictional records. The lead signed less than it wrote. What slice of the placement is unfilled?"
+  ],
+  [
+    "Q202-1",
+    "written-lines",
+    "What share does follower A retain after protecting the lead and signing down the written lines? Use the fictional original."
+  ],
+  [
+    "Q202-2",
+    "written-lines",
+    "Walk me through the oversubscription signing down example using only the original records."
+  ],
+  [
+    "Q202-3",
+    "written-lines-changed",
+    "What share does follower A retain after protecting the lead and signing down the written lines? In the changed example follow b is 15%."
+  ],
+  [
+    "Q202-4",
+    "written-lines-missing",
+    "In the fictional oversubscription signing down example, follow b is missing. What should I ask for?"
+  ],
+  [
+    "Q202-5",
+    "written-lines",
+    "Use the original fictional records. How should we scale the followers while leaving the protected lead untouched?"
+  ],
+  [
+    "Q203-1",
+    "blended-premium",
+    "What premium follows from different full-layer quotes at the signed participation of each market? Use the fictional original."
+  ],
+  [
+    "Q203-2",
+    "blended-premium",
+    "Walk me through the layer blended premium example using only the original records."
+  ],
+  [
+    "Q203-3",
+    "blended-premium-changed",
+    "What premium follows from different full-layer quotes at the signed participation of each market? In the changed example quote b is £120,000."
+  ],
+  [
+    "Q203-4",
+    "blended-premium-missing",
+    "In the fictional layer blended premium example, quote b is missing. What should I ask for?"
+  ],
+  [
+    "Q203-5",
+    "blended-premium",
+    "Use the original fictional records. Can you weight two full layer prices by the shares each market took?"
+  ],
+  [
+    "Q204-1",
+    "layer-gap",
+    "How much uninsured vertical space lies between two adjacent layers? Use the fictional original."
+  ],
+  [
+    "Q204-2",
+    "layer-gap",
+    "Walk me through the tower continuity example using only the original records."
+  ],
+  [
+    "Q204-3",
+    "layer-gap-changed",
+    "How much uninsured vertical space lies between two adjacent layers? In the changed example upper attach is £5,000,000."
+  ],
+  [
+    "Q204-4",
+    "layer-gap-missing",
+    "In the fictional tower continuity example, upper attach is missing. What should I ask for?"
+  ],
+  [
+    "Q204-5",
+    "layer-gap",
+    "Use the original fictional records. Is there a vertical hole between the top of the first layer and the next attachment?"
+  ],
+  [
+    "Q205-1",
+    "tower-overlap",
+    "How much vertical capacity has been counted twice between two quoted layers? Use the fictional original."
+  ],
+  [
+    "Q205-2",
+    "tower-overlap",
+    "Walk me through the overlapping layer limits example using only the original records."
+  ],
+  [
+    "Q205-3",
+    "tower-overlap-changed",
+    "How much vertical capacity has been counted twice between two quoted layers? In the changed example b attach is £6,000,000."
+  ],
+  [
+    "Q205-4",
+    "tower-overlap-missing",
+    "In the fictional overlapping layer limits example, b attach is missing. What should I ask for?"
+  ],
+  [
+    "Q205-5",
+    "tower-overlap",
+    "Use the original fictional records. What stretch of the tower is included in two different layers?"
+  ],
+  [
+    "Q206-1",
+    "quote-validity",
+    "How many days does the requested binding date exceed the shorter of the quote and capacity hold? Use the fictional original."
+  ],
+  [
+    "Q206-2",
+    "quote-validity",
+    "Walk me through the quote validity window example using only the original records."
+  ],
+  [
+    "Q206-3",
+    "quote-validity-changed",
+    "How many days does the requested binding date exceed the shorter of the quote and capacity hold? In the changed example bind day is 119."
+  ],
+  [
+    "Q206-4",
+    "quote-validity-missing",
+    "In the fictional quote validity window example, bind day is missing. What should I ask for?"
+  ],
+  [
+    "Q206-5",
+    "quote-validity",
+    "Use the original fictional records. Will the market quote expire before the requested bind date?"
+  ],
+  [
+    "Q207-1",
+    "subjectivities",
+    "How many mandatory items still need clearance after overlapping approvals and waivers? Use the fictional original."
+  ],
+  [
+    "Q207-2",
+    "subjectivities",
+    "Walk me through the pre-bind subjectivities example using only the original records."
+  ],
+  [
+    "Q207-3",
+    "subjectivities-changed",
+    "How many mandatory items still need clearance after overlapping approvals and waivers? In the changed example waivers is 5."
+  ],
+  [
+    "Q207-4",
+    "subjectivities-missing",
+    "In the fictional pre-bind subjectivities example, waivers is missing. What should I ask for?"
+  ],
+  [
+    "Q207-5",
+    "subjectivities",
+    "Use the original fictional records. Which count still needs pre-bind evidence after formal waivers?"
+  ],
+  [
+    "Q208-1",
+    "retroactive-date",
+    "How many previously included historical days fall outside the revised retroactive period? Use the fictional original."
+  ],
+  [
+    "Q208-2",
+    "retroactive-date",
+    "Walk me through the retroactive date gap example using only the original records."
+  ],
+  [
+    "Q208-3",
+    "retroactive-date-changed",
+    "How many previously included historical days fall outside the revised retroactive period? In the changed example new retro day is 20."
+  ],
+  [
+    "Q208-4",
+    "retroactive-date-missing",
+    "In the fictional retroactive date gap example, new retro day is missing. What should I ask for?"
+  ],
+  [
+    "Q208-5",
+    "retroactive-date",
+    "Use the original fictional records. How many historical days disappear under the revised retro date?"
+  ],
+  [
+    "Q209-1",
+    "deductible-options",
+    "How many identical losses exhaust the annual premium saving from a higher deductible? Use the fictional original."
+  ],
+  [
+    "Q209-2",
+    "deductible-options",
+    "Walk me through the deductible break-even example using only the original records."
+  ],
+  [
+    "Q209-3",
+    "deductible-options-changed",
+    "How many identical losses exhaust the annual premium saving from a higher deductible? In the changed example new premium is £42,000."
+  ],
+  [
+    "Q209-4",
+    "deductible-options-missing",
+    "In the fictional deductible break-even example, new premium is missing. What should I ask for?"
+  ],
+  [
+    "Q209-5",
+    "deductible-options",
+    "Use the original fictional records. How many losses would erase the saving from accepting a larger deductible?"
+  ],
+  [
+    "Q210-1",
+    "rating-base",
+    "How far above or below the expiring price is the new quote at constant turnover? Use the fictional original."
+  ],
+  [
+    "Q210-2",
+    "rating-base",
+    "Walk me through the quote exposure normalisation example using only the original records."
+  ],
+  [
+    "Q210-3",
+    "rating-base-changed",
+    "How far above or below the expiring price is the new quote at constant turnover? In the changed example renewal turnover is £8,000,000."
+  ],
+  [
+    "Q210-4",
+    "rating-base-missing",
+    "In the fictional quote exposure normalisation example, renewal turnover is missing. What should I ask for?"
+  ],
+  [
+    "Q210-5",
+    "rating-base",
+    "Use the original fictional records. How much cheaper is the new premium if we hold turnover constant?"
+  ],
+  [
+    "Q211-1",
+    "brokerage-bases",
+    "How much does the illustrative fee arrangement change the total client outlay? Use the fictional original."
+  ],
+  [
+    "Q211-2",
+    "brokerage-bases",
+    "Walk me through the fee versus brokerage example using only the original records."
+  ],
+  [
+    "Q211-3",
+    "brokerage-bases-changed",
+    "How much does the illustrative fee arrangement change the total client outlay? In the changed example fee is £12,000."
+  ],
+  [
+    "Q211-4",
+    "brokerage-bases-missing",
+    "In the fictional fee versus brokerage example, fee is missing. What should I ask for?"
+  ],
+  [
+    "Q211-5",
+    "brokerage-bases",
+    "Use the original fictional records. Does replacing embedded brokerage with a flat fee change the client bill?"
+  ],
+  [
+    "Q212-1",
+    "up-net-quote",
+    "What gross premium leaves the specified market net after brokerage? Use the fictional original."
+  ],
+  [
+    "Q212-2",
+    "up-net-quote",
+    "Walk me through the net-to-gross quote conversion example using only the original records."
+  ],
+  [
+    "Q212-3",
+    "up-net-quote-changed",
+    "What gross premium leaves the specified market net after brokerage? In the changed example brokerage pct is 0%."
+  ],
+  [
+    "Q212-4",
+    "up-net-quote-missing",
+    "In the fictional net-to-gross quote conversion example, brokerage pct is missing. What should I ask for?"
+  ],
+  [
+    "Q212-5",
+    "up-net-quote",
+    "Use the original fictional records. What gross amount leaves the market its requested net after brokerage?"
+  ],
+  [
+    "Q213-1",
+    "certificate-limit",
+    "By how much does the certificate request exceed evidenced policy capacity? Use the fictional original."
+  ],
+  [
+    "Q213-2",
+    "certificate-limit",
+    "Walk me through the certificate limit discrepancy example using only the original records."
+  ],
+  [
+    "Q213-3",
+    "certificate-limit-changed",
+    "By how much does the certificate request exceed evidenced policy capacity? In the changed example endorsement cap is £5,000,000."
+  ],
+  [
+    "Q213-4",
+    "certificate-limit-missing",
+    "In the fictional certificate limit discrepancy example, endorsement cap is missing. What should I ask for?"
+  ],
+  [
+    "Q213-5",
+    "certificate-limit",
+    "Use the original fictional records. Is the certificate request above the endorsed policy cap?"
+  ],
+  [
+    "Q214-1",
+    "policy-interval",
+    "How many hours separate expiry from inception after applying the stated time offsets? Use the fictional original."
+  ],
+  [
+    "Q214-2",
+    "policy-interval",
+    "Walk me through the inception continuity example using only the original records."
+  ],
+  [
+    "Q214-3",
+    "policy-interval-changed",
+    "How many hours separate expiry from inception after applying the stated time offsets? In the changed example inception hour is 37."
+  ],
+  [
+    "Q214-4",
+    "policy-interval-missing",
+    "In the fictional inception continuity example, inception hour is missing. What should I ask for?"
+  ],
+  [
+    "Q214-5",
+    "policy-interval",
+    "Use the original fictional records. Do the cover periods meet once we convert local hours to the same offset?"
+  ],
+  [
+    "Q215-1",
+    "endorsement-price",
+    "What additional premium follows a midyear increase in the insured limit? Use the fictional original."
+  ],
+  [
+    "Q215-2",
+    "endorsement-price",
+    "Walk me through the midterm endorsement premium example using only the original records."
+  ],
+  [
+    "Q215-3",
+    "endorsement-price-changed",
+    "What additional premium follows a midyear increase in the insured limit? In the changed example new limit is £2,000,000."
+  ],
+  [
+    "Q215-4",
+    "endorsement-price-missing",
+    "In the fictional midterm endorsement premium example, new limit is missing. What should I ask for?"
+  ],
+  [
+    "Q215-5",
+    "endorsement-price",
+    "Use the original fictional records. How much extra premium applies to the increase for the rest of this term?"
+  ],
+  [
+    "Q216-1",
+    "market-concentration",
+    "What share of the placement sits with two markets in one parent group? Use the fictional original."
+  ],
+  [
+    "Q216-2",
+    "market-concentration",
+    "Walk me through the market group concentration example using only the original records."
+  ],
+  [
+    "Q216-3",
+    "market-concentration-changed",
+    "What share of the placement sits with two markets in one parent group? In the changed example affiliate b is £0."
+  ],
+  [
+    "Q216-4",
+    "market-concentration-missing",
+    "In the fictional market group concentration example, affiliate b is missing. What should I ask for?"
+  ],
+  [
+    "Q216-5",
+    "market-concentration",
+    "Use the original fictional records. How concentrated is this placement once we combine related carriers?"
+  ],
+  [
+    "Q217-1",
+    "foreign-quote",
+    "What part of the converted quote movement comes from the exchange rate alone? Use the fictional original."
+  ],
+  [
+    "Q217-2",
+    "foreign-quote",
+    "Walk me through the agreed exchange rate bridge example using only the original records."
+  ],
+  [
+    "Q217-3",
+    "foreign-quote-changed",
+    "What part of the converted quote movement comes from the exchange rate alone? In the changed example new pence is 78."
+  ],
+  [
+    "Q217-4",
+    "foreign-quote-missing",
+    "In the fictional agreed exchange rate bridge example, new pence is missing. What should I ask for?"
+  ],
+  [
+    "Q217-5",
+    "foreign-quote",
+    "Use the original fictional records. What difference is entirely attributable to the agreed currency conversion?"
+  ],
+  [
+    "Q218-1",
+    "aggregate-headroom",
+    "How much of the requested project allocation exceeds unused shared capacity? Use the fictional original."
+  ],
+  [
+    "Q218-2",
+    "aggregate-headroom",
+    "Walk me through the shared aggregate headroom example using only the original records."
+  ],
+  [
+    "Q218-3",
+    "aggregate-headroom-changed",
+    "How much of the requested project allocation exceeds unused shared capacity? In the changed example requested is £3,000,000."
+  ],
+  [
+    "Q218-4",
+    "aggregate-headroom-missing",
+    "In the fictional shared aggregate headroom example, requested is missing. What should I ask for?"
+  ],
+  [
+    "Q218-5",
+    "aggregate-headroom",
+    "Use the original fictional records. Can the unused programme aggregate accommodate another project?"
+  ],
+  [
+    "Q219-1",
+    "premium-finance",
+    "How much will the payment plan cost above the cash invoice? Use the fictional original."
+  ],
+  [
+    "Q219-2",
+    "premium-finance",
+    "Walk me through the premium finance cost example using only the original records."
+  ],
+  [
+    "Q219-3",
+    "premium-finance-changed",
+    "How much will the payment plan cost above the cash invoice? In the changed example instalment is £900."
+  ],
+  [
+    "Q219-4",
+    "premium-finance-missing",
+    "In the fictional premium finance cost example, instalment is missing. What should I ask for?"
+  ],
+  [
+    "Q219-5",
+    "premium-finance",
+    "Use the original fictional records. How much do the instalments and setup charge add to the cash premium?"
+  ],
+  [
+    "Q220-1",
+    "tail-period",
+    "How late is notice under the specimen discovery and extended reporting deadlines? Use the fictional original."
+  ],
+  [
+    "Q220-2",
+    "tail-period",
+    "Walk me through the extended reporting deadline example using only the original records."
+  ],
+  [
+    "Q220-3",
+    "tail-period-changed",
+    "How late is notice under the specimen discovery and extended reporting deadlines? In the changed example notice day is 174."
+  ],
+  [
+    "Q220-4",
+    "tail-period-missing",
+    "In the fictional extended reporting deadline example, notice day is missing. What should I ask for?"
+  ],
+  [
+    "Q220-5",
+    "tail-period",
+    "Use the original fictional records. Does the notification date fall outside the extended reporting period?"
+  ],
+  [
+    "Q221-1",
+    "client-invoice",
+    "What is the unexplained difference between the broker invoice and its agreed components? Use the fictional original."
+  ],
+  [
+    "Q221-2",
+    "client-invoice",
+    "Walk me through the client invoice build-up example using only the original records."
+  ],
+  [
+    "Q221-3",
+    "client-invoice-changed",
+    "What is the unexplained difference between the broker invoice and its agreed components? In the changed example billed is £74,000."
+  ],
+  [
+    "Q221-4",
+    "client-invoice-missing",
+    "In the fictional client invoice build-up example, billed is missing. What should I ask for?"
+  ],
+  [
+    "Q221-5",
+    "client-invoice",
+    "Use the original fictional records. Can the fee, charge and credit explain the total broker invoice?"
+  ],
+  [
+    "Q222-1",
+    "named-insureds",
+    "How many requested subsidiaries are missing from the revised schedule after removing duplicate rows? Use the fictional original."
+  ],
+  [
+    "Q222-2",
+    "named-insureds",
+    "Walk me through the named entity schedule example using only the original records."
+  ],
+  [
+    "Q222-3",
+    "named-insureds-changed",
+    "How many requested subsidiaries are missing from the revised schedule after removing duplicate rows? In the changed example duplicate rows is 1."
+  ],
+  [
+    "Q222-4",
+    "named-insureds-missing",
+    "In the fictional named entity schedule example, duplicate rows is missing. What should I ask for?"
+  ],
+  [
+    "Q222-5",
+    "named-insureds",
+    "Use the original fictional records. How many subsidiaries remain unmatched after deduplicating the entity schedule?"
+  ],
+  [
+    "Q223-1",
+    "order-uplift",
+    "How much extra nominal capacity is required when a client increases its placement order? Use the fictional original."
+  ],
+  [
+    "Q223-2",
+    "order-uplift",
+    "Walk me through the order expansion capacity example using only the original records."
+  ],
+  [
+    "Q223-3",
+    "order-uplift-changed",
+    "How much extra nominal capacity is required when a client increases its placement order? In the changed example new order is 70%."
+  ],
+  [
+    "Q223-4",
+    "order-uplift-missing",
+    "In the fictional order expansion capacity example, new order is missing. What should I ask for?"
+  ],
+  [
+    "Q223-5",
+    "order-uplift",
+    "Use the original fictional records. What extra market capacity do we still need to expand the order?"
+  ],
+  [
+    "Q224-1",
+    "sublimit-basis",
+    "How much more of a two-site loss fits under the quoted blanket wording? Use the fictional original."
+  ],
+  [
+    "Q224-2",
+    "sublimit-basis",
+    "Walk me through the per-location versus blanket sublimits example using only the original records."
+  ],
+  [
+    "Q224-3",
+    "sublimit-basis-changed",
+    "How much more of a two-site loss fits under the quoted blanket wording? In the changed example site b is £100,000."
+  ],
+  [
+    "Q224-4",
+    "sublimit-basis-missing",
+    "In the fictional per-location versus blanket sublimits example, site b is missing. What should I ask for?"
+  ],
+  [
+    "Q224-5",
+    "sublimit-basis",
+    "Use the original fictional records. Does a blanket limit make a difference when most damage is at one location?"
+  ],
+  [
+    "Q301-1",
+    "binder-capacity",
+    "How much annual written premium capacity would remain after this batch? Use the fictional original."
+  ],
+  [
+    "Q301-2",
+    "binder-capacity",
+    "Walk me through the binder capacity utilisation example using only the original records."
+  ],
+  [
+    "Q301-3",
+    "binder-capacity-changed",
+    "How much annual written premium capacity would remain after this batch? In the changed example new business is £420,000."
+  ],
+  [
+    "Q301-4",
+    "binder-capacity-missing",
+    "In the fictional binder capacity utilisation example, new business is missing. What should I ask for?"
+  ],
+  [
+    "Q301-5",
+    "binder-capacity",
+    "Use the original fictional records. Will this month's net writings breach the annual binder capacity?"
+  ],
+  [
+    "Q302-1",
+    "delegated-line",
+    "How much of a gross written risk exceeds the lesser of the binder line and risk-class restriction? Use the fictional original."
+  ],
+  [
+    "Q302-2",
+    "delegated-line",
+    "Walk me through the delegated line compliance example using only the original records."
+  ],
+  [
+    "Q302-3",
+    "delegated-line-changed",
+    "How much of a gross written risk exceeds the lesser of the binder line and risk-class restriction? In the changed example line pct is 30%."
+  ],
+  [
+    "Q302-4",
+    "delegated-line-missing",
+    "In the fictional delegated line compliance example, line pct is missing. What should I ask for?"
+  ],
+  [
+    "Q302-5",
+    "delegated-line",
+    "Use the original fictional records. Does the class-specific line cap bite before the general binder maximum?"
+  ],
+  [
+    "Q303-1",
+    "binder-dates",
+    "How many policy days extend past the permitted run-off horizon? Use the fictional original."
+  ],
+  [
+    "Q303-2",
+    "binder-dates",
+    "Walk me through the binder expiry run-off example using only the original records."
+  ],
+  [
+    "Q303-3",
+    "binder-dates-changed",
+    "How many policy days extend past the permitted run-off horizon? In the changed example duration days is 105."
+  ],
+  [
+    "Q303-4",
+    "binder-dates-missing",
+    "In the fictional binder expiry run-off example, duration days is missing. What should I ask for?"
+  ],
+  [
+    "Q303-5",
+    "binder-dates",
+    "Use the original fictional records. How long would the policy run beyond the binder's permitted run-off?"
+  ],
+  [
+    "Q304-1",
+    "policy-register",
+    "How many active policies lack a matching risk bordereau record? Use the fictional original."
+  ],
+  [
+    "Q304-2",
+    "policy-register",
+    "Walk me through the policy register completeness example using only the original records."
+  ],
+  [
+    "Q304-3",
+    "policy-register-changed",
+    "How many active policies lack a matching risk bordereau record? In the changed example duplicate roots is 0."
+  ],
+  [
+    "Q304-4",
+    "policy-register-missing",
+    "In the fictional policy register completeness example, duplicate roots is missing. What should I ask for?"
+  ],
+  [
+    "Q304-5",
+    "policy-register",
+    "Use the original fictional records. Which count of live policies is absent from the risk bordereau after removing movements?"
+  ],
+  [
+    "Q305-1",
+    "endorsement-sequence",
+    "How many sequence positions are missing between the first and last endorsement numbers? Use the fictional original."
+  ],
+  [
+    "Q305-2",
+    "endorsement-sequence",
+    "Walk me through the endorsement sequence holes example using only the original records."
+  ],
+  [
+    "Q305-3",
+    "endorsement-sequence-changed",
+    "How many sequence positions are missing between the first and last endorsement numbers? In the changed example duplicates is 0."
+  ],
+  [
+    "Q305-4",
+    "endorsement-sequence-missing",
+    "In the fictional endorsement sequence holes example, duplicates is missing. What should I ask for?"
+  ],
+  [
+    "Q305-5",
+    "endorsement-sequence",
+    "Use the original fictional records. Are any endorsement numbers skipped once repeated revisions are removed?"
+  ],
+  [
+    "Q306-1",
+    "cancellation-reversal",
+    "What residual premium remains after a cancellation and its reinstatement? Use the fictional original."
+  ],
+  [
+    "Q306-2",
+    "cancellation-reversal",
+    "Walk me through the cancellation reversal pair example using only the original records."
+  ],
+  [
+    "Q306-3",
+    "cancellation-reversal-changed",
+    "What residual premium remains after a cancellation and its reinstatement? In the changed example reinstatement is £4,200."
+  ],
+  [
+    "Q306-4",
+    "cancellation-reversal-missing",
+    "In the fictional cancellation reversal pair example, reinstatement is missing. What should I ask for?"
+  ],
+  [
+    "Q306-5",
+    "cancellation-reversal",
+    "Use the original fictional records. Was the cancelled premium fully reinstated by the later adjustment?"
+  ],
+  [
+    "Q307-1",
+    "panel-rounding",
+    "What rounding residual remains for the designated balancing market? Use the fictional original."
+  ],
+  [
+    "Q307-2",
+    "panel-rounding",
+    "Walk me through the capacity panel rounding residual example using only the original records."
+  ],
+  [
+    "Q307-3",
+    "panel-rounding-changed",
+    "What rounding residual remains for the designated balancing market? In the changed example premium is £100."
+  ],
+  [
+    "Q307-4",
+    "panel-rounding-missing",
+    "In the fictional capacity panel rounding residual example, premium is missing. What should I ask for?"
+  ],
+  [
+    "Q307-5",
+    "panel-rounding",
+    "Use the original fictional records. Do rounding differences leave a penny to allocate across the capacity panel?"
+  ],
+  [
+    "Q308-1",
+    "carrier-remittance",
+    "What amount should be explained between gross premium and the carrier statement? Use the fictional original."
+  ],
+  [
+    "Q308-2",
+    "carrier-remittance",
+    "Walk me through the carrier net remittance example using only the original records."
+  ],
+  [
+    "Q308-3",
+    "carrier-remittance-changed",
+    "What amount should be explained between gross premium and the carrier statement? In the changed example reported net is £62,500."
+  ],
+  [
+    "Q308-4",
+    "carrier-remittance-missing",
+    "In the fictional carrier net remittance example, reported net is missing. What should I ask for?"
+  ],
+  [
+    "Q308-5",
+    "carrier-remittance",
+    "Use the original fictional records. Can you explain the carrier remittance after fee and commission deductions?"
+  ],
+  [
+    "Q309-1",
+    "tiered-commission",
+    "How much commission accrues when only premium above the breakpoint earns the higher rate? Use the fictional original."
+  ],
+  [
+    "Q309-2",
+    "tiered-commission",
+    "Walk me through the marginal commission tiers example using only the original records."
+  ],
+  [
+    "Q309-3",
+    "tiered-commission-changed",
+    "How much commission accrues when only premium above the breakpoint earns the higher rate? In the changed example premium is £100,000."
+  ],
+  [
+    "Q309-4",
+    "tiered-commission-missing",
+    "In the fictional marginal commission tiers example, premium is missing. What should I ask for?"
+  ],
+  [
+    "Q309-5",
+    "tiered-commission",
+    "Use the original fictional records. How much of this book actually earns the upper commission band?"
+  ],
+  [
+    "Q310-1",
+    "profit-share",
+    "What illustrative profit share remains after expenses, claims and prior deficit? Use the fictional original."
+  ],
+  [
+    "Q310-2",
+    "profit-share",
+    "Walk me through the binder profit commission example using only the original records."
+  ],
+  [
+    "Q310-3",
+    "profit-share-changed",
+    "What illustrative profit share remains after expenses, claims and prior deficit? In the changed example claims is £310,000."
+  ],
+  [
+    "Q310-4",
+    "profit-share-missing",
+    "In the fictional binder profit commission example, claims is missing. What should I ask for?"
+  ],
+  [
+    "Q310-5",
+    "profit-share",
+    "Use the original fictional records. How much profit commission survives the deficit brought forward?"
+  ],
+  [
+    "Q311-1",
+    "commission-clawback",
+    "What part of the original commission would reverse on a partial cancellation? Use the fictional original."
+  ],
+  [
+    "Q311-2",
+    "commission-clawback",
+    "Walk me through the commission clawback example using only the original records."
+  ],
+  [
+    "Q311-3",
+    "commission-clawback-changed",
+    "What part of the original commission would reverse on a partial cancellation? In the changed example return premium is £30,000."
+  ],
+  [
+    "Q311-4",
+    "commission-clawback-missing",
+    "In the fictional commission clawback example, return premium is missing. What should I ask for?"
+  ],
+  [
+    "Q311-5",
+    "commission-clawback",
+    "Use the original fictional records. What commission is reversible on a partial premium refund?"
+  ],
+  [
+    "Q312-1",
+    "premium-cash",
+    "How much cash remains unidentified after matching exact premium references and refunds? Use the fictional original."
+  ],
+  [
+    "Q312-2",
+    "premium-cash",
+    "Walk me through the cash allocation exceptions example using only the original records."
+  ],
+  [
+    "Q312-3",
+    "premium-cash-changed",
+    "How much cash remains unidentified after matching exact premium references and refunds? In the changed example allocated is £53,000."
+  ],
+  [
+    "Q312-4",
+    "premium-cash-missing",
+    "In the fictional cash allocation exceptions example, allocated is missing. What should I ask for?"
+  ],
+  [
+    "Q312-5",
+    "premium-cash",
+    "Use the original fictional records. How much of the cash batch still lacks a matching premium reference?"
+  ],
+  [
+    "Q313-1",
+    "delegated-debt",
+    "What outstanding premium lies strictly beyond the thirty-day collection bucket? Use the fictional original."
+  ],
+  [
+    "Q313-2",
+    "delegated-debt",
+    "Walk me through the aged premium bucket example using only the original records."
+  ],
+  [
+    "Q313-3",
+    "delegated-debt-changed",
+    "What outstanding premium lies strictly beyond the thirty-day collection bucket? In the changed example age b is 30."
+  ],
+  [
+    "Q313-4",
+    "delegated-debt-missing",
+    "In the fictional aged premium bucket example, age b is missing. What should I ask for?"
+  ],
+  [
+    "Q313-5",
+    "delegated-debt",
+    "Use the original fictional records. What is the balance aged more than thirty days?"
+  ],
+  [
+    "Q314-1",
+    "reporting-cadence",
+    "How many reporting periods still lack an accepted file or valid nil return? Use the fictional original."
+  ],
+  [
+    "Q314-2",
+    "reporting-cadence",
+    "Walk me through the bordereau reporting cadence example using only the original records."
+  ],
+  [
+    "Q314-3",
+    "reporting-cadence-changed",
+    "How many reporting periods still lack an accepted file or valid nil return? In the changed example rejected is 0."
+  ],
+  [
+    "Q314-4",
+    "reporting-cadence-missing",
+    "In the fictional bordereau reporting cadence example, rejected is missing. What should I ask for?"
+  ],
+  [
+    "Q314-5",
+    "reporting-cadence",
+    "Use the original fictional records. Do the current accepted returns cover every expected reporting month?"
+  ],
+  [
+    "Q315-1",
+    "attachment-evidence",
+    "How many referral decisions lack a complete evidence pair? Use the fictional original."
+  ],
+  [
+    "Q315-2",
+    "attachment-evidence",
+    "Walk me through the referral evidence coverage example using only the original records."
+  ],
+  [
+    "Q315-3",
+    "attachment-evidence-changed",
+    "How many referral decisions lack a complete evidence pair? In the changed example both is 32."
+  ],
+  [
+    "Q315-4",
+    "attachment-evidence-missing",
+    "In the fictional referral evidence coverage example, both is missing. What should I ask for?"
+  ],
+  [
+    "Q315-5",
+    "attachment-evidence",
+    "Use the original fictional records. How many referral files are missing either rationale or sign-off?"
+  ],
+  [
+    "Q316-1",
+    "territory-mix",
+    "How much additional domestic premium would dilute the overseas share to the internal ceiling? Use the fictional original."
+  ],
+  [
+    "Q316-2",
+    "territory-mix",
+    "Walk me through the territorial mix cap example using only the original records."
+  ],
+  [
+    "Q316-3",
+    "territory-mix-changed",
+    "How much additional domestic premium would dilute the overseas share to the internal ceiling? In the changed example domestic is £900,000."
+  ],
+  [
+    "Q316-4",
+    "territory-mix-missing",
+    "In the fictional territorial mix cap example, domestic is missing. What should I ask for?"
+  ],
+  [
+    "Q316-5",
+    "territory-mix",
+    "Use the original fictional records. How much domestic volume would bring the overseas mix back inside target?"
+  ],
+  [
+    "Q317-1",
+    "claims-fund",
+    "What top-up would restore the fictional claims float to its target? Use the fictional original."
+  ],
+  [
+    "Q317-2",
+    "claims-fund",
+    "Walk me through the claims fund replenishment example using only the original records."
+  ],
+  [
+    "Q317-3",
+    "claims-fund-changed",
+    "What top-up would restore the fictional claims float to its target? In the changed example cash added is £45,000."
+  ],
+  [
+    "Q317-4",
+    "claims-fund-missing",
+    "In the fictional claims fund replenishment example, cash added is missing. What should I ask for?"
+  ],
+  [
+    "Q317-5",
+    "claims-fund",
+    "Use the original fictional records. How much replenishment would bring the claims float back to target?"
+  ],
+  [
+    "Q318-1",
+    "claims-mandate",
+    "How many of the separate claim and single-payment mandates are exceeded? Use the fictional original."
+  ],
+  [
+    "Q318-2",
+    "claims-mandate",
+    "Walk me through the claims handling mandate example using only the original records."
+  ],
+  [
+    "Q318-3",
+    "claims-mandate-changed",
+    "How many of the separate claim and single-payment mandates are exceeded? In the changed example reserve is £1,500."
+  ],
+  [
+    "Q318-4",
+    "claims-mandate-missing",
+    "In the fictional claims handling mandate example, reserve is missing. What should I ask for?"
+  ],
+  [
+    "Q318-5",
+    "claims-mandate",
+    "Use the original fictional records. Which claims handling limits fail when we check the whole loss and the latest payment?"
+  ],
+  [
+    "Q319-1",
+    "claim-snapshots",
+    "What portion of the change in incurred claims came from reserve movement rather than payments? Use the fictional original."
+  ],
+  [
+    "Q319-2",
+    "claim-snapshots",
+    "Walk me through the claims bordereau movement example using only the original records."
+  ],
+  [
+    "Q319-3",
+    "claim-snapshots-changed",
+    "What portion of the change in incurred claims came from reserve movement rather than payments? In the changed example current incurred is £205,000."
+  ],
+  [
+    "Q319-4",
+    "claim-snapshots-missing",
+    "In the fictional claims bordereau movement example, current incurred is missing. What should I ask for?"
+  ],
+  [
+    "Q319-5",
+    "claim-snapshots",
+    "Use the original fictional records. Can we split the claims movement between reserve changes and payments?"
+  ],
+  [
+    "Q320-1",
+    "premium-tax-base",
+    "What charge difference follows from wrongly including exempt premium in the fictional base? Use the fictional original."
+  ],
+  [
+    "Q320-2",
+    "premium-tax-base",
+    "Walk me through the taxable base exception example using only the original records."
+  ],
+  [
+    "Q320-3",
+    "premium-tax-base-changed",
+    "What charge difference follows from wrongly including exempt premium in the fictional base? In the changed example exempt is £0."
+  ],
+  [
+    "Q320-4",
+    "premium-tax-base-missing",
+    "In the fictional taxable base exception example, exempt is missing. What should I ask for?"
+  ],
+  [
+    "Q320-5",
+    "premium-tax-base",
+    "Use the original fictional records. How much of the stated charge comes from including exempt business by mistake?"
+  ],
+  [
+    "Q321-1",
+    "split-periods",
+    "How much premium is earned after the monthly reporting cut-off? Use the fictional original."
+  ],
+  [
+    "Q321-2",
+    "split-periods",
+    "Walk me through the reporting cut-off allocation example using only the original records."
+  ],
+  [
+    "Q321-3",
+    "split-periods-changed",
+    "How much premium is earned after the monthly reporting cut-off? In the changed example cutoff day is 34."
+  ],
+  [
+    "Q321-4",
+    "split-periods-missing",
+    "In the fictional reporting cut-off allocation example, cutoff day is missing. What should I ask for?"
+  ],
+  [
+    "Q321-5",
+    "split-periods",
+    "Use the original fictional records. How much earned premium belongs in the next reporting period?"
+  ],
+  [
+    "Q322-1",
+    "data-defects",
+    "What percentage of risk rows fail at least one of two validation checks? Use the fictional original."
+  ],
+  [
+    "Q322-2",
+    "data-defects",
+    "Walk me through the unique defective rows example using only the original records."
+  ],
+  [
+    "Q322-3",
+    "data-defects-changed",
+    "What percentage of risk rows fail at least one of two validation checks? In the changed example both is 9."
+  ],
+  [
+    "Q322-4",
+    "data-defects-missing",
+    "In the fictional unique defective rows example, both is missing. What should I ask for?"
+  ],
+  [
+    "Q322-5",
+    "data-defects",
+    "Use the original fictional records. What percentage of rows are affected if some fail two data checks?"
+  ],
+  [
+    "Q323-1",
+    "binder-fees",
+    "What shortfall to the annual delegated service fee remains after quarterly accruals? Use the fictional original."
+  ],
+  [
+    "Q323-2",
+    "binder-fees",
+    "Walk me through the minimum service fee adjustment example using only the original records."
+  ],
+  [
+    "Q323-3",
+    "binder-fees-changed",
+    "What shortfall to the annual delegated service fee remains after quarterly accruals? In the changed example premium is £1,000,000."
+  ],
+  [
+    "Q323-4",
+    "binder-fees-missing",
+    "In the fictional minimum service fee adjustment example, premium is missing. What should I ask for?"
+  ],
+  [
+    "Q323-5",
+    "binder-fees",
+    "Use the original fictional records. What fee adjustment follows from the annual service minimum?"
+  ],
+  [
+    "Q324-1",
+    "sample-expansion",
+    "How many more files must be reviewed after the sample breach trigger is reached? Use the fictional original."
+  ],
+  [
+    "Q324-2",
+    "sample-expansion",
+    "Walk me through the audit sample escalation example using only the original records."
+  ],
+  [
+    "Q324-3",
+    "sample-expansion-changed",
+    "How many more files must be reviewed after the sample breach trigger is reached? In the changed example defects is 2."
+  ],
+  [
+    "Q324-4",
+    "sample-expansion-missing",
+    "In the fictional audit sample escalation example, defects is missing. What should I ask for?"
+  ],
+  [
+    "Q324-5",
+    "sample-expansion",
+    "Use the original fictional records. Should our audit sample grow based on the observed breach count?"
+  ],
+  [
+    "Q401-1",
+    "quota-share",
+    "What premium stays with the cedent after the cession and non-cedable charge? Use the fictional original."
+  ],
+  [
+    "Q401-2",
+    "quota-share",
+    "Walk me through the quota share premium cession example using only the original records."
+  ],
+  [
+    "Q401-3",
+    "quota-share-changed",
+    "What premium stays with the cedent after the cession and non-cedable charge? In the changed example share pct is 0%."
+  ],
+  [
+    "Q401-4",
+    "quota-share-missing",
+    "In the fictional quota share premium cession example, share pct is missing. What should I ask for?"
+  ],
+  [
+    "Q401-5",
+    "quota-share",
+    "Use the original fictional records. What premium stays with the cedent once we exclude the fixed charge from quota share?"
+  ],
+  [
+    "Q402-1",
+    "ceding-commission",
+    "How much ceded premium remains after a fixed commission on signed premium movements? Use the fictional original."
+  ],
+  [
+    "Q402-2",
+    "ceding-commission",
+    "Walk me through the ceding commission net account example using only the original records."
+  ],
+  [
+    "Q402-3",
+    "ceding-commission-changed",
+    "How much ceded premium remains after a fixed commission on signed premium movements? In the changed example commission pct is 0%."
+  ],
+  [
+    "Q402-4",
+    "ceding-commission-missing",
+    "In the fictional ceding commission net account example, commission pct is missing. What should I ask for?"
+  ],
+  [
+    "Q402-5",
+    "ceding-commission",
+    "Use the original fictional records. What is net ceded premium after returns and ceding commission?"
+  ],
+  [
+    "Q403-1",
+    "surplus-treaty",
+    "What amount of a large risk exceeds the cedent retention plus four surplus lines? Use the fictional original."
+  ],
+  [
+    "Q403-2",
+    "surplus-treaty",
+    "Walk me through the surplus lines capacity example using only the original records."
+  ],
+  [
+    "Q403-3",
+    "surplus-treaty-changed",
+    "What amount of a large risk exceeds the cedent retention plus four surplus lines? In the changed example risk is £5,000,000."
+  ],
+  [
+    "Q403-4",
+    "surplus-treaty-missing",
+    "In the fictional surplus lines capacity example, risk is missing. What should I ask for?"
+  ],
+  [
+    "Q403-5",
+    "surplus-treaty",
+    "Use the original fictional records. Can four surplus lines accommodate the whole amount beyond retention?"
+  ],
+  [
+    "Q404-1",
+    "surplus-loss",
+    "What proportional loss follows the amount actually ceded on the insured risk? Use the fictional original."
+  ],
+  [
+    "Q404-2",
+    "surplus-loss",
+    "Walk me through the surplus loss participation example using only the original records."
+  ],
+  [
+    "Q404-3",
+    "surplus-loss-changed",
+    "What proportional loss follows the amount actually ceded on the insured risk? In the changed example ceded amount is £0."
+  ],
+  [
+    "Q404-4",
+    "surplus-loss-missing",
+    "In the fictional surplus loss participation example, ceded amount is missing. What should I ask for?"
+  ],
+  [
+    "Q404-5",
+    "surplus-loss",
+    "Use the original fictional records. How much of a partial claim follows the original surplus cession ratio?"
+  ],
+  [
+    "Q405-1",
+    "facultative-need",
+    "How much facultative protection is still needed after automatic capacity and a confirmed special acceptance? Use the fictional original."
+  ],
+  [
+    "Q405-2",
+    "facultative-need",
+    "Walk me through the facultative capacity requirement example using only the original records."
+  ],
+  [
+    "Q405-3",
+    "facultative-need-changed",
+    "How much facultative protection is still needed after automatic capacity and a confirmed special acceptance? In the changed example special is £2,000,000."
+  ],
+  [
+    "Q405-4",
+    "facultative-need-missing",
+    "In the fictional facultative capacity requirement example, special is missing. What should I ask for?"
+  ],
+  [
+    "Q405-5",
+    "facultative-need",
+    "Use the original fictional records. What facultative gap is left after a documented special acceptance?"
+  ],
+  [
+    "Q406-1",
+    "risk-excess",
+    "How do two insured risks respond to a separate retention on each risk? Use the fictional original."
+  ],
+  [
+    "Q406-2",
+    "risk-excess",
+    "Walk me through the per-risk excess recoveries example using only the original records."
+  ],
+  [
+    "Q406-3",
+    "risk-excess-changed",
+    "How do two insured risks respond to a separate retention on each risk? In the changed example risk b is £400,000."
+  ],
+  [
+    "Q406-4",
+    "risk-excess-missing",
+    "In the fictional per-risk excess recoveries example, risk b is missing. What should I ask for?"
+  ],
+  [
+    "Q406-5",
+    "risk-excess",
+    "Use the original fictional records. How much do we recover if the retention resets separately on each insured risk?"
+  ],
+  [
+    "Q407-1",
+    "annual-aggregate",
+    "How much of the latest otherwise eligible recovery fails against remaining annual capacity? Use the fictional original."
+  ],
+  [
+    "Q407-2",
+    "annual-aggregate",
+    "Walk me through the annual aggregate exhaustion example using only the original records."
+  ],
+  [
+    "Q407-3",
+    "annual-aggregate-changed",
+    "How much of the latest otherwise eligible recovery fails against remaining annual capacity? In the changed example current is £200,000."
+  ],
+  [
+    "Q407-4",
+    "annual-aggregate-missing",
+    "In the fictional annual aggregate exhaustion example, current is missing. What should I ask for?"
+  ],
+  [
+    "Q407-5",
+    "annual-aggregate",
+    "Use the original fictional records. How much otherwise eligible recovery is blocked by the exhausted annual limit?"
+  ],
+  [
+    "Q408-1",
+    "aggregate-deductible",
+    "What incremental excess emerges when this batch crosses the accumulated deductible? Use the fictional original."
+  ],
+  [
+    "Q408-2",
+    "aggregate-deductible",
+    "Walk me through the annual aggregate deductible example using only the original records."
+  ],
+  [
+    "Q408-3",
+    "aggregate-deductible-changed",
+    "What incremental excess emerges when this batch crosses the accumulated deductible? In the changed example batch is £150,000."
+  ],
+  [
+    "Q408-4",
+    "aggregate-deductible-missing",
+    "In the fictional annual aggregate deductible example, batch is missing. What should I ask for?"
+  ],
+  [
+    "Q408-5",
+    "aggregate-deductible",
+    "Use the original fictional records. What part of this loss batch crosses the cumulative annual deductible?"
+  ],
+  [
+    "Q409-1",
+    "stop-loss",
+    "What annual recovery lies between the specified attachment and exhaustion loss ratios? Use the fictional original."
+  ],
+  [
+    "Q409-2",
+    "stop-loss",
+    "Walk me through the loss ratio stop loss example using only the original records."
+  ],
+  [
+    "Q409-3",
+    "stop-loss-changed",
+    "What annual recovery lies between the specified attachment and exhaustion loss ratios? In the changed example annual losses is £6,000,000."
+  ],
+  [
+    "Q409-4",
+    "stop-loss-missing",
+    "In the fictional loss ratio stop loss example, annual losses is missing. What should I ask for?"
+  ],
+  [
+    "Q409-5",
+    "stop-loss",
+    "Use the original fictional records. Where do annual losses fall between the two stop loss ratio points?"
+  ],
+  [
+    "Q410-1",
+    "reinstatement-cost",
+    "What additional premium follows a restoration priced pro rata by amount and time? Use the fictional original."
+  ],
+  [
+    "Q410-2",
+    "reinstatement-cost",
+    "Walk me through the reinstatement premium example using only the original records."
+  ],
+  [
+    "Q410-3",
+    "reinstatement-cost-changed",
+    "What additional premium follows a restoration priced pro rata by amount and time? In the changed example restored is £1,000,000."
+  ],
+  [
+    "Q410-4",
+    "reinstatement-cost-missing",
+    "In the fictional reinstatement premium example, restored is missing. What should I ask for?"
+  ],
+  [
+    "Q410-5",
+    "reinstatement-cost",
+    "Use the original fictional records. Price a paid reinstatement for the restored amount and the time still to run."
+  ],
+  [
+    "Q411-1",
+    "reinstatement-balance",
+    "How much of the exhausted event limit can be restored from the remaining entitlement? Use the fictional original."
+  ],
+  [
+    "Q411-2",
+    "reinstatement-balance",
+    "Walk me through the remaining reinstatement rights example using only the original records."
+  ],
+  [
+    "Q411-3",
+    "reinstatement-balance-changed",
+    "How much of the exhausted event limit can be restored from the remaining entitlement? In the changed example used restoration is £2,000,000."
+  ],
+  [
+    "Q411-4",
+    "reinstatement-balance-missing",
+    "In the fictional remaining reinstatement rights example, used restoration is missing. What should I ask for?"
+  ],
+  [
+    "Q411-5",
+    "reinstatement-balance",
+    "Use the original fictional records. What portion of the exhausted limit can we still reinstate?"
+  ],
+  [
+    "Q412-1",
+    "inuring-order",
+    "How much does the excess layer recovery change when a proportional cession responds first? Use the fictional original."
+  ],
+  [
+    "Q412-2",
+    "inuring-order",
+    "Walk me through the inuring order sensitivity example using only the original records."
+  ],
+  [
+    "Q412-3",
+    "inuring-order-changed",
+    "How much does the excess layer recovery change when a proportional cession responds first? In the changed example quota pct is 0%."
+  ],
+  [
+    "Q412-4",
+    "inuring-order-missing",
+    "In the fictional inuring order sensitivity example, quota pct is missing. What should I ask for?"
+  ],
+  [
+    "Q412-5",
+    "inuring-order",
+    "Use the original fictional records. How does the excess recovery move if proportional cover inures first?"
+  ],
+  [
+    "Q413-1",
+    "hours-window",
+    "How much loss lies in the larger of two candidate time windows? Use the fictional original."
+  ],
+  [
+    "Q413-2",
+    "hours-window",
+    "Walk me through the hours clause sensitivity example using only the original records."
+  ],
+  [
+    "Q413-3",
+    "hours-window-changed",
+    "How much loss lies in the larger of two candidate time windows? In the changed example last is £200,000."
+  ],
+  [
+    "Q413-4",
+    "hours-window-missing",
+    "In the fictional hours clause sensitivity example, last is missing. What should I ask for?"
+  ],
+  [
+    "Q413-5",
+    "hours-window",
+    "Use the original fictional records. Which of the two 72-hour windows captures more eligible loss?"
+  ],
+  [
+    "Q414-1",
+    "subscription-recovery",
+    "How much of the layer recovery is unallocated after two signed market shares? Use the fictional original."
+  ],
+  [
+    "Q414-2",
+    "subscription-recovery",
+    "Walk me through the reinsurer subscription shares example using only the original records."
+  ],
+  [
+    "Q414-3",
+    "subscription-recovery-changed",
+    "How much of the layer recovery is unallocated after two signed market shares? In the changed example market b is 55%."
+  ],
+  [
+    "Q414-4",
+    "subscription-recovery-missing",
+    "In the fictional reinsurer subscription shares example, market b is missing. What should I ask for?"
+  ],
+  [
+    "Q414-5",
+    "subscription-recovery",
+    "Use the original fictional records. What part of the recovery lacks a signed market allocation?"
+  ],
+  [
+    "Q415-1",
+    "treaty-cash-call",
+    "What unadvanced balance qualifies under a full-balance cash call trigger? Use the fictional original."
+  ],
+  [
+    "Q415-2",
+    "treaty-cash-call",
+    "Walk me through the treaty cash call threshold example using only the original records."
+  ],
+  [
+    "Q415-3",
+    "treaty-cash-call-changed",
+    "What unadvanced balance qualifies under a full-balance cash call trigger? In the changed example advanced is £350,000."
+  ],
+  [
+    "Q415-4",
+    "treaty-cash-call-missing",
+    "In the fictional treaty cash call threshold example, advanced is missing. What should I ask for?"
+  ],
+  [
+    "Q415-5",
+    "treaty-cash-call",
+    "Use the original fictional records. What is the full qualifying cash call balance after advances?"
+  ],
+  [
+    "Q416-1",
+    "funds-withheld",
+    "What withheld funds balance remains after new withholding, releases and credited interest? Use the fictional original."
+  ],
+  [
+    "Q416-2",
+    "funds-withheld",
+    "Walk me through the funds withheld roll-forward example using only the original records."
+  ],
+  [
+    "Q416-3",
+    "funds-withheld-changed",
+    "What withheld funds balance remains after new withholding, releases and credited interest? In the changed example interest pct is 0%."
+  ],
+  [
+    "Q416-4",
+    "funds-withheld-missing",
+    "In the fictional funds withheld roll-forward example, interest pct is missing. What should I ask for?"
+  ],
+  [
+    "Q416-5",
+    "funds-withheld",
+    "Use the original fictional records. Roll forward the funds withheld balance including interest and releases."
+  ],
+  [
+    "Q417-1",
+    "collateral-gap",
+    "What secured shortfall remains after the assumed haircut on pledged assets? Use the fictional original."
+  ],
+  [
+    "Q417-2",
+    "collateral-gap",
+    "Walk me through the collateral haircut coverage example using only the original records."
+  ],
+  [
+    "Q417-3",
+    "collateral-gap-changed",
+    "What secured shortfall remains after the assumed haircut on pledged assets? In the changed example haircut pct is 4%."
+  ],
+  [
+    "Q417-4",
+    "collateral-gap-missing",
+    "In the fictional collateral haircut coverage example, haircut pct is missing. What should I ask for?"
+  ],
+  [
+    "Q417-5",
+    "collateral-gap",
+    "Use the original fictional records. How much of the security requirement remains unmet after the haircut?"
+  ],
+  [
+    "Q418-1",
+    "rate-on-line",
+    "What gross rate on line follows the annual layer premium and full limit? Use the fictional original."
+  ],
+  [
+    "Q418-2",
+    "rate-on-line",
+    "Walk me through the rate on line example using only the original records."
+  ],
+  [
+    "Q418-3",
+    "rate-on-line-changed",
+    "What gross rate on line follows the annual layer premium and full limit? In the changed example layer premium is £240,000."
+  ],
+  [
+    "Q418-4",
+    "rate-on-line-missing",
+    "In the fictional rate on line example, layer premium is missing. What should I ask for?"
+  ],
+  [
+    "Q418-5",
+    "rate-on-line",
+    "Use the original fictional records. What does the annual layer cost as a percentage of full capacity?"
+  ],
+  [
+    "Q419-1",
+    "deposit-premium",
+    "How much additional treaty premium arises from the final subject premium declaration? Use the fictional original."
+  ],
+  [
+    "Q419-2",
+    "deposit-premium",
+    "Walk me through the minimum deposit adjustment example using only the original records."
+  ],
+  [
+    "Q419-3",
+    "deposit-premium-changed",
+    "How much additional treaty premium arises from the final subject premium declaration? In the changed example declared is £7,000,000."
+  ],
+  [
+    "Q419-4",
+    "deposit-premium-missing",
+    "In the fictional minimum deposit adjustment example, declared is missing. What should I ask for?"
+  ],
+  [
+    "Q419-5",
+    "deposit-premium",
+    "Use the original fictional records. How does the final declaration change the minimum and deposit balance?"
+  ],
+  [
+    "Q420-1",
+    "sliding-commission",
+    "How many percentage points does the adjusted sliding commission move from its provisional rate? Use the fictional original."
+  ],
+  [
+    "Q420-2",
+    "sliding-commission",
+    "Walk me through the sliding scale adjustment example using only the original records."
+  ],
+  [
+    "Q420-3",
+    "sliding-commission-changed",
+    "How many percentage points does the adjusted sliding commission move from its provisional rate? In the changed example loss ratio is 90%."
+  ],
+  [
+    "Q420-4",
+    "sliding-commission-missing",
+    "In the fictional sliding scale adjustment example, loss ratio is missing. What should I ask for?"
+  ],
+  [
+    "Q420-5",
+    "sliding-commission",
+    "Use the original fictional records. How many commission points does this loss ratio move under the sliding scale?"
+  ],
+  [
+    "Q421-1",
+    "treaty-notice",
+    "How far above the reporting point is the revised expected ultimate loss? Use the fictional original."
+  ],
+  [
+    "Q421-2",
+    "treaty-notice",
+    "Walk me through the treaty notice trigger example using only the original records."
+  ],
+  [
+    "Q421-3",
+    "treaty-notice-changed",
+    "How far above the reporting point is the revised expected ultimate loss? In the changed example outstanding is £450,000."
+  ],
+  [
+    "Q421-4",
+    "treaty-notice-missing",
+    "In the fictional treaty notice trigger example, outstanding is missing. What should I ask for?"
+  ],
+  [
+    "Q421-5",
+    "treaty-notice",
+    "Use the original fictional records. Is the expected ultimate above the internal treaty reporting trigger?"
+  ],
+  [
+    "Q422-1",
+    "commutation",
+    "What difference remains between a lump sum and the assumed settlement components? Use the fictional original."
+  ],
+  [
+    "Q422-2",
+    "commutation",
+    "Walk me through the commutation balance illustration example using only the original records."
+  ],
+  [
+    "Q422-3",
+    "commutation-changed",
+    "What difference remains between a lump sum and the assumed settlement components? In the changed example offer is £460,000."
+  ],
+  [
+    "Q422-4",
+    "commutation-missing",
+    "In the fictional commutation balance illustration example, offer is missing. What should I ask for?"
+  ],
+  [
+    "Q422-5",
+    "commutation",
+    "Use the original fictional records. How far is the lump sum from the assumed discounted settlement balance?"
+  ],
+  [
+    "Q423-1",
+    "risk-attaching",
+    "How much loss changes allocation when switching treaty year basis? Use the fictional original."
+  ],
+  [
+    "Q423-2",
+    "risk-attaching",
+    "Walk me through the risks attaching versus losses occurring example using only the original records."
+  ],
+  [
+    "Q423-3",
+    "risk-attaching-changed",
+    "How much loss changes allocation when switching treaty year basis? In the changed example risk start is 100."
+  ],
+  [
+    "Q423-4",
+    "risk-attaching-missing",
+    "In the fictional risks attaching versus losses occurring example, risk start is missing. What should I ask for?"
+  ],
+  [
+    "Q423-5",
+    "risk-attaching",
+    "Use the original fictional records. Does the allocated treaty year change if we look at inception rather than loss date?"
+  ],
+  [
+    "Q424-1",
+    "recovery-ledger",
+    "What recovery balance remains after receipts, write-offs and revised estimates? Use the fictional original."
+  ],
+  [
+    "Q424-2",
+    "recovery-ledger",
+    "Walk me through the recoverable collections bridge example using only the original records."
+  ],
+  [
+    "Q424-3",
+    "recovery-ledger-changed",
+    "What recovery balance remains after receipts, write-offs and revised estimates? In the changed example receipts is £600,000."
+  ],
+  [
+    "Q424-4",
+    "recovery-ledger-missing",
+    "In the fictional recoverable collections bridge example, receipts is missing. What should I ask for?"
+  ],
+  [
+    "Q424-5",
+    "recovery-ledger",
+    "Use the original fictional records. How much is still outstanding after recovery receipts and write-offs?"
+  ]
 ]

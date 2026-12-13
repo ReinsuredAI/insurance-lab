@@ -1,0 +1,367 @@
+{
+  "hours-window": {
+    "assumptions": "Losses occur at hours 0, 48 and 84. Compare two half-open 72-hour windows starting at 0 and 48. The middle loss appears in both alternatives. Never add windows or infer common cause.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "early",
+        "formula": "first + middle",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 100000000
+      },
+      {
+        "field": "late",
+        "formula": "middle + last",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 135000000
+      },
+      {
+        "field": "largest",
+        "formula": "max(early, late)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 135000000
+      }
+    ],
+    "headline": "largest = £1,350,000",
+    "input": {
+      "first": 40000000,
+      "last": 75000000,
+      "middle": 60000000
+    },
+    "input_units": {
+      "first": "GBP minor",
+      "last": "GBP minor",
+      "middle": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "hours-window",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "first",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "middle",
+            "£600,000"
+          ],
+          [
+            "R3",
+            "last",
+            "£750,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "early",
+            "first + middle",
+            "£1,000,000",
+            "R1, R2"
+          ],
+          [
+            "late",
+            "middle + last",
+            "£1,350,000",
+            "R2, R3"
+          ],
+          [
+            "largest",
+            "max(early, late)",
+            "£1,350,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-hours-window",
+    "variation": "Original case"
+  },
+  "hours-window-changed": {
+    "assumptions": "Losses occur at hours 0, 48 and 84. Compare two half-open 72-hour windows starting at 0 and 48. The middle loss appears in both alternatives. Never add windows or infer common cause.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "early",
+        "formula": "first + middle",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 100000000
+      },
+      {
+        "field": "late",
+        "formula": "middle + last",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 80000000
+      },
+      {
+        "field": "largest",
+        "formula": "max(early, late)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 100000000
+      }
+    ],
+    "headline": "largest = £1,000,000",
+    "input": {
+      "first": 40000000,
+      "last": 20000000,
+      "middle": 60000000
+    },
+    "input_units": {
+      "first": "GBP minor",
+      "last": "GBP minor",
+      "middle": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "hours-window-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "first",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "middle",
+            "£600,000"
+          ],
+          [
+            "R3",
+            "last",
+            "£200,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "early",
+            "first + middle",
+            "£1,000,000",
+            "R1, R2"
+          ],
+          [
+            "late",
+            "middle + last",
+            "£800,000",
+            "R2, R3"
+          ],
+          [
+            "largest",
+            "max(early, late)",
+            "£1,000,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-hours-window",
+    "variation": "Change last only"
+  },
+  "hours-window-missing": {
+    "assumptions": "Losses occur at hours 0, 48 and 84. Compare two half-open 72-hour windows starting at 0 and 48. The middle loss appears in both alternatives. Never add windows or infer common cause.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "last"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "early",
+        "formula": "first + middle",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 100000000
+      },
+      {
+        "field": "late",
+        "formula": "middle + last",
+        "reason": "Confirm last in R3 before calculating.",
+        "sources": [
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "largest",
+        "formula": "max(early, late)",
+        "reason": "Confirm last in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm last in R3 before calculating.",
+    "input": {
+      "first": 40000000,
+      "last": null,
+      "middle": 60000000
+    },
+    "input_units": {
+      "first": "GBP minor",
+      "last": "GBP minor",
+      "middle": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "hours-window-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "first",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "middle",
+            "£600,000"
+          ],
+          [
+            "R3",
+            "last",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "early",
+            "first + middle",
+            "£1,000,000",
+            "R1, R2"
+          ],
+          [
+            "late",
+            "middle + last",
+            "Withheld",
+            "R2, R3"
+          ],
+          [
+            "largest",
+            "max(early, late)",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "measure-hours-window",
+    "variation": "Withhold last"
+  }
+}

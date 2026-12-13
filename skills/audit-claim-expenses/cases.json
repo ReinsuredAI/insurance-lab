@@ -1,0 +1,56 @@
+{
+  "claim-expenses": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "defence": 12000000,
+      "liability": 20000000,
+      "limit": 50000000,
+      "prior_indemnity": 25000000
+    },
+    "input_units": {
+      "defence": "GBP minor",
+      "liability": "GBP minor",
+      "limit": "GBP minor",
+      "prior_indemnity": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-claim-expenses",
+    "variation": "Original case"
+  },
+  "claim-expenses-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "defence": 0,
+      "liability": 20000000,
+      "limit": 50000000,
+      "prior_indemnity": 25000000
+    },
+    "input_units": {
+      "defence": "GBP minor",
+      "liability": "GBP minor",
+      "limit": "GBP minor",
+      "prior_indemnity": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-claim-expenses",
+    "variation": "Change defence only"
+  },
+  "claim-expenses-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "defence": null,
+      "liability": 20000000,
+      "limit": 50000000,
+      "prior_indemnity": 25000000
+    },
+    "input_units": {
+      "defence": "GBP minor",
+      "liability": "GBP minor",
+      "limit": "GBP minor",
+      "prior_indemnity": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-claim-expenses",
+    "variation": "Withhold defence"
+  }
+}

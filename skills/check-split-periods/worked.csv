@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,1,Source,R1
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,1,Field,premium
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,1,Value,"£8,000"
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,2,Source,R2
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,2,Field,first day
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,2,Value,27
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,3,Source,R3
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,3,Field,last day
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,3,Value,34
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,4,Source,R4
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,4,Field,cutoff day
+check-split-periods,1.0.1,split-periods,complete,Fictional source records,4,Value,30
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,1,Step,term days
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,1,Rule,last_day - first_day + 1
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,1,Result,8
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,1,Evidence,"R2, R3"
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,2,Step,after days
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,2,Rule,"max(0, last_day - max(cutoff_day, first_day - 1))"
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,2,Result,4
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,2,Evidence,"R2, R3, R4"
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,3,Step,next period
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,3,Rule,"pro(premium, after_days, term_days)"
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,3,Result,"£4,000"
+check-split-periods,1.0.1,split-periods,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

@@ -1,0 +1,50 @@
+{
+  "surplus-loss": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "ceded_amount": 420000000,
+      "covered_loss": 18000000,
+      "insured": 600000000
+    },
+    "input_units": {
+      "ceded_amount": "GBP minor",
+      "covered_loss": "GBP minor",
+      "insured": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-surplus-loss",
+    "variation": "Original case"
+  },
+  "surplus-loss-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "ceded_amount": 0,
+      "covered_loss": 18000000,
+      "insured": 600000000
+    },
+    "input_units": {
+      "ceded_amount": "GBP minor",
+      "covered_loss": "GBP minor",
+      "insured": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-surplus-loss",
+    "variation": "Change ceded amount only"
+  },
+  "surplus-loss-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "ceded_amount": null,
+      "covered_loss": 18000000,
+      "insured": 600000000
+    },
+    "input_units": {
+      "ceded_amount": "GBP minor",
+      "covered_loss": "GBP minor",
+      "insured": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "calculate-surplus-loss",
+    "variation": "Withhold ceded amount"
+  }
+}

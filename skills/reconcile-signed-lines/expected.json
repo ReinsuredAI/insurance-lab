@@ -1,0 +1,343 @@
+{
+  "signed-lines": {
+    "assumptions": "Use signed shares of the whole risk. A negative gap indicates oversigning. Never normalise lines or confirm placement automatically.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "signed",
+        "formula": "lead + follow_a + follow_b",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": 9500
+      },
+      {
+        "field": "gap",
+        "formula": "order - signed",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": 500
+      }
+    ],
+    "headline": "gap = 5%",
+    "input": {
+      "follow_a": 3000,
+      "follow_b": 2000,
+      "lead": 4500,
+      "order": 10000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "lead": "basis points",
+      "order": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "signed-lines",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "order",
+            "100%"
+          ],
+          [
+            "R2",
+            "lead",
+            "45%"
+          ],
+          [
+            "R3",
+            "follow a",
+            "30%"
+          ],
+          [
+            "R4",
+            "follow b",
+            "20%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "signed",
+            "lead + follow_a + follow_b",
+            "95%",
+            "R2, R3, R4"
+          ],
+          [
+            "gap",
+            "order - signed",
+            "5%",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-signed-lines",
+    "variation": "Original case"
+  },
+  "signed-lines-changed": {
+    "assumptions": "Use signed shares of the whole risk. A negative gap indicates oversigning. Never normalise lines or confirm placement automatically.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "signed",
+        "formula": "lead + follow_a + follow_b",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": 10000
+      },
+      {
+        "field": "gap",
+        "formula": "order - signed",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": 0
+      }
+    ],
+    "headline": "gap = 0%",
+    "input": {
+      "follow_a": 3000,
+      "follow_b": 2500,
+      "lead": 4500,
+      "order": 10000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "lead": "basis points",
+      "order": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "signed-lines-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "order",
+            "100%"
+          ],
+          [
+            "R2",
+            "lead",
+            "45%"
+          ],
+          [
+            "R3",
+            "follow a",
+            "30%"
+          ],
+          [
+            "R4",
+            "follow b",
+            "25%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "signed",
+            "lead + follow_a + follow_b",
+            "100%",
+            "R2, R3, R4"
+          ],
+          [
+            "gap",
+            "order - signed",
+            "0%",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-signed-lines",
+    "variation": "Change follow b only"
+  },
+  "signed-lines-missing": {
+    "assumptions": "Use signed shares of the whole risk. A negative gap indicates oversigning. Never normalise lines or confirm placement automatically.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "follow_b"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "signed",
+        "formula": "lead + follow_a + follow_b",
+        "reason": "Confirm follow b in R4 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": null
+      },
+      {
+        "field": "gap",
+        "formula": "order - signed",
+        "reason": "Confirm follow b in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "basis points",
+        "value": null
+      }
+    ],
+    "headline": "Confirm follow b in R4 before calculating.",
+    "input": {
+      "follow_a": 3000,
+      "follow_b": null,
+      "lead": 4500,
+      "order": 10000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "lead": "basis points",
+      "order": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "signed-lines-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "order",
+            "100%"
+          ],
+          [
+            "R2",
+            "lead",
+            "45%"
+          ],
+          [
+            "R3",
+            "follow a",
+            "30%"
+          ],
+          [
+            "R4",
+            "follow b",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "signed",
+            "lead + follow_a + follow_b",
+            "Withheld",
+            "R2, R3, R4"
+          ],
+          [
+            "gap",
+            "order - signed",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-signed-lines",
+    "variation": "Withhold follow b"
+  }
+}

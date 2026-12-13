@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+review-waiting-period,1.0.1,waiting-period,complete,Fictional source records,1,Source,R1
+review-waiting-period,1.0.1,waiting-period,complete,Fictional source records,1,Field,outage days
+review-waiting-period,1.0.1,waiting-period,complete,Fictional source records,1,Value,11
+review-waiting-period,1.0.1,waiting-period,complete,Fictional source records,2,Source,R2
+review-waiting-period,1.0.1,waiting-period,complete,Fictional source records,2,Field,waiting days
+review-waiting-period,1.0.1,waiting-period,complete,Fictional source records,2,Value,3
+review-waiting-period,1.0.1,waiting-period,complete,Fictional source records,3,Source,R3
+review-waiting-period,1.0.1,waiting-period,complete,Fictional source records,3,Field,daily loss
+review-waiting-period,1.0.1,waiting-period,complete,Fictional source records,3,Value,"£2,400"
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,1,Step,unpaid days
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,1,Rule,"min(outage_days, waiting_days)"
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,1,Result,3
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,1,Evidence,"R1, R2"
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,2,Step,remaining days
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,2,Rule,outage_days - unpaid_days
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,2,Result,8
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,2,Evidence,"R1, R2"
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,3,Step,remaining loss
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,3,Rule,remaining_days * daily_loss
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,3,Result,"£19,200"
+review-waiting-period,1.0.1,waiting-period,complete,Calculation trace,3,Evidence,"R1, R2, R3"

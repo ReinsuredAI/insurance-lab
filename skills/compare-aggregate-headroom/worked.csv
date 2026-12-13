@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,1,Source,R1
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,1,Field,aggregate
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,1,Value,"£10,000,000"
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,2,Source,R2
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,2,Field,committed a
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,2,Value,"£4,500,000"
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,3,Source,R3
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,3,Field,committed b
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,3,Value,"£2,500,000"
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,4,Source,R4
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,4,Field,requested
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Fictional source records,4,Value,"£4,000,000"
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,1,Step,committed
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,1,Rule,committed_a + committed_b
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,1,Result,"£7,000,000"
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,1,Evidence,"R2, R3"
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,2,Step,remaining
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,2,Rule,aggregate - committed
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,2,Result,"£3,000,000"
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,3,Step,unfunded
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,3,Rule,"max(0, requested - remaining)"
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,3,Result,"£1,000,000"
+compare-aggregate-headroom,1.0.1,aggregate-headroom,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"

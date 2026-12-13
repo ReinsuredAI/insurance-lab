@@ -1,0 +1,21 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,1,Source,R1
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,1,Field,opening
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,1,Value,"£500,000"
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,2,Source,R2
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,2,Field,additions
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,2,Value,"£120,000"
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,3,Source,R3
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,3,Field,releases
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,3,Value,"£80,000"
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,4,Source,R4
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,4,Field,interest pct
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Fictional source records,4,Value,4%
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Calculation trace,1,Step,interest
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Calculation trace,1,Rule,"part(opening, interest_pct)"
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Calculation trace,1,Result,"£20,000"
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Calculation trace,1,Evidence,"R1, R4"
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Calculation trace,2,Step,closing
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Calculation trace,2,Rule,opening + additions + interest - releases
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Calculation trace,2,Result,"£560,000"
+reconcile-funds-withheld,1.0.1,funds-withheld,complete,Calculation trace,2,Evidence,"R1, R2, R3, R4"

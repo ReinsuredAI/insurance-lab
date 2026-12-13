@@ -1,0 +1,50 @@
+{
+  "written-lines": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "follow_a": 4500,
+      "follow_b": 3000,
+      "protected": 4000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "protected": "basis points"
+    },
+    "synthetic": true,
+    "task": "scale-written-lines",
+    "variation": "Original case"
+  },
+  "written-lines-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "follow_a": 4500,
+      "follow_b": 1500,
+      "protected": 4000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "protected": "basis points"
+    },
+    "synthetic": true,
+    "task": "scale-written-lines",
+    "variation": "Change follow b only"
+  },
+  "written-lines-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "follow_a": 4500,
+      "follow_b": null,
+      "protected": 4000
+    },
+    "input_units": {
+      "follow_a": "basis points",
+      "follow_b": "basis points",
+      "protected": "basis points"
+    },
+    "synthetic": true,
+    "task": "scale-written-lines",
+    "variation": "Withhold follow b"
+  }
+}

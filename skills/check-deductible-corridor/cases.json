@@ -1,0 +1,56 @@
+{
+  "deductible-corridor": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "insured_value": 40000000,
+      "maximum": 2500000,
+      "minimum": 1000000,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "insured_value": "GBP minor",
+      "maximum": "GBP minor",
+      "minimum": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "check-deductible-corridor",
+    "variation": "Original case"
+  },
+  "deductible-corridor-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "insured_value": 200000000,
+      "maximum": 2500000,
+      "minimum": 1000000,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "insured_value": "GBP minor",
+      "maximum": "GBP minor",
+      "minimum": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "check-deductible-corridor",
+    "variation": "Change insured value only"
+  },
+  "deductible-corridor-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "insured_value": null,
+      "maximum": 2500000,
+      "minimum": 1000000,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "insured_value": "GBP minor",
+      "maximum": "GBP minor",
+      "minimum": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "check-deductible-corridor",
+    "variation": "Withhold insured value"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "brokerage-bases": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "embedded_pct": 1500,
+      "fee": 1000000,
+      "gross": 8000000
+    },
+    "input_units": {
+      "embedded_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-brokerage-bases",
+    "variation": "Original case"
+  },
+  "brokerage-bases-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "embedded_pct": 1500,
+      "fee": 1200000,
+      "gross": 8000000
+    },
+    "input_units": {
+      "embedded_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-brokerage-bases",
+    "variation": "Change fee only"
+  },
+  "brokerage-bases-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "embedded_pct": 1500,
+      "fee": null,
+      "gross": 8000000
+    },
+    "input_units": {
+      "embedded_pct": "basis points",
+      "fee": "GBP minor",
+      "gross": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "compare-brokerage-bases",
+    "variation": "Withhold fee"
+  }
+}

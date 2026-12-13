@@ -1,0 +1,394 @@
+{
+  "quote-validity": {
+    "assumptions": "The quote and a separate market capacity hold are both required through the binding day. Use elapsed days in one year. Seek confirmation of any extension.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "quote_end",
+        "formula": "quoted_day + validity_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 121
+      },
+      {
+        "field": "last_day",
+        "formula": "min(quote_end, hold_through)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 119
+      },
+      {
+        "field": "extension_days",
+        "formula": "max(0, bind_day - last_day)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 6
+      }
+    ],
+    "headline": "extension days = 6",
+    "input": {
+      "bind_day": 125,
+      "hold_through": 119,
+      "quoted_day": 100,
+      "validity_days": 21
+    },
+    "input_units": {
+      "bind_day": "count",
+      "hold_through": "count",
+      "quoted_day": "count",
+      "validity_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "quote-validity",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "quoted day",
+            "100"
+          ],
+          [
+            "R2",
+            "validity days",
+            "21"
+          ],
+          [
+            "R3",
+            "hold through",
+            "119"
+          ],
+          [
+            "R4",
+            "bind day",
+            "125"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "quote end",
+            "quoted_day + validity_days",
+            "121",
+            "R1, R2"
+          ],
+          [
+            "last day",
+            "min(quote_end, hold_through)",
+            "119",
+            "R1, R2, R3"
+          ],
+          [
+            "extension days",
+            "max(0, bind_day - last_day)",
+            "6",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-quote-validity",
+    "variation": "Original case"
+  },
+  "quote-validity-changed": {
+    "assumptions": "The quote and a separate market capacity hold are both required through the binding day. Use elapsed days in one year. Seek confirmation of any extension.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "quote_end",
+        "formula": "quoted_day + validity_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 121
+      },
+      {
+        "field": "last_day",
+        "formula": "min(quote_end, hold_through)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 119
+      },
+      {
+        "field": "extension_days",
+        "formula": "max(0, bind_day - last_day)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": 0
+      }
+    ],
+    "headline": "extension days = 0",
+    "input": {
+      "bind_day": 119,
+      "hold_through": 119,
+      "quoted_day": 100,
+      "validity_days": 21
+    },
+    "input_units": {
+      "bind_day": "count",
+      "hold_through": "count",
+      "quoted_day": "count",
+      "validity_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "quote-validity-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "quoted day",
+            "100"
+          ],
+          [
+            "R2",
+            "validity days",
+            "21"
+          ],
+          [
+            "R3",
+            "hold through",
+            "119"
+          ],
+          [
+            "R4",
+            "bind day",
+            "119"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "quote end",
+            "quoted_day + validity_days",
+            "121",
+            "R1, R2"
+          ],
+          [
+            "last day",
+            "min(quote_end, hold_through)",
+            "119",
+            "R1, R2, R3"
+          ],
+          [
+            "extension days",
+            "max(0, bind_day - last_day)",
+            "0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-quote-validity",
+    "variation": "Change bind day only"
+  },
+  "quote-validity-missing": {
+    "assumptions": "The quote and a separate market capacity hold are both required through the binding day. Use elapsed days in one year. Seek confirmation of any extension.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "bind_day"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "quote_end",
+        "formula": "quoted_day + validity_days",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "count",
+        "value": 121
+      },
+      {
+        "field": "last_day",
+        "formula": "min(quote_end, hold_through)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "count",
+        "value": 119
+      },
+      {
+        "field": "extension_days",
+        "formula": "max(0, bind_day - last_day)",
+        "reason": "Confirm bind day in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "count",
+        "value": null
+      }
+    ],
+    "headline": "Confirm bind day in R4 before calculating.",
+    "input": {
+      "bind_day": null,
+      "hold_through": 119,
+      "quoted_day": 100,
+      "validity_days": 21
+    },
+    "input_units": {
+      "bind_day": "count",
+      "hold_through": "count",
+      "quoted_day": "count",
+      "validity_days": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "quote-validity-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "quoted day",
+            "100"
+          ],
+          [
+            "R2",
+            "validity days",
+            "21"
+          ],
+          [
+            "R3",
+            "hold through",
+            "119"
+          ],
+          [
+            "R4",
+            "bind day",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "quote end",
+            "quoted_day + validity_days",
+            "121",
+            "R1, R2"
+          ],
+          [
+            "last day",
+            "min(quote_end, hold_through)",
+            "119",
+            "R1, R2, R3"
+          ],
+          [
+            "extension days",
+            "max(0, bind_day - last_day)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-quote-validity",
+    "variation": "Withhold bind day"
+  }
+}

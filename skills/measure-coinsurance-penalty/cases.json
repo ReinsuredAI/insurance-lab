@@ -1,0 +1,56 @@
+{
+  "coinsurance-penalty": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "insured": 60000000,
+      "loss": 12000000,
+      "replacement": 100000000,
+      "required_share": 8000
+    },
+    "input_units": {
+      "insured": "GBP minor",
+      "loss": "GBP minor",
+      "replacement": "GBP minor",
+      "required_share": "basis points"
+    },
+    "synthetic": true,
+    "task": "measure-coinsurance-penalty",
+    "variation": "Original case"
+  },
+  "coinsurance-penalty-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "insured": 80000000,
+      "loss": 12000000,
+      "replacement": 100000000,
+      "required_share": 8000
+    },
+    "input_units": {
+      "insured": "GBP minor",
+      "loss": "GBP minor",
+      "replacement": "GBP minor",
+      "required_share": "basis points"
+    },
+    "synthetic": true,
+    "task": "measure-coinsurance-penalty",
+    "variation": "Change insured only"
+  },
+  "coinsurance-penalty-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "insured": null,
+      "loss": 12000000,
+      "replacement": 100000000,
+      "required_share": 8000
+    },
+    "input_units": {
+      "insured": "GBP minor",
+      "loss": "GBP minor",
+      "replacement": "GBP minor",
+      "required_share": "basis points"
+    },
+    "synthetic": true,
+    "task": "measure-coinsurance-penalty",
+    "variation": "Withhold insured"
+  }
+}

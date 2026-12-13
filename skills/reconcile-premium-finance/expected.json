@@ -1,0 +1,421 @@
+{
+  "premium-finance": {
+    "assumptions": "Compare nominal totals only. Setup is outside the instalments. No APR, credit assessment or financing recommendation.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "repayments",
+        "formula": "payments * instalment",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 950000
+      },
+      {
+        "field": "plan_total",
+        "formula": "deposit + repayments + setup_fee",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 1255000
+      },
+      {
+        "field": "extra",
+        "formula": "plan_total - cash_price",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 55000
+      }
+    ],
+    "headline": "extra = £550",
+    "input": {
+      "cash_price": 1200000,
+      "deposit": 300000,
+      "instalment": 95000,
+      "payments": 10,
+      "setup_fee": 5000
+    },
+    "input_units": {
+      "cash_price": "GBP minor",
+      "deposit": "GBP minor",
+      "instalment": "GBP minor",
+      "payments": "count",
+      "setup_fee": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-finance",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "cash price",
+            "£12,000"
+          ],
+          [
+            "R2",
+            "deposit",
+            "£3,000"
+          ],
+          [
+            "R3",
+            "payments",
+            "10"
+          ],
+          [
+            "R4",
+            "instalment",
+            "£950"
+          ],
+          [
+            "R5",
+            "setup fee",
+            "£50"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "repayments",
+            "payments * instalment",
+            "£9,500",
+            "R3, R4"
+          ],
+          [
+            "plan total",
+            "deposit + repayments + setup_fee",
+            "£12,550",
+            "R2, R3, R4, R5"
+          ],
+          [
+            "extra",
+            "plan_total - cash_price",
+            "£550",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-premium-finance",
+    "variation": "Original case"
+  },
+  "premium-finance-changed": {
+    "assumptions": "Compare nominal totals only. Setup is outside the instalments. No APR, credit assessment or financing recommendation.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "repayments",
+        "formula": "payments * instalment",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 900000
+      },
+      {
+        "field": "plan_total",
+        "formula": "deposit + repayments + setup_fee",
+        "reason": null,
+        "sources": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 1205000
+      },
+      {
+        "field": "extra",
+        "formula": "plan_total - cash_price",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": 5000
+      }
+    ],
+    "headline": "extra = £50",
+    "input": {
+      "cash_price": 1200000,
+      "deposit": 300000,
+      "instalment": 90000,
+      "payments": 10,
+      "setup_fee": 5000
+    },
+    "input_units": {
+      "cash_price": "GBP minor",
+      "deposit": "GBP minor",
+      "instalment": "GBP minor",
+      "payments": "count",
+      "setup_fee": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-finance-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "cash price",
+            "£12,000"
+          ],
+          [
+            "R2",
+            "deposit",
+            "£3,000"
+          ],
+          [
+            "R3",
+            "payments",
+            "10"
+          ],
+          [
+            "R4",
+            "instalment",
+            "£900"
+          ],
+          [
+            "R5",
+            "setup fee",
+            "£50"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "repayments",
+            "payments * instalment",
+            "£9,000",
+            "R3, R4"
+          ],
+          [
+            "plan total",
+            "deposit + repayments + setup_fee",
+            "£12,050",
+            "R2, R3, R4, R5"
+          ],
+          [
+            "extra",
+            "plan_total - cash_price",
+            "£50",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-premium-finance",
+    "variation": "Change instalment only"
+  },
+  "premium-finance-missing": {
+    "assumptions": "Compare nominal totals only. Setup is outside the instalments. No APR, credit assessment or financing recommendation.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "instalment"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "repayments",
+        "formula": "payments * instalment",
+        "reason": "Confirm instalment in R4 before calculating.",
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "plan_total",
+        "formula": "deposit + repayments + setup_fee",
+        "reason": "Confirm instalment in R4 before calculating.",
+        "sources": [
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "extra",
+        "formula": "plan_total - cash_price",
+        "reason": "Confirm instalment in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm instalment in R4 before calculating.",
+    "input": {
+      "cash_price": 1200000,
+      "deposit": 300000,
+      "instalment": null,
+      "payments": 10,
+      "setup_fee": 5000
+    },
+    "input_units": {
+      "cash_price": "GBP minor",
+      "deposit": "GBP minor",
+      "instalment": "GBP minor",
+      "payments": "count",
+      "setup_fee": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-finance-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "cash price",
+            "£12,000"
+          ],
+          [
+            "R2",
+            "deposit",
+            "£3,000"
+          ],
+          [
+            "R3",
+            "payments",
+            "10"
+          ],
+          [
+            "R4",
+            "instalment",
+            "Missing"
+          ],
+          [
+            "R5",
+            "setup fee",
+            "£50"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "repayments",
+            "payments * instalment",
+            "Withheld",
+            "R3, R4"
+          ],
+          [
+            "plan total",
+            "deposit + repayments + setup_fee",
+            "Withheld",
+            "R2, R3, R4, R5"
+          ],
+          [
+            "extra",
+            "plan_total - cash_price",
+            "Withheld",
+            "R1, R2, R3, R4, R5"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-premium-finance",
+    "variation": "Withhold instalment"
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "premium-audit": {
+    "assumptions": "Use one payroll class at a rate per thousand. Negative adjustments are illustrative credits only. Verify classification before combining payrolls.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "audited",
+        "formula": "pro(payroll, per_mille, 1000)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 1260000
+      },
+      {
+        "field": "due",
+        "formula": "max(audited, minimum)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1260000
+      },
+      {
+        "field": "adjustment",
+        "formula": "due - deposit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 260000
+      }
+    ],
+    "headline": "adjustment = £2,600",
+    "input": {
+      "deposit": 1000000,
+      "minimum": 800000,
+      "payroll": 84000000,
+      "per_mille": 15
+    },
+    "input_units": {
+      "deposit": "GBP minor",
+      "minimum": "GBP minor",
+      "payroll": "GBP minor",
+      "per_mille": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-audit",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "payroll",
+            "£840,000"
+          ],
+          [
+            "R2",
+            "per mille",
+            "15"
+          ],
+          [
+            "R3",
+            "minimum",
+            "£8,000"
+          ],
+          [
+            "R4",
+            "deposit",
+            "£10,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "audited",
+            "pro(payroll, per_mille, 1000)",
+            "£12,600",
+            "R1, R2"
+          ],
+          [
+            "due",
+            "max(audited, minimum)",
+            "£12,600",
+            "R1, R2, R3"
+          ],
+          [
+            "adjustment",
+            "due - deposit",
+            "£2,600",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-premium-audit",
+    "variation": "Original case"
+  },
+  "premium-audit-changed": {
+    "assumptions": "Use one payroll class at a rate per thousand. Negative adjustments are illustrative credits only. Verify classification before combining payrolls.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "audited",
+        "formula": "pro(payroll, per_mille, 1000)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 600000
+      },
+      {
+        "field": "due",
+        "formula": "max(audited, minimum)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 800000
+      },
+      {
+        "field": "adjustment",
+        "formula": "due - deposit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": -200000
+      }
+    ],
+    "headline": "adjustment = −£2,000",
+    "input": {
+      "deposit": 1000000,
+      "minimum": 800000,
+      "payroll": 40000000,
+      "per_mille": 15
+    },
+    "input_units": {
+      "deposit": "GBP minor",
+      "minimum": "GBP minor",
+      "payroll": "GBP minor",
+      "per_mille": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-audit-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "payroll",
+            "£400,000"
+          ],
+          [
+            "R2",
+            "per mille",
+            "15"
+          ],
+          [
+            "R3",
+            "minimum",
+            "£8,000"
+          ],
+          [
+            "R4",
+            "deposit",
+            "£10,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "audited",
+            "pro(payroll, per_mille, 1000)",
+            "£6,000",
+            "R1, R2"
+          ],
+          [
+            "due",
+            "max(audited, minimum)",
+            "£8,000",
+            "R1, R2, R3"
+          ],
+          [
+            "adjustment",
+            "due - deposit",
+            "−£2,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-premium-audit",
+    "variation": "Change payroll only"
+  },
+  "premium-audit-missing": {
+    "assumptions": "Use one payroll class at a rate per thousand. Negative adjustments are illustrative credits only. Verify classification before combining payrolls.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "payroll"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "audited",
+        "formula": "pro(payroll, per_mille, 1000)",
+        "reason": "Confirm payroll in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "due",
+        "formula": "max(audited, minimum)",
+        "reason": "Confirm payroll in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "adjustment",
+        "formula": "due - deposit",
+        "reason": "Confirm payroll in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm payroll in R1 before calculating.",
+    "input": {
+      "deposit": 1000000,
+      "minimum": 800000,
+      "payroll": null,
+      "per_mille": 15
+    },
+    "input_units": {
+      "deposit": "GBP minor",
+      "minimum": "GBP minor",
+      "payroll": "GBP minor",
+      "per_mille": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-audit-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "payroll",
+            "Missing"
+          ],
+          [
+            "R2",
+            "per mille",
+            "15"
+          ],
+          [
+            "R3",
+            "minimum",
+            "£8,000"
+          ],
+          [
+            "R4",
+            "deposit",
+            "£10,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "audited",
+            "pro(payroll, per_mille, 1000)",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "due",
+            "max(audited, minimum)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "adjustment",
+            "due - deposit",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-premium-audit",
+    "variation": "Withhold payroll"
+  }
+}

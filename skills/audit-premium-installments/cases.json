@@ -1,0 +1,56 @@
+{
+  "premium-installments": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "credit": 50000,
+      "invoiced": 1200000,
+      "not_due": 400000,
+      "receipts": 550000
+    },
+    "input_units": {
+      "credit": "GBP minor",
+      "invoiced": "GBP minor",
+      "not_due": "GBP minor",
+      "receipts": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-premium-installments",
+    "variation": "Original case"
+  },
+  "premium-installments-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "credit": 50000,
+      "invoiced": 1200000,
+      "not_due": 400000,
+      "receipts": 750000
+    },
+    "input_units": {
+      "credit": "GBP minor",
+      "invoiced": "GBP minor",
+      "not_due": "GBP minor",
+      "receipts": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-premium-installments",
+    "variation": "Change receipts only"
+  },
+  "premium-installments-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "credit": 50000,
+      "invoiced": 1200000,
+      "not_due": 400000,
+      "receipts": null
+    },
+    "input_units": {
+      "credit": "GBP minor",
+      "invoiced": "GBP minor",
+      "not_due": "GBP minor",
+      "receipts": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "audit-premium-installments",
+    "variation": "Withhold receipts"
+  }
+}

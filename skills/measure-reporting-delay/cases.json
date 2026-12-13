@@ -1,0 +1,50 @@
+{
+  "reporting-delay": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "loss_day": 32,
+      "received_day": 51,
+      "target_days": 7
+    },
+    "input_units": {
+      "loss_day": "count",
+      "received_day": "count",
+      "target_days": "count"
+    },
+    "synthetic": true,
+    "task": "measure-reporting-delay",
+    "variation": "Original case"
+  },
+  "reporting-delay-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "loss_day": 32,
+      "received_day": 39,
+      "target_days": 7
+    },
+    "input_units": {
+      "loss_day": "count",
+      "received_day": "count",
+      "target_days": "count"
+    },
+    "synthetic": true,
+    "task": "measure-reporting-delay",
+    "variation": "Change received day only"
+  },
+  "reporting-delay-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "loss_day": 32,
+      "received_day": null,
+      "target_days": 7
+    },
+    "input_units": {
+      "loss_day": "count",
+      "received_day": "count",
+      "target_days": "count"
+    },
+    "synthetic": true,
+    "task": "measure-reporting-delay",
+    "variation": "Withhold received day"
+  }
+}

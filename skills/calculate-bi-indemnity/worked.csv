@@ -1,0 +1,28 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,1,Source,R1
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,1,Field,standard sales
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,1,Value,"£500,000"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,2,Source,R2
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,2,Field,actual sales
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,2,Value,"£320,000"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,3,Source,R3
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,3,Field,margin
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,3,Value,40%
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,4,Source,R4
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,4,Field,savings
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,4,Value,"£5,000"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,5,Source,R5
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,5,Field,expense
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Fictional source records,5,Value,"£8,000"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,1,Step,turnover gap
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,1,Rule,"max(0, standard_sales - actual_sales)"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,1,Result,"£180,000"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,1,Evidence,"R1, R2"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,2,Step,lost profit
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,2,Rule,"part(turnover_gap, margin)"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,2,Result,"£72,000"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,3,Step,adjusted loss
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,3,Rule,"max(0, lost_profit + expense - savings)"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,3,Result,"£75,000"
+calculate-bi-indemnity,1.0.1,bi-indemnity,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4, R5"

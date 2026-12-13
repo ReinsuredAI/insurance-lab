@@ -1,0 +1,22 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-market-concentration,1.0.1,market-concentration,complete,Fictional source records,1,Source,R1
+check-market-concentration,1.0.1,market-concentration,complete,Fictional source records,1,Field,affiliate a
+check-market-concentration,1.0.1,market-concentration,complete,Fictional source records,1,Value,"£3,000,000"
+check-market-concentration,1.0.1,market-concentration,complete,Fictional source records,2,Source,R2
+check-market-concentration,1.0.1,market-concentration,complete,Fictional source records,2,Field,affiliate b
+check-market-concentration,1.0.1,market-concentration,complete,Fictional source records,2,Value,"£1,500,000"
+check-market-concentration,1.0.1,market-concentration,complete,Fictional source records,3,Source,R3
+check-market-concentration,1.0.1,market-concentration,complete,Fictional source records,3,Field,other capacity
+check-market-concentration,1.0.1,market-concentration,complete,Fictional source records,3,Value,"£5,500,000"
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,1,Step,group capacity
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,1,Rule,affiliate_a + affiliate_b
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,1,Result,"£4,500,000"
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,1,Evidence,"R1, R2"
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,2,Step,total
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,2,Rule,group_capacity + other_capacity
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,2,Result,"£10,000,000"
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,2,Evidence,"R1, R2, R3"
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,3,Step,group share
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,3,Rule,"rate(group_capacity, total)"
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,3,Result,45%
+check-market-concentration,1.0.1,market-concentration,complete,Calculation trace,3,Evidence,"R1, R2, R3"

@@ -1,0 +1,397 @@
+{
+  "tiered-commission": {
+    "assumptions": "Use marginal bands rather than applying the highest rate to all business. No retrospective true-up is assumed.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "base",
+        "formula": "part(min(premium, breakpoint), lower_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      },
+      {
+        "field": "marginal",
+        "formula": "part(max(0, premium - breakpoint), upper_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 720000
+      },
+      {
+        "field": "commission",
+        "formula": "base + marginal",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 1920000
+      }
+    ],
+    "headline": "commission = £19,200",
+    "input": {
+      "breakpoint": 10000000,
+      "lower_pct": 1200,
+      "premium": 14000000,
+      "upper_pct": 1800
+    },
+    "input_units": {
+      "breakpoint": "GBP minor",
+      "lower_pct": "basis points",
+      "premium": "GBP minor",
+      "upper_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "tiered-commission",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "premium",
+            "£140,000"
+          ],
+          [
+            "R2",
+            "breakpoint",
+            "£100,000"
+          ],
+          [
+            "R3",
+            "lower pct",
+            "12%"
+          ],
+          [
+            "R4",
+            "upper pct",
+            "18%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "base",
+            "part(min(premium, breakpoint), lower_pct)",
+            "£12,000",
+            "R1, R2, R3"
+          ],
+          [
+            "marginal",
+            "part(max(0, premium - breakpoint), upper_pct)",
+            "£7,200",
+            "R1, R2, R4"
+          ],
+          [
+            "commission",
+            "base + marginal",
+            "£19,200",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-tiered-commission",
+    "variation": "Original case"
+  },
+  "tiered-commission-changed": {
+    "assumptions": "Use marginal bands rather than applying the highest rate to all business. No retrospective true-up is assumed.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "base",
+        "formula": "part(min(premium, breakpoint), lower_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      },
+      {
+        "field": "marginal",
+        "formula": "part(max(0, premium - breakpoint), upper_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "commission",
+        "formula": "base + marginal",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 1200000
+      }
+    ],
+    "headline": "commission = £12,000",
+    "input": {
+      "breakpoint": 10000000,
+      "lower_pct": 1200,
+      "premium": 10000000,
+      "upper_pct": 1800
+    },
+    "input_units": {
+      "breakpoint": "GBP minor",
+      "lower_pct": "basis points",
+      "premium": "GBP minor",
+      "upper_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "tiered-commission-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "premium",
+            "£100,000"
+          ],
+          [
+            "R2",
+            "breakpoint",
+            "£100,000"
+          ],
+          [
+            "R3",
+            "lower pct",
+            "12%"
+          ],
+          [
+            "R4",
+            "upper pct",
+            "18%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "base",
+            "part(min(premium, breakpoint), lower_pct)",
+            "£12,000",
+            "R1, R2, R3"
+          ],
+          [
+            "marginal",
+            "part(max(0, premium - breakpoint), upper_pct)",
+            "£0",
+            "R1, R2, R4"
+          ],
+          [
+            "commission",
+            "base + marginal",
+            "£12,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-tiered-commission",
+    "variation": "Change premium only"
+  },
+  "tiered-commission-missing": {
+    "assumptions": "Use marginal bands rather than applying the highest rate to all business. No retrospective true-up is assumed.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "premium"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "base",
+        "formula": "part(min(premium, breakpoint), lower_pct)",
+        "reason": "Confirm premium in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "marginal",
+        "formula": "part(max(0, premium - breakpoint), upper_pct)",
+        "reason": "Confirm premium in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "commission",
+        "formula": "base + marginal",
+        "reason": "Confirm premium in R1 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm premium in R1 before calculating.",
+    "input": {
+      "breakpoint": 10000000,
+      "lower_pct": 1200,
+      "premium": null,
+      "upper_pct": 1800
+    },
+    "input_units": {
+      "breakpoint": "GBP minor",
+      "lower_pct": "basis points",
+      "premium": "GBP minor",
+      "upper_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "tiered-commission-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "premium",
+            "Missing"
+          ],
+          [
+            "R2",
+            "breakpoint",
+            "£100,000"
+          ],
+          [
+            "R3",
+            "lower pct",
+            "12%"
+          ],
+          [
+            "R4",
+            "upper pct",
+            "18%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "base",
+            "part(min(premium, breakpoint), lower_pct)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "marginal",
+            "part(max(0, premium - breakpoint), upper_pct)",
+            "Withheld",
+            "R1, R2, R4"
+          ],
+          [
+            "commission",
+            "base + marginal",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "calculate-tiered-commission",
+    "variation": "Withhold premium"
+  }
+}

@@ -1,0 +1,340 @@
+{
+  "funds-withheld": {
+    "assumptions": "Apply one full period of simple interest to opening funds only. Exclude intraperiod interest and investment returns.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "interest",
+        "formula": "part(opening, interest_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 2000000
+      },
+      {
+        "field": "closing",
+        "formula": "opening + additions + interest - releases",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 56000000
+      }
+    ],
+    "headline": "closing = £560,000",
+    "input": {
+      "additions": 12000000,
+      "interest_pct": 400,
+      "opening": 50000000,
+      "releases": 8000000
+    },
+    "input_units": {
+      "additions": "GBP minor",
+      "interest_pct": "basis points",
+      "opening": "GBP minor",
+      "releases": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "funds-withheld",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening",
+            "£500,000"
+          ],
+          [
+            "R2",
+            "additions",
+            "£120,000"
+          ],
+          [
+            "R3",
+            "releases",
+            "£80,000"
+          ],
+          [
+            "R4",
+            "interest pct",
+            "4%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "interest",
+            "part(opening, interest_pct)",
+            "£20,000",
+            "R1, R4"
+          ],
+          [
+            "closing",
+            "opening + additions + interest - releases",
+            "£560,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-funds-withheld",
+    "variation": "Original case"
+  },
+  "funds-withheld-changed": {
+    "assumptions": "Apply one full period of simple interest to opening funds only. Exclude intraperiod interest and investment returns.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "interest",
+        "formula": "part(opening, interest_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      },
+      {
+        "field": "closing",
+        "formula": "opening + additions + interest - releases",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 54000000
+      }
+    ],
+    "headline": "closing = £540,000",
+    "input": {
+      "additions": 12000000,
+      "interest_pct": 0,
+      "opening": 50000000,
+      "releases": 8000000
+    },
+    "input_units": {
+      "additions": "GBP minor",
+      "interest_pct": "basis points",
+      "opening": "GBP minor",
+      "releases": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "funds-withheld-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening",
+            "£500,000"
+          ],
+          [
+            "R2",
+            "additions",
+            "£120,000"
+          ],
+          [
+            "R3",
+            "releases",
+            "£80,000"
+          ],
+          [
+            "R4",
+            "interest pct",
+            "0%"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "interest",
+            "part(opening, interest_pct)",
+            "£0",
+            "R1, R4"
+          ],
+          [
+            "closing",
+            "opening + additions + interest - releases",
+            "£540,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-funds-withheld",
+    "variation": "Change interest pct only"
+  },
+  "funds-withheld-missing": {
+    "assumptions": "Apply one full period of simple interest to opening funds only. Exclude intraperiod interest and investment returns.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "interest_pct"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "interest",
+        "formula": "part(opening, interest_pct)",
+        "reason": "Confirm interest pct in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "closing",
+        "formula": "opening + additions + interest - releases",
+        "reason": "Confirm interest pct in R4 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm interest pct in R4 before calculating.",
+    "input": {
+      "additions": 12000000,
+      "interest_pct": null,
+      "opening": 50000000,
+      "releases": 8000000
+    },
+    "input_units": {
+      "additions": "GBP minor",
+      "interest_pct": "basis points",
+      "opening": "GBP minor",
+      "releases": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "funds-withheld-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "opening",
+            "£500,000"
+          ],
+          [
+            "R2",
+            "additions",
+            "£120,000"
+          ],
+          [
+            "R3",
+            "releases",
+            "£80,000"
+          ],
+          [
+            "R4",
+            "interest pct",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "interest",
+            "part(opening, interest_pct)",
+            "Withheld",
+            "R1, R4"
+          ],
+          [
+            "closing",
+            "opening + additions + interest - releases",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "reconcile-funds-withheld",
+    "variation": "Withhold interest pct"
+  }
+}

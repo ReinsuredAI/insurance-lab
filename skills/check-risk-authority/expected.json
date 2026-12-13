@@ -1,0 +1,394 @@
+{
+  "risk-authority": {
+    "assumptions": "Only the specified eligible credit reduces the signed line. A zero excess does not grant authority or permit binding.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "written",
+        "formula": "part(gross_limit, line_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 70000000
+      },
+      {
+        "field": "net_line",
+        "formula": "written - facultative_credit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 60000000
+      },
+      {
+        "field": "referral_excess",
+        "formula": "max(0, net_line - authority)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 20000000
+      }
+    ],
+    "headline": "referral excess = £200,000",
+    "input": {
+      "authority": 40000000,
+      "facultative_credit": 10000000,
+      "gross_limit": 200000000,
+      "line_pct": 3500
+    },
+    "input_units": {
+      "authority": "GBP minor",
+      "facultative_credit": "GBP minor",
+      "gross_limit": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "risk-authority",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross limit",
+            "£2,000,000"
+          ],
+          [
+            "R2",
+            "line pct",
+            "35%"
+          ],
+          [
+            "R3",
+            "facultative credit",
+            "£100,000"
+          ],
+          [
+            "R4",
+            "authority",
+            "£400,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "written",
+            "part(gross_limit, line_pct)",
+            "£700,000",
+            "R1, R2"
+          ],
+          [
+            "net line",
+            "written - facultative_credit",
+            "£600,000",
+            "R1, R2, R3"
+          ],
+          [
+            "referral excess",
+            "max(0, net_line - authority)",
+            "£200,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-risk-authority",
+    "variation": "Original case"
+  },
+  "risk-authority-changed": {
+    "assumptions": "Only the specified eligible credit reduces the signed line. A zero excess does not grant authority or permit binding.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "written",
+        "formula": "part(gross_limit, line_pct)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 50000000
+      },
+      {
+        "field": "net_line",
+        "formula": "written - facultative_credit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 40000000
+      },
+      {
+        "field": "referral_excess",
+        "formula": "max(0, net_line - authority)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "referral excess = £0",
+    "input": {
+      "authority": 40000000,
+      "facultative_credit": 10000000,
+      "gross_limit": 200000000,
+      "line_pct": 2500
+    },
+    "input_units": {
+      "authority": "GBP minor",
+      "facultative_credit": "GBP minor",
+      "gross_limit": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "risk-authority-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross limit",
+            "£2,000,000"
+          ],
+          [
+            "R2",
+            "line pct",
+            "25%"
+          ],
+          [
+            "R3",
+            "facultative credit",
+            "£100,000"
+          ],
+          [
+            "R4",
+            "authority",
+            "£400,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "written",
+            "part(gross_limit, line_pct)",
+            "£500,000",
+            "R1, R2"
+          ],
+          [
+            "net line",
+            "written - facultative_credit",
+            "£400,000",
+            "R1, R2, R3"
+          ],
+          [
+            "referral excess",
+            "max(0, net_line - authority)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-risk-authority",
+    "variation": "Change line pct only"
+  },
+  "risk-authority-missing": {
+    "assumptions": "Only the specified eligible credit reduces the signed line. A zero excess does not grant authority or permit binding.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "line_pct"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "written",
+        "formula": "part(gross_limit, line_pct)",
+        "reason": "Confirm line pct in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "net_line",
+        "formula": "written - facultative_credit",
+        "reason": "Confirm line pct in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "referral_excess",
+        "formula": "max(0, net_line - authority)",
+        "reason": "Confirm line pct in R2 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm line pct in R2 before calculating.",
+    "input": {
+      "authority": 40000000,
+      "facultative_credit": 10000000,
+      "gross_limit": 200000000,
+      "line_pct": null
+    },
+    "input_units": {
+      "authority": "GBP minor",
+      "facultative_credit": "GBP minor",
+      "gross_limit": "GBP minor",
+      "line_pct": "basis points"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "risk-authority-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "gross limit",
+            "£2,000,000"
+          ],
+          [
+            "R2",
+            "line pct",
+            "Missing"
+          ],
+          [
+            "R3",
+            "facultative credit",
+            "£100,000"
+          ],
+          [
+            "R4",
+            "authority",
+            "£400,000"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "written",
+            "part(gross_limit, line_pct)",
+            "Withheld",
+            "R1, R2"
+          ],
+          [
+            "net line",
+            "written - facultative_credit",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "referral excess",
+            "max(0, net_line - authority)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-risk-authority",
+    "variation": "Withhold line pct"
+  }
+}

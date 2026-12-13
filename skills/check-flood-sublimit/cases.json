@@ -1,0 +1,56 @@
+{
+  "flood-sublimit": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_cap": 30000000,
+      "event_excess": 500000,
+      "new_loss": 13500000,
+      "prior_flood": 21000000
+    },
+    "input_units": {
+      "annual_cap": "GBP minor",
+      "event_excess": "GBP minor",
+      "new_loss": "GBP minor",
+      "prior_flood": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-flood-sublimit",
+    "variation": "Original case"
+  },
+  "flood-sublimit-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_cap": 30000000,
+      "event_excess": 500000,
+      "new_loss": 13500000,
+      "prior_flood": 30000000
+    },
+    "input_units": {
+      "annual_cap": "GBP minor",
+      "event_excess": "GBP minor",
+      "new_loss": "GBP minor",
+      "prior_flood": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-flood-sublimit",
+    "variation": "Change prior flood only"
+  },
+  "flood-sublimit-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "annual_cap": 30000000,
+      "event_excess": 500000,
+      "new_loss": 13500000,
+      "prior_flood": null
+    },
+    "input_units": {
+      "annual_cap": "GBP minor",
+      "event_excess": "GBP minor",
+      "new_loss": "GBP minor",
+      "prior_flood": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "check-flood-sublimit",
+    "variation": "Withhold prior flood"
+  }
+}

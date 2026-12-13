@@ -1,0 +1,62 @@
+{
+  "reporting-cadence": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expected_periods": 12,
+      "files": 14,
+      "nil_returns": 1,
+      "rejected": 1,
+      "superseded": 3
+    },
+    "input_units": {
+      "expected_periods": "count",
+      "files": "count",
+      "nil_returns": "count",
+      "rejected": "count",
+      "superseded": "count"
+    },
+    "synthetic": true,
+    "task": "check-reporting-cadence",
+    "variation": "Original case"
+  },
+  "reporting-cadence-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expected_periods": 12,
+      "files": 14,
+      "nil_returns": 1,
+      "rejected": 0,
+      "superseded": 3
+    },
+    "input_units": {
+      "expected_periods": "count",
+      "files": "count",
+      "nil_returns": "count",
+      "rejected": "count",
+      "superseded": "count"
+    },
+    "synthetic": true,
+    "task": "check-reporting-cadence",
+    "variation": "Change rejected only"
+  },
+  "reporting-cadence-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "expected_periods": 12,
+      "files": 14,
+      "nil_returns": 1,
+      "rejected": null,
+      "superseded": 3
+    },
+    "input_units": {
+      "expected_periods": "count",
+      "files": "count",
+      "nil_returns": "count",
+      "rejected": "count",
+      "superseded": "count"
+    },
+    "synthetic": true,
+    "task": "check-reporting-cadence",
+    "variation": "Withhold rejected"
+  }
+}

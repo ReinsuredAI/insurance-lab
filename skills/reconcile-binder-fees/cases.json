@@ -1,0 +1,56 @@
+{
+  "binder-fees": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "accrued": 1500000,
+      "minimum": 1800000,
+      "premium": 75000000,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "accrued": "GBP minor",
+      "minimum": "GBP minor",
+      "premium": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "reconcile-binder-fees",
+    "variation": "Original case"
+  },
+  "binder-fees-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "accrued": 1500000,
+      "minimum": 1800000,
+      "premium": 100000000,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "accrued": "GBP minor",
+      "minimum": "GBP minor",
+      "premium": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "reconcile-binder-fees",
+    "variation": "Change premium only"
+  },
+  "binder-fees-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "accrued": 1500000,
+      "minimum": 1800000,
+      "premium": null,
+      "rate_pct": 200
+    },
+    "input_units": {
+      "accrued": "GBP minor",
+      "minimum": "GBP minor",
+      "premium": "GBP minor",
+      "rate_pct": "basis points"
+    },
+    "synthetic": true,
+    "task": "reconcile-binder-fees",
+    "variation": "Withhold premium"
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "property-indexation": {
+    "assumptions": "Allow both upward and downward movements on the same published basis. The index points are fictional. Stop for a change of series.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "indexed_limit",
+        "formula": "pro(original_limit, end_index, start_index)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 89600000
+      },
+      {
+        "field": "movement",
+        "formula": "indexed_limit - original_limit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 9600000
+      }
+    ],
+    "headline": "movement = £96,000",
+    "input": {
+      "end_index": 140,
+      "original_limit": 80000000,
+      "start_index": 125
+    },
+    "input_units": {
+      "end_index": "count",
+      "original_limit": "GBP minor",
+      "start_index": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "property-indexation",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "original limit",
+            "£800,000"
+          ],
+          [
+            "R2",
+            "start index",
+            "125"
+          ],
+          [
+            "R3",
+            "end index",
+            "140"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "indexed limit",
+            "pro(original_limit, end_index, start_index)",
+            "£896,000",
+            "R1, R2, R3"
+          ],
+          [
+            "movement",
+            "indexed_limit - original_limit",
+            "£96,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-property-indexation",
+    "variation": "Original case"
+  },
+  "property-indexation-changed": {
+    "assumptions": "Allow both upward and downward movements on the same published basis. The index points are fictional. Stop for a change of series.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "indexed_limit",
+        "formula": "pro(original_limit, end_index, start_index)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": 76800000
+      },
+      {
+        "field": "movement",
+        "formula": "indexed_limit - original_limit",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": -3200000
+      }
+    ],
+    "headline": "movement = −£32,000",
+    "input": {
+      "end_index": 120,
+      "original_limit": 80000000,
+      "start_index": 125
+    },
+    "input_units": {
+      "end_index": "count",
+      "original_limit": "GBP minor",
+      "start_index": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "property-indexation-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "original limit",
+            "£800,000"
+          ],
+          [
+            "R2",
+            "start index",
+            "125"
+          ],
+          [
+            "R3",
+            "end index",
+            "120"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "indexed limit",
+            "pro(original_limit, end_index, start_index)",
+            "£768,000",
+            "R1, R2, R3"
+          ],
+          [
+            "movement",
+            "indexed_limit - original_limit",
+            "−£32,000",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-property-indexation",
+    "variation": "Change end index only"
+  },
+  "property-indexation-missing": {
+    "assumptions": "Allow both upward and downward movements on the same published basis. The index points are fictional. Stop for a change of series.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "end_index"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "indexed_limit",
+        "formula": "pro(original_limit, end_index, start_index)",
+        "reason": "Confirm end index in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "movement",
+        "formula": "indexed_limit - original_limit",
+        "reason": "Confirm end index in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm end index in R3 before calculating.",
+    "input": {
+      "end_index": null,
+      "original_limit": 80000000,
+      "start_index": 125
+    },
+    "input_units": {
+      "end_index": "count",
+      "original_limit": "GBP minor",
+      "start_index": "count"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "property-indexation-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "original limit",
+            "£800,000"
+          ],
+          [
+            "R2",
+            "start index",
+            "125"
+          ],
+          [
+            "R3",
+            "end index",
+            "Missing"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "indexed limit",
+            "pro(original_limit, end_index, start_index)",
+            "Withheld",
+            "R1, R2, R3"
+          ],
+          [
+            "movement",
+            "indexed_limit - original_limit",
+            "Withheld",
+            "R1, R2, R3"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "check-property-indexation",
+    "variation": "Withhold end index"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "site-accumulation": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "current_zone": 390000000,
+      "expiring_site": 80000000,
+      "replacement_site": 150000000,
+      "zone_cap": 400000000
+    },
+    "input_units": {
+      "current_zone": "GBP minor",
+      "expiring_site": "GBP minor",
+      "replacement_site": "GBP minor",
+      "zone_cap": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-site-accumulation",
+    "variation": "Original case"
+  },
+  "site-accumulation-changed": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "current_zone": 390000000,
+      "expiring_site": 80000000,
+      "replacement_site": 90000000,
+      "zone_cap": 400000000
+    },
+    "input_units": {
+      "current_zone": "GBP minor",
+      "expiring_site": "GBP minor",
+      "replacement_site": "GBP minor",
+      "zone_cap": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-site-accumulation",
+    "variation": "Change replacement site only"
+  },
+  "site-accumulation-missing": {
+    "dataset_version": "1.0.1",
+    "input": {
+      "current_zone": 390000000,
+      "expiring_site": 80000000,
+      "replacement_site": null,
+      "zone_cap": 400000000
+    },
+    "input_units": {
+      "current_zone": "GBP minor",
+      "expiring_site": "GBP minor",
+      "replacement_site": "GBP minor",
+      "zone_cap": "GBP minor"
+    },
+    "synthetic": true,
+    "task": "measure-site-accumulation",
+    "variation": "Withhold replacement site"
+  }
+}

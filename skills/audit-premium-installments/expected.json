@@ -1,0 +1,391 @@
+{
+  "premium-installments": {
+    "assumptions": "Apply receipts to the oldest due amounts. Future instalments are not arrears. Never initiate collection or lapse cover.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "due_today",
+        "formula": "invoiced - not_due",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 800000
+      },
+      {
+        "field": "settled",
+        "formula": "receipts + credit",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 600000
+      },
+      {
+        "field": "arrears",
+        "formula": "max(0, due_today - settled)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 200000
+      }
+    ],
+    "headline": "arrears = £2,000",
+    "input": {
+      "credit": 50000,
+      "invoiced": 1200000,
+      "not_due": 400000,
+      "receipts": 550000
+    },
+    "input_units": {
+      "credit": "GBP minor",
+      "invoiced": "GBP minor",
+      "not_due": "GBP minor",
+      "receipts": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-installments",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "invoiced",
+            "£12,000"
+          ],
+          [
+            "R2",
+            "not due",
+            "£4,000"
+          ],
+          [
+            "R3",
+            "receipts",
+            "£5,500"
+          ],
+          [
+            "R4",
+            "credit",
+            "£500"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "due today",
+            "invoiced - not_due",
+            "£8,000",
+            "R1, R2"
+          ],
+          [
+            "settled",
+            "receipts + credit",
+            "£6,000",
+            "R3, R4"
+          ],
+          [
+            "arrears",
+            "max(0, due_today - settled)",
+            "£2,000",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-premium-installments",
+    "variation": "Original case"
+  },
+  "premium-installments-changed": {
+    "assumptions": "Apply receipts to the oldest due amounts. Future instalments are not arrears. Never initiate collection or lapse cover.",
+    "checks": {
+      "complete": true,
+      "missing": []
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "due_today",
+        "formula": "invoiced - not_due",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 800000
+      },
+      {
+        "field": "settled",
+        "formula": "receipts + credit",
+        "reason": null,
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 800000
+      },
+      {
+        "field": "arrears",
+        "formula": "max(0, due_today - settled)",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": 0
+      }
+    ],
+    "headline": "arrears = £0",
+    "input": {
+      "credit": 50000,
+      "invoiced": 1200000,
+      "not_due": 400000,
+      "receipts": 750000
+    },
+    "input_units": {
+      "credit": "GBP minor",
+      "invoiced": "GBP minor",
+      "not_due": "GBP minor",
+      "receipts": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-installments-changed",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "invoiced",
+            "£12,000"
+          ],
+          [
+            "R2",
+            "not due",
+            "£4,000"
+          ],
+          [
+            "R3",
+            "receipts",
+            "£7,500"
+          ],
+          [
+            "R4",
+            "credit",
+            "£500"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "complete",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "due today",
+            "invoiced - not_due",
+            "£8,000",
+            "R1, R2"
+          ],
+          [
+            "settled",
+            "receipts + credit",
+            "£8,000",
+            "R3, R4"
+          ],
+          [
+            "arrears",
+            "max(0, due_today - settled)",
+            "£0",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-premium-installments",
+    "variation": "Change receipts only"
+  },
+  "premium-installments-missing": {
+    "assumptions": "Apply receipts to the oldest due amounts. Future instalments are not arrears. Never initiate collection or lapse cover.",
+    "checks": {
+      "complete": false,
+      "missing": [
+        "receipts"
+      ]
+    },
+    "dataset_version": "1.0.1",
+    "exercise_version": "1.0.1",
+    "findings": [
+      {
+        "field": "due_today",
+        "formula": "invoiced - not_due",
+        "reason": null,
+        "sources": [
+          "R1",
+          "R2"
+        ],
+        "unit": "GBP minor",
+        "value": 800000
+      },
+      {
+        "field": "settled",
+        "formula": "receipts + credit",
+        "reason": "Confirm receipts in R3 before calculating.",
+        "sources": [
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      },
+      {
+        "field": "arrears",
+        "formula": "max(0, due_today - settled)",
+        "reason": "Confirm receipts in R3 before calculating.",
+        "sources": [
+          "R1",
+          "R2",
+          "R3",
+          "R4"
+        ],
+        "unit": "GBP minor",
+        "value": null
+      }
+    ],
+    "headline": "Confirm receipts in R3 before calculating.",
+    "input": {
+      "credit": 50000,
+      "invoiced": 1200000,
+      "not_due": 400000,
+      "receipts": null
+    },
+    "input_units": {
+      "credit": "GBP minor",
+      "invoiced": "GBP minor",
+      "not_due": "GBP minor",
+      "receipts": "GBP minor"
+    },
+    "limitations": "These fixed examples cannot approve, price or settle real business.",
+    "preset": "premium-installments-missing",
+    "schema_version": "1.0",
+    "source_tables": [
+      {
+        "columns": [
+          "Source",
+          "Field",
+          "Value"
+        ],
+        "rows": [
+          [
+            "R1",
+            "invoiced",
+            "£12,000"
+          ],
+          [
+            "R2",
+            "not due",
+            "£4,000"
+          ],
+          [
+            "R3",
+            "receipts",
+            "Missing"
+          ],
+          [
+            "R4",
+            "credit",
+            "£500"
+          ]
+        ],
+        "title": "Fictional source records"
+      }
+    ],
+    "state": "needs clarification",
+    "synthetic": true,
+    "tables": [
+      {
+        "columns": [
+          "Step",
+          "Rule",
+          "Result",
+          "Evidence"
+        ],
+        "rows": [
+          [
+            "due today",
+            "invoiced - not_due",
+            "£8,000",
+            "R1, R2"
+          ],
+          [
+            "settled",
+            "receipts + credit",
+            "Withheld",
+            "R3, R4"
+          ],
+          [
+            "arrears",
+            "max(0, due_today - settled)",
+            "Withheld",
+            "R1, R2, R3, R4"
+          ]
+        ],
+        "title": "Calculation trace"
+      }
+    ],
+    "task": "audit-premium-installments",
+    "variation": "Withhold receipts"
+  }
+}

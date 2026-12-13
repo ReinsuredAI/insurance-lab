@@ -11,9 +11,11 @@ ROOT = Path(__file__).resolve().parent
 VERSION = "1.0.1"
 
 
-def load_engine():
-    code = (ROOT / "exercises.py").read_bytes()
-    expected = (ROOT / "engine.sha256").read_text().strip()
+def load_engine(folder=ROOT, pin=None):
+    code = (folder / "exercises.py").read_bytes()
+    expected = (folder / "engine.sha256").read_text().strip()
+    if pin is not None and pin != expected:
+        raise ValueError("Mismatched package")
     if hashlib.sha256(code).hexdigest() != expected:
         raise ValueError("Integrity check failed")
     import types
@@ -87,8 +89,15 @@ def run(args):
         e = load_engine()
         if args == ["--version"]:
             return VERSION+"\n",0
+        registry = json.loads((ROOT / "catalogue/registry.json").read_bytes())
         if args == ["--list"]:
-            return encode({k:e.presets(k) for k in e.TASKS}),0
+            return encode({**{k:e.presets(k) for k in e.TASKS},
+                           **{k:v["presets"] for k,v in registry.items()}}),0
+        positions = [i for i in range(0,len(args)-1,2) if args[i]=="--task"]
+        if len(positions)==1:
+            task=args[positions[0]+1]
+            if task in registry and re.fullmatch(r"[a-z0-9-]{1,64}",task):
+                e=load_engine(ROOT/"skills"/task/"scripts",registry[task]["digest"])
         result = parse(e,args)
         status = e.STATE.index(result["state"])
         if status < 2 and "--format" in args and args[args.index("--format")+1]=="csv":

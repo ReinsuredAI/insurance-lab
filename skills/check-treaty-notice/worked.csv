@@ -1,0 +1,25 @@
+Synthetic exercise,Version,Preset,State,Table,Row,Field,Value
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,1,Source,R1
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,1,Field,attachment
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,1,Value,"£1,000,000"
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,2,Source,R2
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,2,Field,notice pct
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,2,Value,75%
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,3,Source,R3
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,3,Field,paid
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,3,Value,"£300,000"
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,4,Source,R4
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,4,Field,outstanding
+check-treaty-notice,1.0.1,treaty-notice,complete,Fictional source records,4,Value,"£520,000"
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,1,Step,threshold
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,1,Rule,"part(attachment, notice_pct)"
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,1,Result,"£750,000"
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,1,Evidence,"R1, R2"
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,2,Step,ultimate
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,2,Rule,paid + outstanding
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,2,Result,"£820,000"
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,2,Evidence,"R3, R4"
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,3,Step,excess
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,3,Rule,"max(0, ultimate - threshold)"
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,3,Result,"£70,000"
+check-treaty-notice,1.0.1,treaty-notice,complete,Calculation trace,3,Evidence,"R1, R2, R3, R4"
