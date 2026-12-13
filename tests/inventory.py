@@ -1,5 +1,6 @@
 """Allow only the reviewed repository structure in the Git index."""
 from pathlib import Path
+from hashlib import sha256
 import subprocess
 import re
 
@@ -11,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def verify():
     paths=set(""".gitattributes .gitignore .github/ISSUE_TEMPLATE/synthetic-example.md .github/pull_request_template.md
 .github/workflows/checks.yml README.md AGENTS.md CHANGELOG.md CONTRIBUTING.md LICENSE
-docs/WORKFLOWS.md docs/SETUP.md docs/CLI.md docs/VERIFICATION.md docs/NEW_SKILL.md engine.sha256 exercises.py example.py lab.py
+docs/insurance-lab.svg docs/WORKFLOWS.md docs/SETUP.md docs/CLI.md docs/VERIFICATION.md docs/NEW_SKILL.md engine.sha256 exercises.py example.py lab.py
 examples/README.md examples/adjacent.py examples/ADJACENT.md examples/adjacent.json
 evals/README.md evals/baseline.py evals/score.py evals/prompts.json
 skills/index.json skills/README.md tests/expansion.py
@@ -33,6 +34,9 @@ catalogue/keys.json tests/check.py tests/reference.py tests/inventory.py""".spli
     if (ROOT/".git").exists():
         listed=set(subprocess.check_output(["git","ls-files"],cwd=ROOT,text=True).splitlines())
         assert listed==paths,"Unexpected tracked files or missing sources"
+    # Pin the self-contained header so a changed image requires review.
+    assert sha256((ROOT/"docs/insurance-lab.svg").read_bytes()).hexdigest()=="7d2448186e403de23ac82a806059f74dc4a50af7eff6a8a2a13747b81037812c"
+    assert "](docs/insurance-lab.svg)" in (ROOT/"README.md").read_text()
     for name in paths:
         file=ROOT/name
         assert file.resolve()==file and file.is_file(),name

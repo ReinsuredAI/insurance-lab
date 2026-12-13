@@ -1,6 +1,6 @@
 # Verification and release status
 
-Local review candidate · 13 December 2026 · Dataset 1.0.1 · Schema 1.0
+Public preview · 13 December 2026 · Dataset 1.0.1 · Schema 1.0
 
 All examples are synthetic. The catalogue includes four introductory exercises and 96 specialist decision checks. The implementation uses signed addition, exact differences, transaction matching and per-event excess arithmetic. Results are educational and confer no authority.
 

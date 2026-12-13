@@ -1,6 +1,8 @@
-# Reinsured.AI Insurance Lab
+![Reinsured.AI Insurance Labs — 100 agent skills for insurers, reinsurers, MGAs and brokers](docs/insurance-lab.svg)
 
-**The premium fell 10%. What happened to the cover?**
+[**Browse all 100 skills**](skills/README.md) · [Set up Codex, Cursor, Claude Code or Copilot](docs/SETUP.md) · [Agent instructions](AGENTS.md)
+
+# The premium fell 10%. What happened to the cover?
 
 Run the fictional Orchard Foods renewal from the repository root with Python 3.9 or newer. No account, token, service or package installation is needed.
 
@@ -24,8 +26,6 @@ Try the same question in a coding agent with the [skills installed](docs/SETUP.m
 [Free CSV](examples/orchard-renewal.csv) · [Next free exercise](skills/check-submission/README.md) · [Review renewal terms with my team](https://www.reinsured.ai/contact)
 
 ## 100 skills for insurance and reinsurance teams
-
-[Browse all 100 skills](skills/README.md) · [Machine-readable catalogue](skills/index.json) · [IDE setup](docs/SETUP.md)
 
 Each team has 25 skills. These short paths follow one question through related checks. Pick any step independently. All 305 presets use synthetic records.
 
@@ -124,6 +124,6 @@ The free Lab covers complete fictional checks. Talk to Reinsured.AI about paid w
 
 ## Verification and rights
 
-**Publication requires at least 100 independently runnable, tested skills.** A variant, prompt, synonym, client adapter or extra persona never counts as another skill. This local candidate still needs independent review. Run `python3 -I -S tests/check.py` from the repository root. See [verification and release status](docs/VERIFICATION.md) for coverage, limits and withdrawal policy. The local candidate proposes the [MIT licence](LICENSE) for the original code, documentation and synthetic fixtures. Owner confirmation and independent review are pending before distribution.
+**Public preview.** The 100 skills run locally with 305 synthetic presets. Independent practitioner review and live trials in the four agent clients are pending. Run `python3 -I -S tests/check.py` from the repository root. See [verification and release status](docs/VERIFICATION.md) for coverage, limits and withdrawal policy. See the [MIT licence](LICENSE) for the original code, documentation and synthetic fixtures. The Reinsured.AI name and logo identify the publisher. No trademark rights are granted.
 
 [Contribute an example](CONTRIBUTING.md) · [Release notes and roadmap](CHANGELOG.md)
